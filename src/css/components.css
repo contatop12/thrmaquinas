@@ -306,7 +306,7 @@
 .review__stars .icon { width: 1rem; height: 1rem; fill: currentColor; }
 
 /* ================= Faixa de chamada ================= */
-.cta-band { position: relative; background: var(--blue); color: var(--white); padding-block: clamp(3rem, 6vw, 4.5rem); overflow: hidden; }
+.cta-band { position: relative; background: var(--blue); color: var(--white); padding-block: var(--section); overflow: hidden; }
 .cta-band::before {
   content: ""; position: absolute; right: -80px; top: 50%; width: 380px; height: 380px; translate: 0 -50%;
   background: url("/media/brand/logo-branco.svg") center / contain no-repeat; opacity: .07; pointer-events: none;
@@ -421,7 +421,7 @@
 /* ================= Rodapé ================= */
 .site-footer { background: var(--blue-950); color: rgb(255 255 255 / .82); font-size: 1rem; }
 .hazard { height: 10px; background: repeating-linear-gradient(-45deg, var(--safety) 0 14px, var(--blue-950) 14px 28px); }
-.site-footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; padding-block: clamp(3rem, 6vw, 4.5rem); }
+.site-footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; padding-block: var(--section); }
 .site-footer__brand img { width: 110px; height: auto; }
 .site-footer__brand p { margin-top: 1rem; max-width: 36ch; }
 .site-footer h2 { font: 800 1.4rem/1 var(--font-display); color: var(--white); margin-bottom: 1rem; letter-spacing: .02em; }

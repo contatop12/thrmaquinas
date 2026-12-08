@@ -70,17 +70,24 @@ function initReveal(): void {
     items.forEach((el) => el.classList.add('is-in'));
     return;
   }
+  // O título de seção começa todo recortado (clip-path) e o Chrome desconta o recorte do próprio
+  // alvo: observado direto, ele nunca "entra" na tela e fica invisível. Por isso observa o pai.
+  const targets = new Map<Element, Element[]>();
+  for (const el of items) {
+    const t = el.matches('.section-title') && el.parentElement ? el.parentElement : el;
+    targets.set(t, [...(targets.get(t) ?? []), el]);
+  }
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
-        e.target.classList.add('is-in');
+        targets.get(e.target)?.forEach((el) => el.classList.add('is-in'));
         io.unobserve(e.target);
       }
     },
     { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
   );
-  items.forEach((el) => io.observe(el));
+  targets.forEach((_, t) => io.observe(t));
 }
 
 // ---------- Texto digitado no hero ----------
