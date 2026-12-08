@@ -23,7 +23,7 @@ O `npm run dev` usa o próprio `wrangler dev`, então redirecionamentos, cabeça
 
 ## Estrutura
 
-```
+```text
 content/              conteúdo do site (o que normalmente se edita)
   site.json           empresa: contatos, endereço, redes, avaliações, IDs do GTM e do Meta Pixel
   catalog.json        máquinas (nome, marca, ano, destaques, ficha técnica) e categorias
