@@ -103,9 +103,10 @@ export function home(): PageDef {
     ${sectionHead({ id: 'bays-title', title: 'Encontre pelo tipo de máquina', lead: 'Cada categoria mostra só o que está disponível agora no galpão.', align: 'split', action: btn('/maquinas/', 'Ver catálogo completo', 'ghost', 'layout-grid') })}
     <ul class="bays__grid" data-reveal-group>
       ${tiles.map((c, i) => {
-        const p = c.products[0];
+        // capa escolhida em catalog.json, se for de uma máquina ainda à venda; senão a 1ª foto da 1ª máquina
+        const cover = c.cover && c.products.some((p) => p.images.includes(c.cover!)) ? c.cover : c.products[0].images[0];
         return html`<li class="${cx('bay', i === 0 && 'bay--lead')}"><a href="${c.path}">
-          ${picture(p.images[0], { alt: '', sizes: i === 0 ? '(min-width: 900px) 40vw, 92vw' : '(min-width: 900px) 20vw, 46vw' })}
+          ${picture(cover, { alt: '', sizes: i === 0 ? '(min-width: 900px) 40vw, 92vw' : '(min-width: 900px) 20vw, 46vw' })}
           <span class="bay__label"><span class="bay__name">${c.name}</span><span class="bay__count">${c.products.length} ${c.products.length === 1 ? 'máquina' : 'máquinas'}</span></span>
         </a></li>`;
       })}

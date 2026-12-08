@@ -43,6 +43,8 @@ export interface Category {
   intro: string;
   seoTitle: string;
   seoDescription: string;
+  /** Foto do bloco da categoria na home (chave de media.json); padrão: 1ª foto da 1ª máquina */
+  cover?: string;
   products: Product[];
   children: Category[];
 }
@@ -124,6 +126,8 @@ interface CuratedCategory {
   /** Título/H1 e meta description próprios, quando os do WordPress não servem */
   title?: string;
   description?: string;
+  /** Foto (chave de media.json) do bloco da categoria na home: prefira foto da máquina inteira e de alta resolução */
+  cover?: string;
 }
 
 const imported = read<ImportedProduct[]>('products.import.json');

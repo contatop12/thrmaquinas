@@ -1,11 +1,12 @@
 {
  "site/fachada-galpao-thr-maquinas": {
-  "w": 558,
-  "h": 440,
+  "w": 1116,
+  "h": 880,
   "color": "#a89888",
   "widths": [
    400,
-   558
+   800,
+   1116
   ]
  },
  "blog/guia-compra-maquinas-usadas": {

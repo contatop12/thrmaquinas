@@ -109,8 +109,12 @@ async function brand() {
     .png({ compressionLevel: 9, palette: true })
     .toFile(join(OUT, 'brand', 'logo-thr-maquinas.png'));
 
-  // Fachada do galpão (recorte da foto, sem o bloco decorativo do site antigo)
-  await responsive(join(BRAND, 'sobre-2b.png'), 'site/fachada-galpao-thr-maquinas', { crop: { left: 33, top: 35, width: 558, height: 440 }, widths: [400, 558] });
+  // Fachada do galpão. A única foto do site antigo tem 558x440 (recorte de sobre-2b.png, sem o
+  // bloco decorativo) e ficava esticada na tela. Se existir fachada-ampliada.png (ampliação 2x com
+  // IA, conferida contra a original; a plaquinha da parede foi mantida da foto original), ela é usada.
+  const fachadaUp = join(BRAND, 'fachada-ampliada.png');
+  if (existsSync(fachadaUp)) await responsive(fachadaUp, 'site/fachada-galpao-thr-maquinas', { widths: [400, 800, 1116] });
+  else await responsive(join(BRAND, 'sobre-2b.png'), 'site/fachada-galpao-thr-maquinas', { crop: { left: 33, top: 35, width: 558, height: 440 }, widths: [400, 558] });
   // Capa do artigo do blog
   await responsive(join(SRC, '2024-07-artigo-1.jpg'), 'blog/guia-compra-maquinas-usadas');
   await ogImage(join(SRC, '2024-07-artigo-1.jpg'), 'guia-completo-para-a-compra-de-maquinas-usadas-o-que-voce-precisa-saber');

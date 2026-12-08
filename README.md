@@ -23,7 +23,7 @@ O `npm run dev` usa o próprio `wrangler dev`, então redirecionamentos, cabeça
 
 ## Estrutura
 
-```
+```text
 content/              conteúdo do site (o que normalmente se edita)
   site.json           empresa: contatos, endereço, redes, avaliações, IDs do GTM e do Meta Pixel
   catalog.json        máquinas (nome, marca, ano, destaques, ficha técnica) e categorias
@@ -55,6 +55,7 @@ wrangler.jsonc        configuração do Cloudflare
 - **Ficha técnica, destaques dos cards, nome e ano de uma máquina:** o item dela em `content/catalog.json` (`specs` e `highlights` são listas de pares `["Rótulo", "Valor"]`).
 - **Texto longo e fotos de uma máquina:** o item com o mesmo `slug` em `content/products.import.json`.
 - **Texto e título de uma categoria:** `content/catalog.json` → `categories` (`intro`, e opcionalmente `title` e `description` para o Google).
+- **Foto do bloco da categoria na home:** `cover` da categoria em `content/catalog.json` (chave de `media.json`). Prefira foto da máquina inteira e de alta resolução. Se a máquina for vendida, o bloco volta sozinho para a 1ª foto da 1ª máquina da categoria.
 - **Blog:** `content/posts.json`.
 
 Depois de editar, rode `npm run build && npm run check`.
@@ -77,6 +78,8 @@ Depois de editar, rode `npm run build && npm run check`.
 `npm run media` (`tools/optimize-media.ts`) transforma cada foto em AVIF + WebP nas larguras 400, 800, 1200 e 1600 px (nunca maiores que o original). Também grava a cor dominante de cada imagem, usada como fundo enquanto ela carrega, e gera a imagem de compartilhamento (1200×630) de cada máquina. Ele só processa o que ainda não existe; para refazer tudo, use `npm run media -- --force`.
 
 Os originais ficam em `.cache/` (fora do git, por tamanho). O resultado em `public/media/` é versionado, então o build funciona em qualquer máquina sem os originais.
+
+**Ampliação com IA:** só a foto da fachada do galpão foi ampliada com IA (Codex), porque a única versão existente tinha 558×440 e ficava esticada na tela. O resultado foi conferido contra a original, e a plaquinha com o logo na parede foi mantida da foto real. Fotos de máquinas **não** são ampliadas com IA: nos testes, o gerador alterou desgaste, letreiros e enquadramento, e isso falsearia o estado do equipamento à venda. Para foto de máquina com pouca resolução, o caminho é fotografar de novo.
 
 O vídeo do galpão na home foi recortado para 20 s, sem áudio, em WebM (VP9) e MP4 (H.264), nas versões paisagem 1280 px e retrato 540×960 para celular. Ele só carrega depois que a página termina de abrir, e não carrega com economia de dados ou com redução de movimento ativas.
 

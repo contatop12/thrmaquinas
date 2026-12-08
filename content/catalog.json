@@ -444,7 +444,8 @@
       "slug": "tornos",
       "name": "Tornos",
       "parent": null,
-      "intro": "Tornos usados à pronta-entrega, CNC e convencionais, de marcas como Okuma, Index, Romi, Veker e Feeler. Cada ficha mostra ano, comando e capacidades para você comparar antes de falar com a equipe."
+      "intro": "Tornos usados à pronta-entrega, CNC e convencionais, de marcas como Okuma, Index, Romi, Veker e Feeler. Cada ficha mostra ano, comando e capacidades para você comparar antes de falar com a equipe.",
+      "cover": "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-2"
     },
     {
       "slug": "tornos-cnc",
@@ -470,7 +471,8 @@
       "slug": "retificas",
       "name": "Retíficas",
       "parent": null,
-      "intro": "Retíficas planas, cilíndricas e centerless usadas para acabamento de precisão, de marcas como Cincinnati, Sulmecânica e Karsters."
+      "intro": "Retíficas planas, cilíndricas e centerless usadas para acabamento de precisão, de marcas como Cincinnati, Sulmecânica e Karsters.",
+      "cover": "maquinas/retifica-cilindrica-karsters-2"
     },
     {
       "slug": "retifica-centerless",
@@ -494,7 +496,8 @@
       "slug": "laminadoras-de-rosca",
       "name": "Laminadoras de Rosca",
       "parent": null,
-      "intro": "Laminadoras de rosca usadas para fabricar parafusos e elementos de fixação por conformação a frio, com rosca mais resistente e sem perda de material."
+      "intro": "Laminadoras de rosca usadas para fabricar parafusos e elementos de fixação por conformação a frio, com rosca mais resistente e sem perda de material.",
+      "cover": "maquinas/laminadora-de-rosca-grob-rm-54-30-toneladas-2"
     },
     {
       "slug": "prensas",
@@ -516,7 +519,8 @@
       "parent": null,
       "intro": "Alimentadores automáticos de barras IEMCA usados para tornos CNC. A IEMCA é referência mundial em alimentadores de barras, com precisão e confiabilidade para produção contínua. Os modelos passam por inspeção técnica antes da venda.",
       "title": "Alimentadores de barras IEMCA usados",
-      "description": "Alimentadores automáticos de barras IEMCA usados para tornos CNC, à pronta-entrega em São Paulo. Inspecionados antes da venda, com fotos reais e ficha técnica."
+      "description": "Alimentadores automáticos de barras IEMCA usados para tornos CNC, à pronta-entrega em São Paulo. Inspecionados antes da venda, com fotos reais e ficha técnica.",
+      "cover": "maquinas/alimentador-automatico-de-barras-iemca-boss-542-a-2013-2"
     }
   ]
 }
