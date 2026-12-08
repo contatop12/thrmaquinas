@@ -1,0 +1,522 @@
+{
+  "$comment": "Ficha técnica curada de cada máquina. Textos longos, fotos e SEO vêm de products.import.json (mesmo slug). 'highlights' aparecem nos cards; 'specs' na ficha técnica da página.",
+  "products": [
+    {
+      "slug": "retifica-centerless-cincinnati-220-lo-rebolo-de-200mm-com-inversor-de-frequencia",
+      "name": "Retífica Centerless Cincinnati 220/LO",
+      "brand": "Cincinnati",
+      "model": "220/LO",
+      "year": null,
+      "primary": "retifica-centerless",
+      "highlights": [
+        ["Rebolo de corte", "200 mm"],
+        ["Controle", "Inversores de frequência"],
+        ["Mesa de arraste", "Guias lineares"]
+      ],
+      "specs": [
+        ["Marca", "Cincinnati (EUA)"],
+        ["Modelo", "220/LO"],
+        ["Tipo", "Retífica centerless (sem centros)"],
+        ["Largura do rebolo de corte", "200 mm"],
+        ["Rebolo de arraste", "Controlado por inversor de frequência"],
+        ["Dressador do rebolo de corte", "Controlado por inversor de frequência"],
+        ["Mesa do rebolo de arraste", "Guias lineares de precisão"],
+        ["Estado", "Em funcionamento, revisada e pronta para produção"]
+      ]
+    },
+    {
+      "slug": "alimentador-automatico-de-barras-iemca-boss-542-a-2013",
+      "name": "Alimentador de Barras IEMCA Boss 542/A",
+      "brand": "IEMCA",
+      "model": "Boss 542/A",
+      "year": 2013,
+      "primary": "alimentador-iemca",
+      "highlights": [
+        ["Ano", "2013"],
+        ["Tipo", "Alimentador automático"],
+        ["Aplicação", "Tornos CNC"]
+      ],
+      "specs": [
+        ["Marca", "IEMCA"],
+        ["Modelo", "Boss 542/A"],
+        ["Ano de fabricação", "2013"],
+        ["Tipo", "Alimentador automático de barras"],
+        ["Barras", "Diversos diâmetros e comprimentos"]
+      ]
+    },
+    {
+      "slug": "centro-de-usinagem-mazak-2008",
+      "name": "Centro de Usinagem Mazak",
+      "brand": "Mazak",
+      "model": null,
+      "year": 2008,
+      "primary": "centros-de-usinagem",
+      "highlights": [
+        ["Comando", "Mazatrol"],
+        ["Cursos X/Y/Z", "1050 × 510 × 510 mm"],
+        ["Rotação", "15.000 rpm"]
+      ],
+      "specs": [
+        ["Marca", "Mazak (Japão)"],
+        ["Ano de fabricação", "2008"],
+        ["Comando numérico", "Mazak Mazatrol"],
+        ["Curso em X", "1050 mm"],
+        ["Curso em Y", "510 mm"],
+        ["Curso em Z", "510 mm"],
+        ["Dimensões da mesa", "1300 × 550 mm"],
+        ["Capacidade da mesa", "1200 kg"],
+        ["Rotação máxima do eixo-árvore", "15.000 rpm"],
+        ["Cone", "ISO 40"],
+        ["Avanço rápido", "40 m/min"],
+        ["Refrigeração", "Interna, com controle térmico pelo comando"],
+        ["Peso aproximado", "7600 kg"],
+        ["Estado", "Revisado e em excelentes condições"]
+      ]
+    },
+    {
+      "slug": "laminadora-de-rosca-cavour-modelo-tl15",
+      "name": "Laminadora de Rosca Cavour TL15",
+      "brand": "Cavour",
+      "model": "TL15",
+      "year": null,
+      "primary": "laminadoras-de-rosca",
+      "highlights": [
+        ["Origem", "Itália"],
+        ["Processo", "Laminação a frio por rolos"],
+        ["Uso", "Parafusos e fixadores"]
+      ],
+      "specs": [
+        ["Marca", "Cavour (Itália)"],
+        ["Modelo", "TL15"],
+        ["Tipo", "Laminadora de rosca por rolos"],
+        ["Processo", "Conformação a frio (laminação)"],
+        ["Capacidade", "Parafusos e elementos roscados de pequeno e médio porte"],
+        ["Estado", "Revisada e em excelentes condições"]
+      ]
+    },
+    {
+      "slug": "tridimensional-mitutoyo-crysta-plus-m7106",
+      "name": "Tridimensional Mitutoyo Crysta Plus M7106",
+      "brand": "Mitutoyo",
+      "model": "Crysta Plus M7106",
+      "year": null,
+      "primary": "tridimensional",
+      "highlights": [
+        ["Cursos X/Y/Z", "700 × 1000 × 600 mm"],
+        ["Resolução", "0,0005 mm"],
+        ["Cabeçote", "Renishaw MH20i"]
+      ],
+      "specs": [
+        ["Marca", "Mitutoyo"],
+        ["Modelo", "Crysta Plus M7106 (movimento manual)"],
+        ["Curso efetivo", "X 700 mm, Y 1000 mm, Z 600 mm"],
+        ["Resolução", "0,0005 mm (0,5 µm)"],
+        ["Software", "MCosmos V4.2"],
+        ["Incerteza", "4,5 + 4,5L/1000"],
+        ["Acessórios", "Cabeçote Renishaw MH20i, esfera de calibração em cerâmica, kit com 10 pontas, computador Dell"],
+        ["Garantia", "1 ano pela THR Máquinas"],
+        ["Estado", "Revisada e em excelentes condições"]
+      ]
+    },
+    {
+      "slug": "prensa-modelo-ocp-60",
+      "name": "Prensa Mecânica OCP-60",
+      "brand": null,
+      "model": "OCP-60",
+      "year": 2011,
+      "primary": "prensas",
+      "highlights": [
+        ["Capacidade", "60 t"],
+        ["Curso", "130 mm"],
+        ["Golpes", "40–75 por minuto"]
+      ],
+      "specs": [
+        ["Modelo", "OCP-60"],
+        ["Ano de fabricação", "2011"],
+        ["Capacidade", "60 toneladas"],
+        ["Ponto de avaliação", "4 mm"],
+        ["Golpes por minuto", "40–75"],
+        ["Comprimento do curso", "130 mm"],
+        ["Altura de fechamento", "300 mm"],
+        ["Ajuste do martelo", "70 mm"],
+        ["Área do martelo", "500 × 400 mm"],
+        ["Área da mesa", "900 × 520 mm"],
+        ["Motor principal", "VS 5,5 kW 4P"],
+        ["Peso", "4300 kg"]
+      ]
+    },
+    {
+      "slug": "torno-cnc-okuma-lt-25-my",
+      "name": "Torno CNC Okuma LT 25-MY",
+      "brand": "Okuma",
+      "model": "LT 25-MY",
+      "year": 2003,
+      "primary": "tornos-cnc",
+      "highlights": [
+        ["Configuração", "Dupla placa e dupla torre"],
+        ["Eixos", "Y e ferramentas acionadas"],
+        ["Rotação", "38–3.800 rpm"]
+      ],
+      "specs": [
+        ["Marca", "Okuma"],
+        ["Modelo", "LT 25-MY"],
+        ["Ano de fabricação", "2003"],
+        ["Recursos", "Eixo Y, ferramentas acionadas, dupla placa, dupla torre"],
+        ["Diâmetro da placa", "Ø 250 mm"],
+        ["Diâmetro máximo", "Ø 390 mm"],
+        ["Diâmetro máximo de usinagem", "Ø 650 mm"],
+        ["Distância entre pontos", "1.563 mm"],
+        ["Rotação do eixo-árvore", "38–3.800 rpm"],
+        ["Rotação das ferramentas acionadas", "35–3.500 rpm"],
+        ["Passagem de barra", "Ø 80 mm"],
+        ["Motor principal", "22 kW"],
+        ["Curso X", "280 mm"],
+        ["Curso Y", "100 + 70 mm"],
+        ["Eixo C", "360°"],
+        ["Peso", "12.000 kg"],
+        ["Espaço ocupado", "4.850 × 2.120 mm, altura 2.730 mm"],
+        ["Estado", "Em funcionamento"]
+      ]
+    },
+    {
+      "slug": "centro-de-usinagem-horizontal",
+      "name": "Centro de Usinagem Horizontal",
+      "brand": null,
+      "model": null,
+      "year": 2009,
+      "primary": "centros-de-usinagem",
+      "highlights": [
+        ["Comando", "MSX-501"],
+        ["Paletes", "3 × 400 × 400 mm"],
+        ["Rotação", "14.000 rpm"]
+      ],
+      "specs": [
+        ["Ano de fabricação", "2009"],
+        ["Comando", "MSX-501"],
+        ["Cursos X/Y/Z", "560 × 560 × 630 mm"],
+        ["Paletes", "3, superfície de 400 × 400 mm"],
+        ["Carga sobre a mesa", "400 kg"],
+        ["Troca de palete", "6 s"],
+        ["Cone", "BT40"],
+        ["Rotação máxima", "14.000 rpm"],
+        ["Avanço rápido X/Y/Z", "50.000 mm/min"],
+        ["Magazine", "40 ferramentas, trocador por braço"],
+        ["Ferramenta máxima", "Ø 140 mm, 400 mm de comprimento, 8 kg"],
+        ["Troca de ferramenta", "0,9 s"],
+        ["Potência", "25/20 hp (eixo-árvore 18,5/11 kW)"],
+        ["Dimensões", "2.360 × 3.914 × 2.711 mm"],
+        ["Peso", "9.600 kg"]
+      ]
+    },
+    {
+      "slug": "retifica-plana-sulmecanica-raph-60",
+      "name": "Retífica Plana Sulmecânica RAPH-60",
+      "brand": "Sulmecânica",
+      "model": "RAPH-60",
+      "year": null,
+      "primary": "retifica-plana",
+      "highlights": [
+        ["Cursos", "600 × 200 × 260 mm"],
+        ["Mesa magnética", "515 × 200 mm"],
+        ["Uso", "Ferramentaria"]
+      ],
+      "specs": [
+        ["Marca", "Sulmecânica"],
+        ["Modelo", "RAPH-60"],
+        ["Cursos de trabalho", "600 × 200 × 260 mm"],
+        ["Mesa magnética", "515 × 200 mm"]
+      ]
+    },
+    {
+      "slug": "retifica-cilindrica-karsters",
+      "name": "Retífica Cilíndrica Karsters",
+      "brand": "Karsters",
+      "model": null,
+      "year": null,
+      "primary": "retifica-cilindrica",
+      "highlights": [
+        ["Tipo", "Retífica cilíndrica"],
+        ["Ajuste", "Micrométrico"],
+        ["Uso", "Eixos e peças de revolução"]
+      ],
+      "specs": [
+        ["Marca", "Karsters"],
+        ["Tipo", "Retífica cilíndrica"],
+        ["Ajustes", "Micrométricos"]
+      ]
+    },
+    {
+      "slug": "fresadora-ferramenteiro-veker-vk-406p-2008-mesa-1245x230mm-com-digital",
+      "name": "Fresadora Ferramenteira Veker VK 406P",
+      "brand": "Veker",
+      "model": "VK 406P",
+      "year": 2008,
+      "primary": "fresadoras-cnc",
+      "highlights": [
+        ["Mesa", "1245 × 230 mm"],
+        ["Cone", "ISO 30"],
+        ["Rotação", "60–4.200 rpm"]
+      ],
+      "specs": [
+        ["Marca", "Veker"],
+        ["Modelo", "VK 406P"],
+        ["Ano de fabricação", "2008"],
+        ["Mesa", "1245 × 230 mm"],
+        ["Curso longitudinal (X)", "875 mm"],
+        ["Curso transversal (Y)", "325 mm"],
+        ["Curso vertical (Z)", "400 mm"],
+        ["Peso admissível na mesa", "350 kg"],
+        ["Cone", "ISO 30"],
+        ["Rotação", "60–4.200 rpm (variável)"],
+        ["Leitura", "Sistema digital"]
+      ]
+    },
+    {
+      "slug": "torno-feeler-magnum-cut-fel-1640-gzj-2008-volteio-placa-440mm-1000mm-entre-pontos",
+      "name": "Torno Feeler Magnum Cut FEL 1640 GZJ",
+      "brand": "Feeler",
+      "model": "Magnum Cut FEL 1640 GZJ",
+      "year": 2008,
+      "primary": "tornos",
+      "highlights": [
+        ["Volteio da placa", "440 mm"],
+        ["Entre pontos", "1000 mm"],
+        ["Leitura", "Digital em 2 eixos"]
+      ],
+      "specs": [
+        ["Marca", "Feeler"],
+        ["Modelo", "Magnum Cut FEL 1640 GZJ"],
+        ["Ano de fabricação", "2008"],
+        ["Volteio da placa", "440 mm"],
+        ["Distância entre pontos", "1000 mm"],
+        ["Indicador de posição", "Digital em 2 eixos"]
+      ]
+    },
+    {
+      "slug": "torno-cnc-okuma-es-l611-2009-diametro-admissivel-550mm-comando-osp-u10l",
+      "name": "Torno CNC Okuma ES-L611",
+      "brand": "Okuma",
+      "model": "ES-L611",
+      "year": 2009,
+      "primary": "tornos-cnc",
+      "highlights": [
+        ["Comando", "OSP-U10L"],
+        ["Diâmetro admissível", "550 mm"],
+        ["Torre", "V12, 12 posições"]
+      ],
+      "specs": [
+        ["Marca", "Okuma"],
+        ["Modelo", "ES-L611"],
+        ["Ano de fabricação", "2009"],
+        ["Comando", "OSP-U10L"],
+        ["Diâmetro admissível", "550 mm"],
+        ["Passagem sobre o carro", "336 mm"],
+        ["Diâmetro máximo de giro", "210 mm"],
+        ["Comprimento máximo de giro", "280 mm"],
+        ["Curso X", "155 mm"],
+        ["Curso Z", "280 mm"],
+        ["Ponta do fuso", "JIS 140 mm"],
+        ["Furo do eixo", "54 mm"],
+        ["Rotação do fuso", "133–6.000 rpm"],
+        ["Motor do fuso", "7,5 hp contínuo; 10 hp por 30 min; 15 hp por 10 min"],
+        ["Torre", "V12 (12 posições)"]
+      ]
+    },
+    {
+      "slug": "centro-usinagem-haas-vf-7-40-2001-curso-x2134-y813-z762-rotacao-8100rpm",
+      "name": "Centro de Usinagem HAAS VF-7/40",
+      "brand": "HAAS",
+      "model": "VF-7/40",
+      "year": 2001,
+      "primary": "centros-de-usinagem",
+      "highlights": [
+        ["Cursos X/Y/Z", "2134 × 813 × 762 mm"],
+        ["Rotação", "8.100 rpm"],
+        ["Magazine", "24 ferramentas"]
+      ],
+      "specs": [
+        ["Marca", "HAAS"],
+        ["Modelo", "VF-7/40"],
+        ["Ano de fabricação", "2001"],
+        ["Curso X", "2134 mm"],
+        ["Curso Y", "813 mm"],
+        ["Curso Z", "762 mm"],
+        ["Mesa", "2134 × 711 mm"],
+        ["Rotação máxima", "8.100 rpm"],
+        ["Trocador (ATC)", "24 ferramentas"],
+        ["Carga na mesa", "Até 1814 kg"]
+      ]
+    },
+    {
+      "slug": "torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i",
+      "name": "Torno CNC Index MC 400",
+      "brand": "Index",
+      "model": "MC 400",
+      "year": 2003,
+      "primary": "tornos-cnc",
+      "highlights": [
+        ["Comando", "Fanuc 0i"],
+        ["Placa hidráulica", "8\""],
+        ["Torre", "14 posições"]
+      ],
+      "specs": [
+        ["Marca", "Index"],
+        ["Modelo", "MC 400"],
+        ["Ano de fabricação", "2003"],
+        ["Comando", "Fanuc 0i"],
+        ["Placa", "Hidráulica de 8\""],
+        ["Torre", "Hidráulica, 14 posições"],
+        ["Contraponto", "Hidráulico"],
+        ["Torneável entre pontos", "585 mm"],
+        ["Diâmetro torneável", "275 mm"],
+        ["Transportador de cavacos", "Incluído"]
+      ]
+    },
+    {
+      "slug": "torno-mecanico-romi-id-20-x-1000mmm",
+      "name": "Torno Mecânico Romi ID-20",
+      "brand": "Romi",
+      "model": "ID-20 × 1000 mm",
+      "year": null,
+      "primary": "tornos",
+      "highlights": [
+        ["Entre pontas", "1000 mm"],
+        ["Sobre o barramento", "Ø 320 mm"],
+        ["Tensão", "220 V trifásico"]
+      ],
+      "specs": [
+        ["Marca", "Romi"],
+        ["Modelo", "ID-20 × 1000 mm"],
+        ["Distância entre pontas", "1000 mm"],
+        ["Diâmetro sobre o barramento", "320 mm"],
+        ["Passagem no eixo-árvore", "35 mm"],
+        ["Tensão", "220 V trifásico"]
+      ]
+    },
+    {
+      "slug": "laminadora-de-rosca-grob-rm-54-30-toneladas",
+      "name": "Laminadora de Rosca GROB RM 54",
+      "brand": "GROB",
+      "model": "RM 54",
+      "year": null,
+      "primary": "laminadoras-de-rosca",
+      "highlights": [
+        ["Capacidade", "30 t"],
+        ["Processo", "Laminação de roscas"],
+        ["Uso", "Produção de fixadores"]
+      ],
+      "specs": [
+        ["Marca", "GROB"],
+        ["Modelo", "RM 54"],
+        ["Capacidade", "30 toneladas"],
+        ["Processo", "Laminação de roscas em diversos materiais"]
+      ]
+    },
+    {
+      "slug": "torno-cnc-veker-modelo-litz",
+      "name": "Torno CNC Veker Litz LT400",
+      "brand": "Veker",
+      "model": "Litz LT400",
+      "year": null,
+      "primary": "tornos-cnc",
+      "highlights": [
+        ["Comando", "Fanuc 0i-TC"],
+        ["Diâmetro torneável", "210 mm"],
+        ["Torre", "12 posições"]
+      ],
+      "specs": [
+        ["Marca", "Veker"],
+        ["Modelo", "Litz LT400"],
+        ["Comando", "Fanuc 0i-TC"],
+        ["Diâmetro torneável", "210 mm"],
+        ["Diâmetro admissível", "460 mm"],
+        ["Entre pontas", "460 mm"],
+        ["Curso do carro X", "215 mm"],
+        ["Curso do carro Z", "520 mm"],
+        ["Torre de ferramentas", "12 posições"],
+        ["Passagem no eixo-árvore", "42 mm"],
+        ["Transportador de cavacos", "Incluído"]
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "slug": "tornos",
+      "name": "Tornos",
+      "parent": null,
+      "intro": "Tornos usados à pronta-entrega, CNC e convencionais, de marcas como Okuma, Index, Romi, Veker e Feeler. Cada ficha mostra ano, comando e capacidades para você comparar antes de falar com a equipe."
+    },
+    {
+      "slug": "tornos-cnc",
+      "name": "Tornos CNC",
+      "parent": "tornos",
+      "intro": "Tornos CNC usados com comandos Fanuc e Okuma OSP, de modelos compactos a máquinas com dupla torre, eixo Y e ferramentas acionadas. As fotos são do próprio equipamento, no nosso galpão em São Paulo.",
+      "title": "Tornos CNC usados à pronta-entrega",
+      "description": "Tornos CNC usados à pronta-entrega em São Paulo: Okuma, Index, Veker e mais, com comandos Fanuc e OSP. Fotos reais e ficha técnica de cada máquina."
+    },
+    {
+      "slug": "centros-de-usinagem",
+      "name": "Centros de Usinagem",
+      "parent": null,
+      "intro": "Centros de usinagem verticais e horizontais usados, com comandos Mazatrol, HAAS e MSX. Compare cursos, rotação do eixo-árvore, cone e capacidade do magazine em cada ficha técnica."
+    },
+    {
+      "slug": "fresadoras-cnc",
+      "name": "Fresadoras",
+      "parent": null,
+      "intro": "Fresadoras ferramenteiras usadas para ferramentaria, manutenção e produção, com leitura digital e mesas de grande curso."
+    },
+    {
+      "slug": "retificas",
+      "name": "Retíficas",
+      "parent": null,
+      "intro": "Retíficas planas, cilíndricas e centerless usadas para acabamento de precisão, de marcas como Cincinnati, Sulmecânica e Karsters."
+    },
+    {
+      "slug": "retifica-centerless",
+      "name": "Retífica Centerless",
+      "parent": "retificas",
+      "intro": "Retíficas centerless (sem centros) usadas para produção seriada de eixos, pinos e componentes cilíndricos com acabamento superficial controlado."
+    },
+    {
+      "slug": "retifica-cilindrica",
+      "name": "Retífica Cilíndrica",
+      "parent": "retificas",
+      "intro": "Retíficas cilíndricas usadas para acabamento de eixos e peças de revolução com tolerâncias estreitas."
+    },
+    {
+      "slug": "retifica-plana",
+      "name": "Retífica Plana",
+      "parent": "retificas",
+      "intro": "Retíficas planas usadas com mesa magnética para acabamento de superfícies em ferramentaria e produção."
+    },
+    {
+      "slug": "laminadoras-de-rosca",
+      "name": "Laminadoras de Rosca",
+      "parent": null,
+      "intro": "Laminadoras de rosca usadas para fabricar parafusos e elementos de fixação por conformação a frio, com rosca mais resistente e sem perda de material."
+    },
+    {
+      "slug": "prensas",
+      "name": "Prensas",
+      "parent": null,
+      "intro": "Prensas mecânicas usadas para estamparia, corte, dobra, repuxo e furação, com a capacidade e o curso informados em cada ficha."
+    },
+    {
+      "slug": "tridimensional",
+      "name": "Tridimensional",
+      "parent": null,
+      "intro": "Máquinas de medição por coordenadas (tridimensionais) usadas para controle de qualidade, inspeção de peças e laboratórios de metrologia.",
+      "title": "Máquinas tridimensionais usadas à pronta-entrega",
+      "description": "Tridimensionais (máquinas de medição por coordenadas) usadas à pronta-entrega em São Paulo, para controle de qualidade e metrologia. Fotos reais e ficha técnica."
+    },
+    {
+      "slug": "alimentador-iemca",
+      "name": "Alimentadores de Barras",
+      "parent": null,
+      "intro": "Alimentadores automáticos de barras IEMCA usados para tornos CNC. A IEMCA é referência mundial em alimentadores de barras, com precisão e confiabilidade para produção contínua. Os modelos passam por inspeção técnica antes da venda.",
+      "title": "Alimentadores de barras IEMCA usados",
+      "description": "Alimentadores automáticos de barras IEMCA usados para tornos CNC, à pronta-entrega em São Paulo. Inspecionados antes da venda, com fotos reais e ficha técnica."
+    }
+  ]
+}

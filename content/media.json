@@ -1,0 +1,929 @@
+{
+ "site/fachada-galpao-thr-maquinas": {
+  "w": 558,
+  "h": 440,
+  "color": "#a89888",
+  "widths": [
+   400,
+   558
+  ]
+ },
+ "blog/guia-compra-maquinas-usadas": {
+  "w": 1200,
+  "h": 742,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "site/galpao-poster-wide": {
+  "w": 1600,
+  "h": 900,
+  "color": "#b8b8a8",
+  "widths": [
+   800,
+   1280,
+   1600
+  ]
+ },
+ "site/galpao-poster-tall": {
+  "w": 720,
+  "h": 1280,
+  "color": "#a8a898",
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-2": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-3": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#383828",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-4": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-5": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-6": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#d8d8d8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-7": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#888878",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-8": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#d8d8d8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-veker-modelo-litz-9": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/laminadora-de-rosca-grob-rm-54-30-toneladas-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#68a898",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/laminadora-de-rosca-grob-rm-54-30-toneladas-2": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#588878",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/laminadora-de-rosca-grob-rm-54-30-toneladas-3": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#385848",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/laminadora-de-rosca-grob-rm-54-30-toneladas-4": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#383838",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-mecanico-romi-id-20-x-1000mmm-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#d8d8c8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-mecanico-romi-id-20-x-1000mmm-2": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#d8d8d8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-mecanico-romi-id-20-x-1000mmm-3": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#c8c8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-mecanico-romi-id-20-x-1000mmm-4": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#b8b8b8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-mecanico-romi-id-20-x-1000mmm-5": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-mecanico-romi-id-20-x-1000mmm-6": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#d8c8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-mecanico-romi-id-20-x-1000mmm-7": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#d8d8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#383838",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-2": {
+  "w": 2560,
+  "h": 1920,
+  "color": "#a8a898",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-3": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#c8c8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-4": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#e8d8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-5": {
+  "w": 2560,
+  "h": 1920,
+  "color": "#b8b8b8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-6": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#b8b8b8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-7": {
+  "w": 1920,
+  "h": 2560,
+  "color": "#383838",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-8": {
+  "w": 2560,
+  "h": 1920,
+  "color": "#282828",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-index-mc-400-2003-placa-hidraulica-8-torre-14-posicoes-comando-fanuc-0i-9": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#f8f8f8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/centro-usinagem-haas-vf-7-40-2001-curso-x2134-y813-z762-rotacao-8100rpm-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#d8d8d8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/centro-usinagem-haas-vf-7-40-2001-curso-x2134-y813-z762-rotacao-8100rpm-2": {
+  "w": 800,
+  "h": 900,
+  "color": "#282818",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/centro-usinagem-haas-vf-7-40-2001-curso-x2134-y813-z762-rotacao-8100rpm-3": {
+  "w": 768,
+  "h": 864,
+  "color": "#a8a898",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-cnc-okuma-es-l611-2009-diametro-admissivel-550mm-comando-osp-u10l-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#c8b8a8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-cnc-okuma-es-l611-2009-diametro-admissivel-550mm-comando-osp-u10l-2": {
+  "w": 800,
+  "h": 900,
+  "color": "#080808",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-feeler-magnum-cut-fel-1640-gzj-2008-volteio-placa-440mm-1000mm-entre-pontos-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#081818",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-feeler-magnum-cut-fel-1640-gzj-2008-volteio-placa-440mm-1000mm-entre-pontos-2": {
+  "w": 800,
+  "h": 900,
+  "color": "#181818",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-feeler-magnum-cut-fel-1640-gzj-2008-volteio-placa-440mm-1000mm-entre-pontos-3": {
+  "w": 800,
+  "h": 900,
+  "color": "#c8c8c8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/fresadora-ferramenteiro-veker-vk-406p-2008-mesa-1245x230mm-com-digital-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#181818",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/fresadora-ferramenteiro-veker-vk-406p-2008-mesa-1245x230mm-com-digital-2": {
+  "w": 800,
+  "h": 900,
+  "color": "#080808",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/retifica-cilindrica-karsters-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/retifica-cilindrica-karsters-2": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#e8e8e8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/retifica-cilindrica-karsters-3": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#d8d8d8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/retifica-cilindrica-karsters-4": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#a8a8a8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/retifica-plana-sulmecanica-raph-60-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#b8b8b8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/retifica-plana-sulmecanica-raph-60-2": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#c8c8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/retifica-plana-sulmecanica-raph-60-3": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#b8b8b8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/retifica-plana-sulmecanica-raph-60-4": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#b8b8a8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/retifica-plana-sulmecanica-raph-60-5": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#e8e8d8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/centro-de-usinagem-horizontal-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#080808",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/centro-de-usinagem-horizontal-2": {
+  "w": 960,
+  "h": 1280,
+  "color": "#887868",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-horizontal-3": {
+  "w": 960,
+  "h": 1280,
+  "color": "#c8c8c8",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-horizontal-4": {
+  "w": 960,
+  "h": 1280,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-horizontal-5": {
+  "w": 960,
+  "h": 1280,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/torno-cnc-okuma-lt-25-my-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#b8b8a8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/torno-cnc-okuma-lt-25-my-2": {
+  "w": 1600,
+  "h": 1200,
+  "color": "#484848",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-okuma-lt-25-my-3": {
+  "w": 1600,
+  "h": 1200,
+  "color": "#282828",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-okuma-lt-25-my-4": {
+  "w": 1600,
+  "h": 1200,
+  "color": "#181818",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-okuma-lt-25-my-5": {
+  "w": 1600,
+  "h": 1200,
+  "color": "#181818",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/torno-cnc-okuma-lt-25-my-6": {
+  "w": 1200,
+  "h": 1600,
+  "color": "#282828",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "maquinas/torno-cnc-okuma-lt-25-my-7": {
+  "w": 1600,
+  "h": 1200,
+  "color": "#a8a898",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/prensa-modelo-ocp-60-1": {
+  "w": 1200,
+  "h": 1600,
+  "color": "#989898",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "maquinas/prensa-modelo-ocp-60-2": {
+  "w": 1200,
+  "h": 1600,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "maquinas/prensa-modelo-ocp-60-3": {
+  "w": 1200,
+  "h": 1600,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "maquinas/tridimensional-mitutoyo-crysta-plus-m7106-1": {
+  "w": 960,
+  "h": 1280,
+  "color": "#a8a898",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/tridimensional-mitutoyo-crysta-plus-m7106-2": {
+  "w": 1280,
+  "h": 960,
+  "color": "#c8b8a8",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "maquinas/tridimensional-mitutoyo-crysta-plus-m7106-3": {
+  "w": 960,
+  "h": 1280,
+  "color": "#989888",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/tridimensional-mitutoyo-crysta-plus-m7106-4": {
+  "w": 960,
+  "h": 1280,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/laminadora-de-rosca-cavour-modelo-tl15-1": {
+  "w": 720,
+  "h": 1280,
+  "color": "#585858",
+  "widths": [
+   400,
+   720
+  ]
+ },
+ "maquinas/laminadora-de-rosca-cavour-modelo-tl15-2": {
+  "w": 720,
+  "h": 1280,
+  "color": "#484848",
+  "widths": [
+   400,
+   720
+  ]
+ },
+ "maquinas/laminadora-de-rosca-cavour-modelo-tl15-3": {
+  "w": 720,
+  "h": 1280,
+  "color": "#a8a8a8",
+  "widths": [
+   400,
+   720
+  ]
+ },
+ "maquinas/centro-de-usinagem-mazak-2008-1": {
+  "w": 960,
+  "h": 1280,
+  "color": "#181818",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-mazak-2008-2": {
+  "w": 960,
+  "h": 1280,
+  "color": "#181818",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-mazak-2008-3": {
+  "w": 960,
+  "h": 1280,
+  "color": "#282828",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-mazak-2008-4": {
+  "w": 960,
+  "h": 1280,
+  "color": "#181818",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-mazak-2008-5": {
+  "w": 960,
+  "h": 1280,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-mazak-2008-6": {
+  "w": 960,
+  "h": 1280,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/centro-de-usinagem-mazak-2008-7": {
+  "w": 960,
+  "h": 1280,
+  "color": "#181818",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/alimentador-automatico-de-barras-iemca-boss-542-a-2013-1": {
+  "w": 800,
+  "h": 900,
+  "color": "#c8c8c8",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "maquinas/alimentador-automatico-de-barras-iemca-boss-542-a-2013-2": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#d8d8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/alimentador-automatico-de-barras-iemca-boss-542-a-2013-3": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#988878",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/alimentador-automatico-de-barras-iemca-boss-542-a-2013-4": {
+  "w": 1536,
+  "h": 2048,
+  "color": "#989888",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/alimentador-automatico-de-barras-iemca-boss-542-a-2013-5": {
+  "w": 2048,
+  "h": 1536,
+  "color": "#d8d8c8",
+  "widths": [
+   400,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "maquinas/retifica-centerless-cincinnati-220-lo-rebolo-de-200mm-com-inversor-de-frequencia-1": {
+  "w": 960,
+  "h": 1280,
+  "color": "#585858",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/retifica-centerless-cincinnati-220-lo-rebolo-de-200mm-com-inversor-de-frequencia-2": {
+  "w": 960,
+  "h": 1280,
+  "color": "#383838",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/retifica-centerless-cincinnati-220-lo-rebolo-de-200mm-com-inversor-de-frequencia-3": {
+  "w": 960,
+  "h": 1280,
+  "color": "#080808",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/retifica-centerless-cincinnati-220-lo-rebolo-de-200mm-com-inversor-de-frequencia-4": {
+  "w": 960,
+  "h": 1280,
+  "color": "#484848",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ },
+ "maquinas/retifica-centerless-cincinnati-220-lo-rebolo-de-200mm-com-inversor-de-frequencia-5": {
+  "w": 960,
+  "h": 1280,
+  "color": "#585848",
+  "widths": [
+   400,
+   800,
+   960
+  ]
+ }
+}

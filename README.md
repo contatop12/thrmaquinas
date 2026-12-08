@@ -1,0 +1,120 @@
+# THR Máquinas: site
+
+Site da [THR Máquinas](https://thrmaquinas.com.br), empresa de compra e venda de máquinas industriais usadas em São Paulo.
+
+É um site estático em HTML, CSS e TypeScript, sem framework, publicado no **Cloudflare Workers (Static Assets)**. Um script de build em TypeScript monta todas as páginas a partir dos arquivos de conteúdo em `content/`. Nenhum código roda no servidor a cada acesso.
+
+## Comandos
+
+Requer Node 22 ou mais novo (o `.node-version` fixa a 24).
+
+```bash
+npm install
+npm run dev          # servidor local em http://127.0.0.1:8788, refaz o build ao salvar
+npm run build        # gera dist/
+npm run check        # valida dist/: links, imagens, títulos, H1, JSON-LD, sitemap
+npm run typecheck    # TypeScript sem emitir arquivos
+npm run deploy       # build + check + publica no Cloudflare
+npm run deploy:dry   # o mesmo, sem publicar
+npm run media        # gera imagens otimizadas (ver "Mídia")
+```
+
+O `npm run dev` usa o próprio `wrangler dev`, então redirecionamentos, cabeçalhos e a página 404 funcionam igual à produção.
+
+## Estrutura
+
+```
+content/              conteúdo do site (o que normalmente se edita)
+  site.json           empresa: contatos, endereço, redes, avaliações, IDs do GTM e do Meta Pixel
+  catalog.json        máquinas (nome, marca, ano, destaques, ficha técnica) e categorias
+  products.import.json  fotos, descrição longa e SEO de cada máquina (importados do WordPress)
+  categories.import.json, posts.import.json   importação original do WordPress (referência)
+  posts.json          artigos do blog
+  redirects.txt       redirecionamentos manuais (ex.: máquina vendida)
+  legacy-tags.txt     tags do site antigo, viram redirecionamentos para as categorias
+  media.json          manifesto das imagens (gerado por `npm run media`)
+build/
+  build.ts            gera dist/: páginas, CSS, JS, sitemap, robots, llms.txt, _headers, _redirects
+  check.ts            verificação do resultado
+  dev.ts              servidor local
+  lib/                layout, páginas, componentes, dados, SEO (JSON-LD) e ícones
+src/
+  css/                tokens, base, componentes, seções, páginas e animações
+  ts/                 interações: menu, busca, filtros do catálogo, galeria, consentimento LGPD
+  brand/              logo vetorizado (fonte)
+public/media/         imagens e vídeos já otimizados (AVIF, WebP, WebM, MP4)
+tools/                importação do WordPress e otimização de mídia
+wrangler.jsonc        configuração do Cloudflare
+```
+
+`dist/`, `node_modules/` e `.cache/` não são versionados.
+
+## Editando o conteúdo
+
+- **Contato, endereço, redes, avaliações:** `content/site.json`.
+- **Ficha técnica, destaques dos cards, nome e ano de uma máquina:** o item dela em `content/catalog.json` (`specs` e `highlights` são listas de pares `["Rótulo", "Valor"]`).
+- **Texto longo e fotos de uma máquina:** o item com o mesmo `slug` em `content/products.import.json`.
+- **Texto e título de uma categoria:** `content/catalog.json` → `categories` (`intro`, e opcionalmente `title` e `description` para o Google).
+- **Blog:** `content/posts.json`.
+
+Depois de editar, rode `npm run build && npm run check`.
+
+### Máquina vendida
+
+1. Remova a máquina de `content/catalog.json`.
+2. Em `content/redirects.txt`, aponte a URL antiga para a categoria, para não perder o tráfego:
+   `/produto/<slug>/ /categoria-produto/<categoria>/ 301`
+
+### Máquina nova
+
+1. Coloque as fotos originais em `.cache/media-src/`.
+2. Adicione um item em `content/products.import.json` com `slug`, `title`, `categories`, `images` (nomes dos arquivos), `seoTitle`, `seoDescription`, `descriptionHtml` e `modified`.
+3. Adicione o item correspondente (mesmo `slug`) em `content/catalog.json`, com `name`, `brand`, `model`, `year`, `primary` (categoria principal), `highlights` e `specs`.
+4. Rode `npm run media` para gerar as imagens e, em seguida, `npm run build && npm run check`.
+
+## Mídia
+
+`npm run media` (`tools/optimize-media.ts`) transforma cada foto em AVIF + WebP nas larguras 400, 800, 1200 e 1600 px (nunca maiores que o original). Também grava a cor dominante de cada imagem, usada como fundo enquanto ela carrega, e gera a imagem de compartilhamento (1200×630) de cada máquina. Ele só processa o que ainda não existe; para refazer tudo, use `npm run media -- --force`.
+
+Os originais ficam em `.cache/` (fora do git, por tamanho). O resultado em `public/media/` é versionado, então o build funciona em qualquer máquina sem os originais.
+
+O vídeo do galpão na home foi recortado para 20 s, sem áudio, em WebM (VP9) e MP4 (H.264), nas versões paisagem 1280 px e retrato 540×960 para celular. Ele só carrega depois que a página termina de abrir, e não carrega com economia de dados ou com redução de movimento ativas.
+
+## SEO, GEO e AEO
+
+- URLs de máquinas e categorias iguais às do WordPress. As antigas (tags, portfólio, carrinho, sitemaps do Yoast) têm redirecionamento 301 em `_redirects`.
+- JSON-LD em todas as páginas: `LocalBusiness`, `WebSite` com busca, `BreadcrumbList`, `Product` (estado usado, ficha técnica como `additionalProperty`, sem preço), `ItemList`, `FAQPage`, `BlogPosting` e `Service`.
+- `sitemap.xml` com imagens, `robots.txt` liberando buscadores e assistentes de IA para busca (Content-Signal `search=yes, ai-input=yes, ai-train=no`).
+- `llms.txt` (resumo) e `llms-full.txt` (catálogo completo com fichas técnicas) para assistentes de IA.
+- Perguntas frequentes visíveis na página e marcadas em JSON-LD, respostas diretas no início dos textos.
+
+## Desempenho
+
+- CSS (cerca de 11 KB comprimido) e JS (cerca de 6 KB comprimido) com hash no nome e cache de 1 ano.
+- Fontes próprias em WOFF2, pré-carregadas, com fontes de fallback ajustadas para não deslocar o texto.
+- Imagem principal de cada página pré-carregada. As demais carregam sob demanda.
+- Speculation Rules: o navegador pré-renderiza a página quando o cursor para sobre um link.
+- Transições entre páginas (View Transitions): a foto do card "voa" até a galeria da máquina.
+
+## Privacidade (LGPD)
+
+GTM e Meta Pixel só carregam depois que a pessoa clica em "Aceitar" no aviso de cookies (Google Consent Mode v2 começa negado). A escolha pode ser revista na política de privacidade. Os formulários não gravam nada: eles montam a mensagem e abrem o WhatsApp.
+
+## Deploy
+
+```bash
+npx wrangler login    # uma vez, abre o navegador
+npm run deploy
+```
+
+O Worker se chama `thrmaquinas` e publica em `thrmaquinas.<conta>.workers.dev`. Para usar um token em vez do login, defina `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente.
+
+### Apontar o domínio
+
+No painel da Cloudflare: Workers & Pages → `thrmaquinas` → Settings → Domains & Routes → Add → Custom domain → `thrmaquinas.com.br` (e `www.thrmaquinas.com.br`). O domínio precisa estar na mesma conta Cloudflare.
+
+Depois de apontar, mude `workers_dev` para `false` no `wrangler.jsonc`, para não existir uma cópia do site indexável no endereço `workers.dev`.
+
+---
+
+Desenvolvido por [P12 Digital](https://p12digital.com.br/).

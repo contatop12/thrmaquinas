@@ -1,0 +1,33 @@
+/**
+ * THR Máquinas — Cloudflare Workers (Static Assets)
+ *
+ * Site 100% estático: HTML, CSS, JS e mídia saem direto da rede da Cloudflare,
+ * sem executar código por requisição (rápido e sem custo por request).
+ * Redirecionamentos do site antigo: dist/_redirects · cabeçalhos de cache/segurança: dist/_headers
+ * (ambos gerados por build/build.ts).
+ *
+ * Deploy:   npm run deploy        (build + verificação + upload)
+ * Local:    npm run dev           (http://127.0.0.1:8788)
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "thrmaquinas",
+  "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "npm run build",
+    // `wrangler dev` refaz o build quando algo muda aqui
+    "watch_dir": ["./src", "./build", "./content"]
+  },
+  "assets": {
+    "directory": "./dist",
+    // /sobre-nos → /sobre-nos/ (páginas são pasta/index.html, como no WordPress antigo)
+    "html_handling": "auto-trailing-slash",
+    // URL inexistente → dist/404.html com status 404
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  // URL de teste <nome>.<subdomínio>.workers.dev. Depois de apontar o domínio próprio,
+  // mude para false para não existir uma cópia indexável do site.
+  "workers_dev": true,
+  "preview_urls": true
+}

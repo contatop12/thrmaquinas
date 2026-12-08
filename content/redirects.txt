@@ -1,0 +1,6 @@
+# Redirecionamentos manuais (entram no dist/_redirects antes das regras automáticas).
+# Formato: <de> <para> 301   (uma regra por linha; linhas com # são ignoradas)
+#
+# Máquina vendida: tire o produto de content/catalog.json e aponte a URL antiga para a categoria,
+# para não perder o tráfego nem a posição no Google. Exemplo:
+# /produto/torno-cnc-okuma-lt-25-my/ /categoria-produto/tornos/tornos-cnc/ 301

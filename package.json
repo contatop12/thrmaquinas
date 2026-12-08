@@ -1,0 +1,36 @@
+{
+  "name": "thrmaquinas-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da THR Máquinas — compra e venda de máquinas industriais usadas. HTML, CSS e TypeScript em Cloudflare Workers (Static Assets).",
+  "type": "module",
+  "scripts": {
+    "import:wp": "tsx tools/import-wp.ts",
+    "media": "tsx tools/optimize-media.ts",
+    "build": "tsx build/build.ts",
+    "dev": "tsx build/dev.ts",
+    "check": "tsx build/check.ts",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && npm run check && wrangler deploy",
+    "deploy:dry": "npm run build && npm run check && wrangler deploy --dry-run"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@types/html-minifier-terser": "^7.0.2",
+    "@types/node": "^26.6.11",
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.28.2",
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.33.0",
+    "lucide-static": "^1.88.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.40.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.1"
+  }
+}
