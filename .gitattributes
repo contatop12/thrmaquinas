@@ -1,0 +1,11 @@
+# Fins de linha LF em todo o projeto, inclusive em clones no Windows
+* text=auto eol=lf
+
+# Binários (mídia e fontes)
+*.avif binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.webm binary
+*.mp4 binary
+*.woff2 binary
