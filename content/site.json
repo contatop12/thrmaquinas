@@ -1,0 +1,59 @@
+{
+  "name": "THR Máquinas",
+  "url": "https://thrmaquinas.com.br",
+  "tagline": "Compra e venda de máquinas industriais usadas em São Paulo",
+  "description": "A THR Máquinas compra e vende máquinas industriais usadas em São Paulo: tornos CNC, centros de usinagem, retíficas, fresadoras, prensas e laminadoras de rosca à pronta-entrega. Também compramos sua máquina parada, com pagamento à vista.",
+  "founder": "Thiago Resende",
+  "foundingYear": 2008,
+  "phone": "+55 11 97544-2801",
+  "phoneDisplay": "(11) 97544-2801",
+  "whatsapp": "5511975442801",
+  "whatsappGreeting": "Olá! Vim através do site e gostaria de informações.",
+  "email": "thr.maquinas78@gmail.com",
+  "address": {
+    "street": "Rua Antônio Gonçalves Campos, 355",
+    "city": "São Paulo",
+    "region": "SP",
+    "postalCode": "02285-010",
+    "country": "BR"
+  },
+  "mapsQuery": "Rua Antonio Goncalves Campos 355, São Paulo, SP, 02285-010",
+  "areaServed": "Brasil",
+  "segments": ["empresa de usinagem", "empresa automotiva", "empresa de estamparia", "empresa da linha branca", "empresa da área aeroespacial"],
+  "social": {
+    "instagram": "https://www.instagram.com/thrmaquinas",
+    "facebook": "https://www.facebook.com/profile.php?id=61558460152922",
+    "linkedin": "https://www.linkedin.com/in/thiago-resende-36241b40/",
+    "tiktok": "https://www.tiktok.com/@thr.maquinas"
+  },
+  "analytics": {
+    "gtm": "GTM-TLSDMG4V",
+    "metaPixel": "1071829770566851"
+  },
+  "reviews": {
+    "source": "Google",
+    "count": 32,
+    "items": [
+      { "author": "Leonardo Lima", "text": "Por diversas vezes comprei máquinas e vendi máquinas para a THR e nunca tive problema algum, uma ótima parceria! Recomendo a todos!" },
+      { "author": "Milena ABS", "text": "Uma empresa antiga no mercado, extremamente profissional, com um excelente atendimento e máquinas 100%!" },
+      { "author": "Stefany Osório", "text": "Atendimento excelente e a máquina superou nossas expectativas. Voltarei a fazer novos negócios." },
+      { "author": "Arthur Resende", "text": "Melhor lugar para comprar máquinas. E um ótimo atendimento." },
+      { "author": "Diego Neves", "text": "Ótimo atendimento. Negociação justa!" },
+      { "author": "Ricardo Akio", "text": "Ótima experiência, máquinas de qualidade." },
+      { "author": "Allan Freitas", "text": "Muito boa. Excelente atendimento." },
+      { "author": "Vera Lúcia da Silva", "text": "Espetacular!" }
+    ]
+  },
+  "otherMachines": [
+    "Eletroerosão",
+    "Geradoras de engrenagens",
+    "Injetoras",
+    "Máquinas a laser",
+    "Máquinas de conformação",
+    "Máquinas de corte e dobra",
+    "Máquinas de solda",
+    "Torno cabeçote móvel CNC",
+    "Torno convencional",
+    "Torno multifuso"
+  ]
+}
