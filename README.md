@@ -17,6 +17,7 @@ npm run typecheck    # TypeScript sem emitir arquivos
 npm run deploy       # build + check + publica no Cloudflare
 npm run deploy:dry   # o mesmo, sem publicar
 npm run media        # gera imagens otimizadas (ver "Mídia")
+npm run media:video  # refaz o vídeo de fundo da home e os pôsteres (requer ffmpeg)
 ```
 
 O `npm run dev` usa o próprio `wrangler dev`, então redirecionamentos, cabeçalhos e a página 404 funcionam igual à produção.
@@ -81,7 +82,7 @@ Os originais ficam em `.cache/` (fora do git, por tamanho). O resultado em `publ
 
 **Ampliação com IA:** só a foto da fachada do galpão foi ampliada com IA (Codex), porque a única versão existente tinha 558×440 e ficava esticada na tela. O resultado foi conferido contra a original, e a plaquinha com o logo na parede foi mantida da foto real. Fotos de máquinas **não** são ampliadas com IA: nos testes, o gerador alterou desgaste, letreiros e enquadramento, e isso falsearia o estado do equipamento à venda. Para foto de máquina com pouca resolução, o caminho é fotografar de novo.
 
-O vídeo do galpão na home foi recortado para 20 s, sem áudio, em WebM (VP9) e MP4 (H.264), nas versões paisagem 1280 px e retrato 540×960 para celular. Ele só carrega depois que a página termina de abrir, e não carrega com economia de dados ou com redução de movimento ativas.
+O vídeo do galpão na home é gerado por `npm run media:video` (`tools/encode-hero-video.ts`) a partir do original em `.cache/video/hero.mp4`. O script recorta 20 s, tira o áudio, estabiliza a imagem (foi gravada com o celular na mão), passa para 30 fps e aplica uma leve redução de ruído e nitidez. Depois gera WebM (VP9) e MP4 (H.264) em três versões: 1920 px para telas grandes, 1280 px para as demais e 720×1280 (retrato) para celular. Também grava os pôsteres, que o `npm run media` converte em seguida. O vídeo só carrega depois que a página termina de abrir, e não carrega com economia de dados ou com redução de movimento ativas. A versão de 1920 px também não carrega em conexão 3G.
 
 ## SEO, GEO e AEO
 

@@ -16,13 +16,12 @@
 .js [data-reveal-group].is-in > * { opacity: 1; translate: none; }
 
 /* Entrada do hero: uma sequência única no carregamento */
-.js .hero__title, .js .hero__for, .js .hero__lead, .js .hero__actions, .js .hero__plate {
+.js .hero__title, .js .hero__for, .js .hero__lead, .js .hero__actions {
   animation: rise .9s var(--ease) both;
 }
 .js .hero__for { animation-delay: .12s; }
 .js .hero__lead { animation-delay: .22s; }
 .js .hero__actions { animation-delay: .32s; }
-.js .hero__plate { animation-delay: .45s; }
 
 /* Barra de progresso via scroll-driven animations quando disponível */
 @supports (animation-timeline: scroll()) {

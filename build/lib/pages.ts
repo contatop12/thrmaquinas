@@ -69,14 +69,15 @@ export function home(): PageDef {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" data-hero-video>
     <picture>
-      <source media="(max-width: 700px)" type="image/avif" srcset="${media['site/galpao-poster-tall'].widths.map((w) => `/media/site/galpao-poster-tall-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
-      <source media="(max-width: 700px)" type="image/webp" srcset="${media['site/galpao-poster-tall'].widths.map((w) => `/media/site/galpao-poster-tall-${w}.webp ${w}w`).join(', ')}" sizes="100vw">
-      <source type="image/avif" srcset="${media['site/galpao-poster-wide'].widths.map((w) => `/media/site/galpao-poster-wide-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
-      <img src="/media/site/galpao-poster-wide-1280.webp" srcset="${media['site/galpao-poster-wide'].widths.map((w) => `/media/site/galpao-poster-wide-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="sync">
+      <source media="(max-width: 700px)" type="image/avif" srcset="${media['site/galpao-hero-tall'].widths.map((w) => `/media/site/galpao-hero-tall-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
+      <source media="(max-width: 700px)" type="image/webp" srcset="${media['site/galpao-hero-tall'].widths.map((w) => `/media/site/galpao-hero-tall-${w}.webp ${w}w`).join(', ')}" sizes="100vw">
+      <source type="image/avif" srcset="${media['site/galpao-hero-wide'].widths.map((w) => `/media/site/galpao-hero-wide-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
+      <img src="/media/site/galpao-hero-wide-1280.webp" srcset="${media['site/galpao-hero-wide'].widths.map((w) => `/media/site/galpao-hero-wide-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="sync">
     </picture>
     <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
-      data-wide="/media/video/galpao-1280.webm|/media/video/galpao-1280.mp4"
-      data-tall="/media/video/galpao-540x960.webm|/media/video/galpao-540x960.mp4"></video>
+      data-hd="/media/video/galpao-hero-1920.webm|/media/video/galpao-hero-1920.mp4"
+      data-wide="/media/video/galpao-hero-1280.webm|/media/video/galpao-hero-1280.mp4"
+      data-tall="/media/video/galpao-hero-720x1280.webm|/media/video/galpao-hero-720x1280.mp4"></video>
   </div>
   <div class="wrap hero__inner">
     <h1 id="hero-title" class="hero__title">Compra e venda de máquinas industriais usadas</h1>
@@ -86,14 +87,6 @@ export function home(): PageDef {
       ${waButton(whatsappUrl(), 'Falar com a THR', 'btn--lg')}
       <a class="btn btn--outline-light btn--lg" href="/maquinas/">${icon('factory')}<span>Ver as ${count} máquinas</span></a>
     </div>
-  </div>
-  <div class="hero__plate-wrap wrap">
-    <dl class="hero__plate">
-      <div><dt>Máquinas disponíveis</dt><dd data-count="${count}">${count}</dd></div>
-      <div><dt>No mercado desde</dt><dd>${site.foundingYear}</dd></div>
-      <div><dt>Avaliações no Google</dt><dd data-count="${site.reviews.count}">${site.reviews.count}</dd></div>
-      <div><dt>Compra de máquinas</dt><dd>À vista</dd></div>
-    </dl>
   </div>
   <button class="hero__toggle icon-btn" type="button" data-video-toggle aria-label="Pausar vídeo de fundo" hidden>${icon('pause', 'icon i-pause')}${icon('play', 'icon i-play')}</button>
 </section>
@@ -207,7 +200,7 @@ ${ctaBand({ title: 'Procurando uma máquina específica?', text: 'Se ela não es
     main,
     bodyClass: 'is-home',
     preload: raw(
-      preload('site/galpao-poster-tall', '100vw', '(max-width: 700px)').value + preload('site/galpao-poster-wide', '100vw', '(min-width: 701px)').value,
+      preload('site/galpao-hero-tall', '100vw', '(max-width: 700px)').value + preload('site/galpao-hero-wide', '100vw', '(min-width: 701px)').value,
     ),
     jsonld: [webPage({ path: '/', title, description }), faqPage(HOME_FAQ), itemList(latest, 'Máquinas recém-chegadas')],
   };
@@ -575,12 +568,6 @@ ${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na comp
   <div class="wrap">
     ${sectionHead({ id: 'values-title', title: 'No que acreditamos' })}
     <ul class="values" data-reveal-group>${values.map(([t, d]) => html`<li><h3>${t}</h3><p>${d}</p></li>`)}</ul>
-    <dl class="hero__plate hero__plate--light">
-      <div><dt>No mercado desde</dt><dd>${site.foundingYear}</dd></div>
-      <div><dt>Máquinas disponíveis</dt><dd>${count}</dd></div>
-      <div><dt>Avaliações no Google</dt><dd>${site.reviews.count}</dd></div>
-      <div><dt>Categorias</dt><dd>${topCategories().length}</dd></div>
-    </dl>
   </div>
 </section>
 <section class="section" aria-labelledby="rev-title">

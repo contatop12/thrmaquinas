@@ -118,7 +118,9 @@ function initHeroVideo(): void {
   if (reducedMotion() || conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? '')) return;
   onIdle(() => {
     const tall = matchMedia('(max-width: 700px)').matches;
-    const [webm, mp4] = (tall ? video.dataset.tall! : video.dataset.wide!).split('|');
+    // 1920 só quando a tela pede (largura × DPR) e a conexão não é lenta
+    const hd = innerWidth * devicePixelRatio > 1400 && !/3g$/.test(conn?.effectiveType ?? '');
+    const [webm, mp4] = (tall ? video.dataset.tall! : hd ? video.dataset.hd! : video.dataset.wide!).split('|');
     video.innerHTML = `<source src="${webm}" type="video/webm"><source src="${mp4}" type="video/mp4">`;
     video.load();
     video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
@@ -140,28 +142,6 @@ function initHeroVideo(): void {
   }, 1200);
 }
 
-// ---------- Contadores ----------
-function initCounters(): void {
-  const els = $$<HTMLElement>('[data-count]');
-  if (!els.length || reducedMotion()) return;
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      const el = e.target as HTMLElement;
-      const to = Number(el.dataset.count);
-      const t0 = performance.now();
-      const dur = 1100;
-      const step = (t: number) => {
-        const p = Math.min(1, (t - t0) / dur);
-        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-  });
-  els.forEach((el) => io.observe(el));
-}
 
 // ---------- Carrossel de avaliações ----------
 function initScrollers(): void {
@@ -280,7 +260,6 @@ initNav();
 initReveal();
 initTyped();
 initHeroVideo();
-initCounters();
 initScrollers();
 initMaps();
 initShare();

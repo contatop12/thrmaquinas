@@ -119,8 +119,9 @@ async function brand() {
   await responsive(join(SRC, '2024-07-artigo-1.jpg'), 'blog/guia-compra-maquinas-usadas');
   await ogImage(join(SRC, '2024-07-artigo-1.jpg'), 'guia-completo-para-a-compra-de-maquinas-usadas-o-que-voce-precisa-saber');
   // Pôsteres do vídeo do galpão (LCP do hero)
-  await responsive(join(VIDEO, 'poster-wide.png'), 'site/galpao-poster-wide', { widths: [800, 1280, 1600] });
-  await responsive(join(VIDEO, 'poster-tall.png'), 'site/galpao-poster-tall', { widths: [480, 720] });
+  // (gerados por tools/encode-hero-video.ts a partir do primeiro quadro do vídeo tratado)
+  await responsive(join(VIDEO, 'poster-wide.png'), 'site/galpao-hero-wide', { widths: [800, 1280, 1600, 1920] });
+  await responsive(join(VIDEO, 'poster-tall.png'), 'site/galpao-hero-tall', { widths: [480, 720] });
 
   // OG padrão: foto do galpão + faixa azul com o logo branco
   const logoW = await sharp(Buffer.from(svg.replace('currentColor', '#FFFFFF'))).resize({ width: 300 }).png().toBuffer();

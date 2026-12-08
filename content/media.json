@@ -19,17 +19,18 @@
    1200
   ]
  },
- "site/galpao-poster-wide": {
-  "w": 1600,
-  "h": 900,
+ "site/galpao-hero-wide": {
+  "w": 1920,
+  "h": 1080,
   "color": "#b8b8a8",
   "widths": [
    800,
    1280,
-   1600
+   1600,
+   1920
   ]
  },
- "site/galpao-poster-tall": {
+ "site/galpao-hero-tall": {
   "w": 720,
   "h": 1280,
   "color": "#a8a898",

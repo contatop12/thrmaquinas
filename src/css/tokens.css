@@ -81,6 +81,6 @@
   --r-lg: 14px;
   --shadow-1: 0 1px 2px rgb(10 27 63 / .08), 0 2px 8px rgb(10 27 63 / .06);
   --shadow-2: 0 2px 4px rgb(10 27 63 / .08), 0 14px 32px -8px rgb(10 27 63 / .22);
-  --header-h: 76px;
+  --header-h: 88px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
