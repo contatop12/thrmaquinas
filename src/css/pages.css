@@ -77,7 +77,7 @@
 @media (max-width: 700px) { .lightbox__nav { position: absolute; bottom: 1rem; margin: 0; } .lightbox__nav--prev { left: 1rem; } .lightbox__nav--next { right: 1rem; } .lightbox[open] { grid-template-columns: 1fr; } }
 
 /* ================= Vender ================= */
-.sell-hero { padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); background: var(--concrete); }
+.sell-hero { padding-block: clamp(2rem, 4vw, 3rem) var(--section); background: var(--concrete); }
 .sell-hero__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: 1.1fr .9fr; align-items: center; }
 .sell-hero .crumbs { margin-bottom: 1.25rem; }
 .sell-hero__photo { margin: 0; position: relative; }

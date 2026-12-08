@@ -80,7 +80,12 @@ Depois de editar, rode `npm run build && npm run check`.
 
 Os originais ficam em `.cache/` (fora do git, por tamanho). O resultado em `public/media/` é versionado, então o build funciona em qualquer máquina sem os originais.
 
-**Ampliação com IA:** só a foto da fachada do galpão foi ampliada com IA (Codex), porque a única versão existente tinha 558×440 e ficava esticada na tela. O resultado foi conferido contra a original, e a plaquinha com o logo na parede foi mantida da foto real. Fotos de máquinas **não** são ampliadas com IA: nos testes, o gerador alterou desgaste, letreiros e enquadramento, e isso falsearia o estado do equipamento à venda. Para foto de máquina com pouca resolução, o caminho é fotografar de novo.
+**Ampliação com IA:** duas imagens do site foram refeitas com IA (Codex), sempre conferidas contra a original:
+
+- **Fachada do galpão:** a única versão existente tinha 558×440 e ficava esticada na tela. A plaquinha com o logo na parede foi mantida da foto real.
+- **Fundo do topo da home:** o primeiro quadro do vídeo do galpão, que saía mole por ser de celular. A versão nítida mantém a mesma cena e o mesmo enquadramento, mas um adesivo pequeno da fresadora verde virou um mostrador. Os arquivos ficam em `.cache/video/galpao-fundo-wide.png` (1920×1080) e `galpao-fundo-tall.png` (720×1280, mesmo recorte central do vídeo de celular). Quando existem, o `npm run media` usa esses arquivos no lugar dos pôsteres do vídeo, inclusive na imagem de compartilhamento.
+
+Fotos de máquinas **não** são ampliadas com IA: nos testes, o gerador alterou desgaste, letreiros e enquadramento, e isso falsearia o estado do equipamento à venda. Para foto de máquina com pouca resolução, o caminho é fotografar de novo.
 
 O vídeo do galpão na home é gerado por `npm run media:video` (`tools/encode-hero-video.ts`) a partir do original em `.cache/video/hero.mp4`. O script recorta 20 s, tira o áudio, estabiliza a imagem (foi gravada com o celular na mão), passa para 30 fps e aplica uma leve redução de ruído e nitidez. Depois gera WebM (VP9) e MP4 (H.264) em três versões: 1920 px para telas grandes, 1280 px para as demais e 720×1280 (retrato) para celular. Também grava os pôsteres, que o `npm run media` converte em seguida. O vídeo só carrega depois que a página termina de abrir, e não carrega com economia de dados ou com redução de movimento ativas. A versão de 1920 px também não carrega em conexão 3G.
 
