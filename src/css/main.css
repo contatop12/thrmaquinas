@@ -1,0 +1,13 @@
+/*
+ * THR Máquinas — folha de estilo principal (bundled pelo Lightning CSS)
+ *
+ * Conceito visual: "plaqueta de identificação". As fichas das máquinas lembram as plaquetas
+ * de alumínio rebitadas nos equipamentos; o amarelo vem da sinalização de piso do galpão;
+ * o azul é o do logo. Tipografia: Big Shoulders Display (títulos, placas) + Barlow (texto).
+ */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./sections.css";
+@import "./pages.css";
+@import "./motion.css";

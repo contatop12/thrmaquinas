@@ -1,0 +1,86 @@
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("/fonts/big-shoulders-display-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+/* Fallback métrico para reduzir o salto de layout enquanto a fonte carrega */
+@font-face {
+  font-family: "Barlow Fallback";
+  src: local("Arial");
+  size-adjust: 93%;
+  ascent-override: 104%;
+  descent-override: 21%;
+}
+@font-face {
+  font-family: "Display Fallback";
+  src: local("Arial Narrow"), local("Arial");
+  size-adjust: 80%;
+  ascent-override: 115%;
+}
+
+:root {
+  /* Cor */
+  --blue: #00348d;          /* azul do logo */
+  --blue-600: #0b47b8;      /* links e hover */
+  --blue-900: #0a1b3f;      /* fundos escuros (aço azulado) */
+  --blue-950: #061230;
+  --ink: #14213a;           /* texto */
+  --ink-2: #47536a;         /* texto secundário */
+  --paper: #f6f7f5;         /* fundo base */
+  --concrete: #e8ebe7;      /* piso do galpão */
+  --steel: #e2e7ee;         /* seções frias */
+  --line: #cdd3dc;
+  --safety: #ffc21a;        /* amarelo de sinalização */
+  --wa: #0e7c41;            /* verde WhatsApp com contraste AA */
+  --wa-700: #0a6535;
+  --white: #fff;
+
+  /* Placa de alumínio escovado */
+  --plate-bg:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .28) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f4f6f9 0%, #e1e6ed 55%, #d6dce5 100%);
+  --rivet: radial-gradient(circle, #8f9aab 0 2px, #f8f9fb 2.6px, #b4bdc9 3.4px, transparent 4px);
+
+  /* Tipografia */
+  --font-display: "Big Shoulders Display", "Display Fallback", "Arial Narrow", sans-serif;
+  --font-text: "Barlow", "Barlow Fallback", system-ui, sans-serif;
+  --fs-xs: .875rem;   /* 14 */
+  --fs-sm: 1rem;      /* 16 */
+  --fs-base: 1.125rem;/* 18 */
+  --fs-md: 1.3125rem; /* 21 */
+  --fs-lg: 1.5rem;    /* 24 */
+  --fs-xl: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);     /* 28–36 */
+  --fs-2xl: clamp(2.25rem, 1.4rem + 3.2vw, 3.5rem);   /* 36–56 */
+  --fs-3xl: clamp(2.75rem, 1.5rem + 5.4vw, 5.75rem);  /* 44–92 */
+
+  /* Espaço e forma */
+  --wrap: 1240px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section: clamp(4rem, 3rem + 5vw, 7rem);
+  --r-sm: 4px;
+  --r: 8px;
+  --r-lg: 14px;
+  --shadow-1: 0 1px 2px rgb(10 27 63 / .08), 0 2px 8px rgb(10 27 63 / .06);
+  --shadow-2: 0 2px 4px rgb(10 27 63 / .08), 0 14px 32px -8px rgb(10 27 63 / .22);
+  --header-h: 76px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

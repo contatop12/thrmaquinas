@@ -1,0 +1,43 @@
+/* ================= Movimento ================= */
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ping { 0% { transform: scale(1); opacity: .8; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Revelação ao rolar (só com JS ativo: html.js) */
+.js [data-reveal] { opacity: 0; translate: 0 22px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
+.js [data-reveal].is-in { opacity: 1; translate: none; }
+.js .section-title[data-reveal] { opacity: 1; translate: none; clip-path: inset(0 0 100% 0); transition: clip-path .9s var(--ease); }
+.js .section-title[data-reveal].is-in { clip-path: inset(0 0 -10% 0); }
+.js [data-reveal-group] > * { opacity: 0; translate: 0 26px; transition: opacity .6s var(--ease), translate .6s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-reveal-group].is-in > * { opacity: 1; translate: none; }
+
+/* Entrada do hero: uma sequência única no carregamento */
+.js .hero__title, .js .hero__for, .js .hero__lead, .js .hero__actions, .js .hero__plate {
+  animation: rise .9s var(--ease) both;
+}
+.js .hero__for { animation-delay: .12s; }
+.js .hero__lead { animation-delay: .22s; }
+.js .hero__actions { animation-delay: .32s; }
+.js .hero__plate { animation-delay: .45s; }
+
+/* Barra de progresso via scroll-driven animations quando disponível */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress span { animation: progress linear both; animation-timeline: scroll(root); }
+  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Transições entre páginas (navegação entre documentos) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal], .js [data-reveal-group] > * { opacity: 1; translate: none; }
+  .js .section-title[data-reveal] { clip-path: none; }
+  .segments__track { animation: none; }
+  @view-transition { navigation: none; }
+}
