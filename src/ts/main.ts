@@ -7,6 +7,7 @@ import { initCatalog } from './catalog';
 import { initGallery } from './gallery';
 import { initConsent, track } from './consent';
 import { $, $$, reducedMotion, onIdle } from './dom';
+import { captureAttribution, getAttribution } from './attribution';
 
 // ---------- Cabeçalho: estado ao rolar + progresso de leitura (fallback) ----------
 function initHeader(): void {
@@ -216,6 +217,18 @@ function initShare(): void {
   }
 }
 
+// ---------- Envio do lead para a planilha (Worker /api/lead) ----------
+function sendLead(kind: string | undefined, data: FormData): void {
+  const f = (k: string) => String(data.get(k) ?? '').trim();
+  const sell = kind === 'sell';
+  const campos: Record<string, string> = sell
+    ? { 'Formulário': 'Venda de máquina', Empresa: f('Empresa'), 'Tipo de máquina': f('Tipo de máquina'), 'Marca e modelo': f('Marca e modelo'), Ano: f('Ano'), Cidade: f('Cidade'), 'Situação': f('Situação'), Mensagem: f('Observações') }
+    : { 'Formulário': 'Contato', Assunto: f('Assunto'), Mensagem: f('Mensagem') };
+  const a = getAttribution();
+  const body = JSON.stringify({ formulario: sell ? 'venda' : 'contato', nome: f('Nome'), telefone: f('Telefone'), website: f('website'), campos, pagina: location.pathname, landing: a.landing, referrer: a.referrer, utm: a.utm });
+  fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => {});
+}
+
 // ---------- Formulários que abrem o WhatsApp ----------
 function initWaForms(): void {
   const phone = (document.querySelector('a.wa-float') as HTMLAnchorElement | null)?.href.match(/wa\.me\/(\d+)/)?.[1];
@@ -235,9 +248,11 @@ function initWaForms(): void {
       err.hidden = true;
       const kind = form.dataset.waForm;
       const lines = [kind === 'sell' ? 'Olá! Quero vender uma máquina industrial.' : 'Olá! Vim pelo site da THR Máquinas.', ''];
-      for (const [k, v] of new FormData(form)) if (String(v).trim()) lines.push(`*${k}:* ${String(v).trim()}`);
+      const data = new FormData(form);
+      for (const [k, v] of data) if (k !== 'Telefone' && k !== 'website' && String(v).trim()) lines.push(`*${k}:* ${String(v).trim()}`);
       if (kind === 'sell') lines.push('', 'Vou enviar as fotos da máquina nesta conversa.');
       track('whatsapp_form', { form: kind });
+      sendLead(kind, data);
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
   }
@@ -259,6 +274,7 @@ function initTracking(): void {
   });
 }
 
+captureAttribution();
 initHeader();
 initNav();
 initReveal();

@@ -14,5 +14,5 @@
     "verbatimModuleSyntax": false,
     "esModuleInterop": true
   },
-  "include": ["build/**/*.ts", "src/ts/**/*.ts", "tools/**/*.ts"]
+  "include": ["build/**/*.ts", "src/ts/**/*.ts", "src/worker/**/*.ts", "tools/**/*.ts"]
 }

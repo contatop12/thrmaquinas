@@ -101,7 +101,7 @@ O vídeo do galpão na home foi recortado para 20 s, sem áudio, em WebM (VP9) e
 
 ## Privacidade (LGPD)
 
-GTM e Meta Pixel só carregam depois que a pessoa clica em "Aceitar" no aviso de cookies (Google Consent Mode v2 começa negado). A escolha pode ser revista na política de privacidade. Os formulários não gravam nada: eles montam a mensagem e abrem o WhatsApp.
+GTM e Meta Pixel só carregam depois que a pessoa clica em "Aceitar" no aviso de cookies (Google Consent Mode v2 começa negado). A escolha pode ser revista na política de privacidade. Os formulários montam a mensagem e abrem o WhatsApp e, ao mesmo tempo, enviam o lead (`POST /api/lead`, Worker em `src/worker/index.ts`) ao webhook do n8n, que grava na planilha da THR. A URL fica no secret `LEAD_WEBHOOK_URL` (`npx wrangler secret put LEAD_WEBHOOK_URL`). UTMs e gclid/fbclid são guardados no `localStorage` (`src/ts/attribution.ts`) e seguem junto. O campo oculto `website` é a armadilha de robôs.
 
 ## Deploy
 

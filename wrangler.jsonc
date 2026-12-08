@@ -1,8 +1,8 @@
 /**
  * THR Máquinas — Cloudflare Workers (Static Assets)
  *
- * Site 100% estático: HTML, CSS, JS e mídia saem direto da rede da Cloudflare,
- * sem executar código por requisição (rápido e sem custo por request).
+ * Site estático: HTML, CSS, JS e mídia saem direto da rede da Cloudflare, sem executar código.
+ * Único código no servidor: POST /api/lead (src/worker/index.ts), que envia o lead ao n8n.
  * Redirecionamentos do site antigo: dist/_redirects · cabeçalhos de cache/segurança: dist/_headers
  * (ambos gerados por build/build.ts).
  *
@@ -12,6 +12,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "thrmaquinas",
+  "main": "src/worker/index.ts",
   "compatibility_date": "2026-11-01",
   "build": {
     "command": "npm run build",
@@ -20,6 +21,9 @@
   },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // só /api/* passa pelo Worker; o resto sai direto dos assets (com _redirects e _headers)
+    "run_worker_first": ["/api/*"],
     // /sobre-nos → /sobre-nos/ (páginas são pasta/index.html, como no WordPress antigo)
     "html_handling": "auto-trailing-slash",
     // URL inexistente → dist/404.html com status 404

@@ -486,6 +486,7 @@ export function sell(): PageDef {
         <div class="field"><label for="s-nome">Seu nome</label><input id="s-nome" name="Nome" required autocomplete="name"></div>
         <div class="field"><label for="s-empresa">Empresa <span class="opt">(opcional)</span></label><input id="s-empresa" name="Empresa" autocomplete="organization"></div>
       </div>
+      <div class="field"><label for="s-tel">Seu WhatsApp</label><input id="s-tel" name="Telefone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678"></div>
       <div class="form__row">
         <div class="field"><label for="s-tipo">Tipo de máquina</label><input id="s-tipo" name="Tipo de máquina" required placeholder="Ex.: torno CNC, prensa, retífica" list="tipos"></div>
         <div class="field"><label for="s-marca">Marca e modelo</label><input id="s-marca" name="Marca e modelo" required placeholder="Ex.: Romi GL 240"></div>
@@ -502,9 +503,10 @@ export function sell(): PageDef {
         </div>
       </fieldset>
       <div class="field"><label for="s-obs">Observações <span class="opt">(opcional)</span></label><textarea id="s-obs" name="Observações" rows="3" placeholder="Comando, acessórios, motivo da venda…"></textarea></div>
+      <div class="sr-only" aria-hidden="true"><label>Não preencha este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="form__error" data-form-error hidden role="alert"></p>
       <button class="btn btn--wa btn--lg btn--block" type="submit">${brand('whatsapp')}<span>Enviar pelo WhatsApp</span></button>
-      <p class="form__note">Ao enviar, você abre uma conversa com a THR no WhatsApp. Nada é gravado neste site.</p>
+      <p class="form__note">Ao enviar, abrimos uma conversa com a THR no WhatsApp e os dados chegam à nossa equipe, que os usa só para responder ao seu pedido.</p>
     </form>
   </div>
 </section>
@@ -616,6 +618,7 @@ ${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para
     <form class="form card" data-wa-form="contact" novalidate aria-labelledby="contact-form-title">
       <h2 id="contact-form-title" class="section-title section-title--sm">Mande uma mensagem</h2>
       <div class="field"><label for="c-nome">Seu nome</label><input id="c-nome" name="Nome" required autocomplete="name"></div>
+      <div class="field"><label for="c-tel">Seu WhatsApp</label><input id="c-tel" name="Telefone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678"></div>
       <fieldset class="field">
         <legend>Assunto</legend>
         <div class="radios">
@@ -623,9 +626,10 @@ ${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para
         </div>
       </fieldset>
       <div class="field"><label for="c-msg">Mensagem</label><textarea id="c-msg" name="Mensagem" rows="4" required placeholder="Qual máquina você procura ou quer vender?"></textarea></div>
+      <div class="sr-only" aria-hidden="true"><label>Não preencha este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="form__error" data-form-error hidden role="alert"></p>
       <button class="btn btn--wa btn--lg btn--block" type="submit">${brand('whatsapp')}<span>Enviar pelo WhatsApp</span></button>
-      <p class="form__note">O envio abre uma conversa no WhatsApp com sua mensagem. Nada é gravado neste site.</p>
+      <p class="form__note">O envio abre uma conversa no WhatsApp com sua mensagem e os dados chegam à nossa equipe, que os usa só para responder ao seu pedido.</p>
     </form>
   </div>
 </section>
@@ -728,7 +732,7 @@ ${pageHead({ crumbs, title: 'Política de privacidade', lead: 'A sua privacidade
     <p>${site.name}, com endereço na ${fullAddress()}. Contato para assuntos de privacidade: <a href="mailto:${site.email}">${site.email}</a>.</p>
     <h2>Dados que tratamos</h2>
     <ul>
-      <li><strong>Mensagens que você envia:</strong> os formulários do site não gravam dados. Eles apenas montam uma mensagem e abrem o WhatsApp; os dados passam a ser tratados na conversa, para responder ao seu pedido de compra, venda ou informação.</li>
+      <li><strong>Mensagens que você envia:</strong> os formulários montam a mensagem e abrem o WhatsApp, e também enviam os dados preenchidos (nome, telefone e o que você escreveu) à equipe da THR, com a página e a origem do acesso (por exemplo, o anúncio ou a busca que trouxe você). Eles ficam guardados em planilha da empresa, só para responder ao seu pedido de compra, venda ou informação (LGPD, art. 7º, I e V).</li>
       <li><strong>Contato direto:</strong> quando você nos liga, envia e-mail ou mensagem, usamos esses dados só para atender sua solicitação e dar andamento a negociações.</li>
       <li><strong>Dados de navegação:</strong> com o seu consentimento, usamos ferramentas de medição e anúncios (Google Tag Manager, Google Analytics e Meta Pixel) para entender o uso do site e melhorar nossas campanhas.</li>
     </ul>
