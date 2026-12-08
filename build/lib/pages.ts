@@ -69,14 +69,15 @@ export function home(): PageDef {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" data-hero-video>
     <picture>
-      <source media="(max-width: 700px)" type="image/avif" srcset="${media['site/galpao-poster-tall'].widths.map((w) => `/media/site/galpao-poster-tall-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
-      <source media="(max-width: 700px)" type="image/webp" srcset="${media['site/galpao-poster-tall'].widths.map((w) => `/media/site/galpao-poster-tall-${w}.webp ${w}w`).join(', ')}" sizes="100vw">
-      <source type="image/avif" srcset="${media['site/galpao-poster-wide'].widths.map((w) => `/media/site/galpao-poster-wide-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
-      <img src="/media/site/galpao-poster-wide-1280.webp" srcset="${media['site/galpao-poster-wide'].widths.map((w) => `/media/site/galpao-poster-wide-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="sync">
+      <source media="(max-width: 700px)" type="image/avif" srcset="${media['site/galpao-hero-tall'].widths.map((w) => `/media/site/galpao-hero-tall-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
+      <source media="(max-width: 700px)" type="image/webp" srcset="${media['site/galpao-hero-tall'].widths.map((w) => `/media/site/galpao-hero-tall-${w}.webp ${w}w`).join(', ')}" sizes="100vw">
+      <source type="image/avif" srcset="${media['site/galpao-hero-wide'].widths.map((w) => `/media/site/galpao-hero-wide-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
+      <img src="/media/site/galpao-hero-wide-1280.webp" srcset="${media['site/galpao-hero-wide'].widths.map((w) => `/media/site/galpao-hero-wide-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="sync">
     </picture>
     <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
-      data-wide="/media/video/galpao-1280.webm|/media/video/galpao-1280.mp4"
-      data-tall="/media/video/galpao-540x960.webm|/media/video/galpao-540x960.mp4"></video>
+      data-hd="/media/video/galpao-hero-1920.webm|/media/video/galpao-hero-1920.mp4"
+      data-wide="/media/video/galpao-hero-1280.webm|/media/video/galpao-hero-1280.mp4"
+      data-tall="/media/video/galpao-hero-720x1280.webm|/media/video/galpao-hero-720x1280.mp4"></video>
   </div>
   <div class="wrap hero__inner">
     <h1 id="hero-title" class="hero__title">Compra e venda de máquinas industriais usadas</h1>
@@ -86,14 +87,6 @@ export function home(): PageDef {
       ${waButton(whatsappUrl(), 'Falar com a THR', 'btn--lg')}
       <a class="btn btn--outline-light btn--lg" href="/maquinas/">${icon('factory')}<span>Ver as ${count} máquinas</span></a>
     </div>
-  </div>
-  <div class="hero__plate-wrap wrap">
-    <dl class="hero__plate">
-      <div><dt>Máquinas disponíveis</dt><dd data-count="${count}">${count}</dd></div>
-      <div><dt>No mercado desde</dt><dd>${site.foundingYear}</dd></div>
-      <div><dt>Avaliações no Google</dt><dd data-count="${site.reviews.count}">${site.reviews.count}</dd></div>
-      <div><dt>Compra de máquinas</dt><dd>À vista</dd></div>
-    </dl>
   </div>
   <button class="hero__toggle icon-btn" type="button" data-video-toggle aria-label="Pausar vídeo de fundo" hidden>${icon('pause', 'icon i-pause')}${icon('play', 'icon i-play')}</button>
 </section>
@@ -207,7 +200,7 @@ ${ctaBand({ title: 'Procurando uma máquina específica?', text: 'Se ela não es
     main,
     bodyClass: 'is-home',
     preload: raw(
-      preload('site/galpao-poster-tall', '100vw', '(max-width: 700px)').value + preload('site/galpao-poster-wide', '100vw', '(min-width: 701px)').value,
+      preload('site/galpao-hero-tall', '100vw', '(max-width: 700px)').value + preload('site/galpao-hero-wide', '100vw', '(min-width: 701px)').value,
     ),
     jsonld: [webPage({ path: '/', title, description }), faqPage(HOME_FAQ), itemList(latest, 'Máquinas recém-chegadas')],
   };
@@ -486,6 +479,7 @@ export function sell(): PageDef {
         <div class="field"><label for="s-nome">Seu nome</label><input id="s-nome" name="Nome" required autocomplete="name"></div>
         <div class="field"><label for="s-empresa">Empresa <span class="opt">(opcional)</span></label><input id="s-empresa" name="Empresa" autocomplete="organization"></div>
       </div>
+      <div class="field"><label for="s-tel">Seu WhatsApp</label><input id="s-tel" name="Telefone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678"></div>
       <div class="form__row">
         <div class="field"><label for="s-tipo">Tipo de máquina</label><input id="s-tipo" name="Tipo de máquina" required placeholder="Ex.: torno CNC, prensa, retífica" list="tipos"></div>
         <div class="field"><label for="s-marca">Marca e modelo</label><input id="s-marca" name="Marca e modelo" required placeholder="Ex.: Romi GL 240"></div>
@@ -502,9 +496,10 @@ export function sell(): PageDef {
         </div>
       </fieldset>
       <div class="field"><label for="s-obs">Observações <span class="opt">(opcional)</span></label><textarea id="s-obs" name="Observações" rows="3" placeholder="Comando, acessórios, motivo da venda…"></textarea></div>
+      <div class="sr-only" aria-hidden="true"><label>Não preencha este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="form__error" data-form-error hidden role="alert"></p>
       <button class="btn btn--wa btn--lg btn--block" type="submit">${brand('whatsapp')}<span>Enviar pelo WhatsApp</span></button>
-      <p class="form__note">Ao enviar, você abre uma conversa com a THR no WhatsApp. Nada é gravado neste site.</p>
+      <p class="form__note">Ao enviar, abrimos uma conversa com a THR no WhatsApp e os dados chegam à nossa equipe, que os usa só para responder ao seu pedido.</p>
     </form>
   </div>
 </section>
@@ -573,12 +568,6 @@ ${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na comp
   <div class="wrap">
     ${sectionHead({ id: 'values-title', title: 'No que acreditamos' })}
     <ul class="values" data-reveal-group>${values.map(([t, d]) => html`<li><h3>${t}</h3><p>${d}</p></li>`)}</ul>
-    <dl class="hero__plate hero__plate--light">
-      <div><dt>No mercado desde</dt><dd>${site.foundingYear}</dd></div>
-      <div><dt>Máquinas disponíveis</dt><dd>${count}</dd></div>
-      <div><dt>Avaliações no Google</dt><dd>${site.reviews.count}</dd></div>
-      <div><dt>Categorias</dt><dd>${topCategories().length}</dd></div>
-    </dl>
   </div>
 </section>
 <section class="section" aria-labelledby="rev-title">
@@ -616,6 +605,7 @@ ${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para
     <form class="form card" data-wa-form="contact" novalidate aria-labelledby="contact-form-title">
       <h2 id="contact-form-title" class="section-title section-title--sm">Mande uma mensagem</h2>
       <div class="field"><label for="c-nome">Seu nome</label><input id="c-nome" name="Nome" required autocomplete="name"></div>
+      <div class="field"><label for="c-tel">Seu WhatsApp</label><input id="c-tel" name="Telefone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678"></div>
       <fieldset class="field">
         <legend>Assunto</legend>
         <div class="radios">
@@ -623,9 +613,10 @@ ${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para
         </div>
       </fieldset>
       <div class="field"><label for="c-msg">Mensagem</label><textarea id="c-msg" name="Mensagem" rows="4" required placeholder="Qual máquina você procura ou quer vender?"></textarea></div>
+      <div class="sr-only" aria-hidden="true"><label>Não preencha este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="form__error" data-form-error hidden role="alert"></p>
       <button class="btn btn--wa btn--lg btn--block" type="submit">${brand('whatsapp')}<span>Enviar pelo WhatsApp</span></button>
-      <p class="form__note">O envio abre uma conversa no WhatsApp com sua mensagem. Nada é gravado neste site.</p>
+      <p class="form__note">O envio abre uma conversa no WhatsApp com sua mensagem e os dados chegam à nossa equipe, que os usa só para responder ao seu pedido.</p>
     </form>
   </div>
 </section>
@@ -728,7 +719,7 @@ ${pageHead({ crumbs, title: 'Política de privacidade', lead: 'A sua privacidade
     <p>${site.name}, com endereço na ${fullAddress()}. Contato para assuntos de privacidade: <a href="mailto:${site.email}">${site.email}</a>.</p>
     <h2>Dados que tratamos</h2>
     <ul>
-      <li><strong>Mensagens que você envia:</strong> os formulários do site não gravam dados. Eles apenas montam uma mensagem e abrem o WhatsApp; os dados passam a ser tratados na conversa, para responder ao seu pedido de compra, venda ou informação.</li>
+      <li><strong>Mensagens que você envia:</strong> os formulários montam a mensagem e abrem o WhatsApp, e também enviam os dados preenchidos (nome, telefone e o que você escreveu) à equipe da THR, com a página e a origem do acesso (por exemplo, o anúncio ou a busca que trouxe você). Eles ficam guardados em planilha da empresa, só para responder ao seu pedido de compra, venda ou informação (LGPD, art. 7º, I e V).</li>
       <li><strong>Contato direto:</strong> quando você nos liga, envia e-mail ou mensagem, usamos esses dados só para atender sua solicitação e dar andamento a negociações.</li>
       <li><strong>Dados de navegação:</strong> com o seu consentimento, usamos ferramentas de medição e anúncios (Google Tag Manager, Google Analytics e Meta Pixel) para entender o uso do site e melhorar nossas campanhas.</li>
     </ul>

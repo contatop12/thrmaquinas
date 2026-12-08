@@ -42,6 +42,40 @@ main:focus { outline: none; }
 }
 ::selection { background: var(--safety); color: var(--ink); }
 
+/* ---------- Barra de rolagem ----------
+ * Trilho de concreto, cursor no azul do logo; ao passar o mouse ou arrastar,
+ * o cursor vira faixa zebrada de sinalização (mesma da barra de progresso).
+ * Chrome/Edge/Safari usam ::-webkit-scrollbar; o Firefox, scrollbar-color.
+ * Em Chrome 121+ definir scrollbar-color desliga ::-webkit-scrollbar, por isso
+ * as propriedades padrão ficam só para quem não conhece o pseudo-elemento. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--blue) padding-box;
+  border: 2px solid transparent;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+  background: repeating-linear-gradient(-45deg, var(--safety) 0 5px, var(--blue-950) 5px 10px) padding-box;
+}
+
+/* Rolagem da página: mais larga, sobre o "piso" de concreto.
+ * html e body: o Chrome pega o estilo da barra da janela do body quando o
+ * overflow dele (overflow-x: clip) é propagado para a viewport. */
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 14px; height: 14px; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: var(--concrete); box-shadow: inset 1px 0 0 var(--line); }
+html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: var(--concrete); }
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb { border-width: 3px; border-radius: var(--r); }
+html::-webkit-scrollbar-thumb:hover, html::-webkit-scrollbar-thumb:active,
+body::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:active {
+  background: repeating-linear-gradient(-45deg, var(--safety) 0 6px, var(--blue-950) 6px 12px) padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--blue) var(--concrete); }
+  body { scrollbar-color: var(--blue) transparent; }
+}
+
 .sr-only {
   position: absolute !important;
   width: 1px; height: 1px;

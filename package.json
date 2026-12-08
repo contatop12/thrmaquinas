@@ -7,6 +7,7 @@
   "scripts": {
     "import:wp": "tsx tools/import-wp.ts",
     "media": "tsx tools/optimize-media.ts",
+    "media:video": "tsx tools/encode-hero-video.ts",
     "build": "tsx build/build.ts",
     "dev": "tsx build/dev.ts",
     "check": "tsx build/check.ts",
