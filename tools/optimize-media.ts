@@ -118,14 +118,18 @@ async function brand() {
   // Capa do artigo do blog
   await responsive(join(SRC, '2024-07-artigo-1.jpg'), 'blog/guia-compra-maquinas-usadas');
   await ogImage(join(SRC, '2024-07-artigo-1.jpg'), 'guia-completo-para-a-compra-de-maquinas-usadas-o-que-voce-precisa-saber');
-  // Pôsteres do vídeo do galpão (LCP do hero)
-  // (gerados por tools/encode-hero-video.ts a partir do primeiro quadro do vídeo tratado)
-  await responsive(join(VIDEO, 'poster-wide.png'), 'site/galpao-hero-wide', { widths: [800, 1280, 1600, 1920] });
-  await responsive(join(VIDEO, 'poster-tall.png'), 'site/galpao-hero-tall', { widths: [480, 720] });
+  // Fundo do hero (LCP), que também serve de pôster do vídeo. O primeiro quadro do vídeo
+  // (poster-*.png, de tools/encode-hero-video.ts) sai mole, porque é de celular. Se existir
+  // galpao-fundo-*.png (o mesmo quadro refeito com IA no Codex: mesma cena e enquadramento,
+  // só nítido; o retrato usa o mesmo recorte central do vídeo de celular), ele é usado.
+  const fundo = existsSync(join(VIDEO, 'galpao-fundo-wide.png'));
+  const wide = join(VIDEO, fundo ? 'galpao-fundo-wide.png' : 'poster-wide.png');
+  await responsive(wide, 'site/galpao-fundo-wide', { widths: [800, 1280, 1600, 1920] });
+  await responsive(join(VIDEO, fundo ? 'galpao-fundo-tall.png' : 'poster-tall.png'), 'site/galpao-fundo-tall', { widths: [480, 720] });
 
   // OG padrão: foto do galpão + faixa azul com o logo branco
   const logoW = await sharp(Buffer.from(svg.replace('currentColor', '#FFFFFF'))).resize({ width: 300 }).png().toBuffer();
-  const photo = await sharp(join(VIDEO, 'poster-wide.png')).resize(1200, 630, { fit: 'cover' }).modulate({ brightness: 0.55 }).toBuffer();
+  const photo = await sharp(wide).resize(1200, 630, { fit: 'cover' }).modulate({ brightness: 0.55 }).toBuffer();
   await sharp(photo)
     .composite([
       { input: Buffer.from(`<svg width="1200" height="630"><rect x="0" y="0" width="420" height="630" fill="#00348D" fill-opacity="0.92"/><rect x="0" y="606" width="1200" height="24" fill="#FFC21A"/></svg>`) },

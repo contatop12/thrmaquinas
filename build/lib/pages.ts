@@ -69,10 +69,10 @@ export function home(): PageDef {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media" data-hero-video>
     <picture>
-      <source media="(max-width: 700px)" type="image/avif" srcset="${media['site/galpao-hero-tall'].widths.map((w) => `/media/site/galpao-hero-tall-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
-      <source media="(max-width: 700px)" type="image/webp" srcset="${media['site/galpao-hero-tall'].widths.map((w) => `/media/site/galpao-hero-tall-${w}.webp ${w}w`).join(', ')}" sizes="100vw">
-      <source type="image/avif" srcset="${media['site/galpao-hero-wide'].widths.map((w) => `/media/site/galpao-hero-wide-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
-      <img src="/media/site/galpao-hero-wide-1280.webp" srcset="${media['site/galpao-hero-wide'].widths.map((w) => `/media/site/galpao-hero-wide-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="sync">
+      <source media="(max-width: 700px)" type="image/avif" srcset="${media['site/galpao-fundo-tall'].widths.map((w) => `/media/site/galpao-fundo-tall-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
+      <source media="(max-width: 700px)" type="image/webp" srcset="${media['site/galpao-fundo-tall'].widths.map((w) => `/media/site/galpao-fundo-tall-${w}.webp ${w}w`).join(', ')}" sizes="100vw">
+      <source type="image/avif" srcset="${media['site/galpao-fundo-wide'].widths.map((w) => `/media/site/galpao-fundo-wide-${w}.avif ${w}w`).join(', ')}" sizes="100vw">
+      <img src="/media/site/galpao-fundo-wide-1280.webp" srcset="${media['site/galpao-fundo-wide'].widths.map((w) => `/media/site/galpao-fundo-wide-${w}.webp ${w}w`).join(', ')}" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="sync">
     </picture>
     <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
       data-hd="/media/video/galpao-hero-1920.webm|/media/video/galpao-hero-1920.mp4"
@@ -200,7 +200,7 @@ ${ctaBand({ title: 'Procurando uma máquina específica?', text: 'Se ela não es
     main,
     bodyClass: 'is-home',
     preload: raw(
-      preload('site/galpao-hero-tall', '100vw', '(max-width: 700px)').value + preload('site/galpao-hero-wide', '100vw', '(min-width: 701px)').value,
+      preload('site/galpao-fundo-tall', '100vw', '(max-width: 700px)').value + preload('site/galpao-fundo-wide', '100vw', '(min-width: 701px)').value,
     ),
     jsonld: [webPage({ path: '/', title, description }), faqPage(HOME_FAQ), itemList(latest, 'Máquinas recém-chegadas')],
   };
