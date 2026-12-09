@@ -13,7 +13,9 @@ npm install
 npm run dev          # servidor local em http://127.0.0.1:8788, refaz o build ao salvar
 npm run build        # gera dist/
 npm run check        # valida dist/: links, imagens, títulos, H1, JSON-LD, sitemap
-npm run typecheck    # TypeScript sem emitir arquivos
+npm run typecheck    # TypeScript sem emitir arquivos (site e Worker)
+npm test             # vitest: contrato do Rankeando e rotas do Worker
+npm run cf:types     # refaz src/worker/worker-configuration.d.ts
 npm run deploy       # build + check + publica no Cloudflare
 npm run deploy:dry   # o mesmo, sem publicar
 npm run media        # gera imagens otimizadas (ver "Mídia")
@@ -43,8 +45,11 @@ src/
   css/                tokens, base, componentes, seções, páginas e animações
   ts/                 interações: menu, busca, filtros do catálogo, galeria, consentimento LGPD
   brand/              logo vetorizado (fonte)
+  worker/             Worker: /api/lead, webhook e páginas do blog (p12/)
 public/media/         imagens e vídeos já otimizados (AVIF, WebP, WebM, MP4)
 tools/                importação do WordPress e otimização de mídia
+migrations/           D1 do blog (0001 a 0003)
+tests/                vitest
 wrangler.jsonc        configuração do Cloudflare
 ```
 
@@ -108,6 +113,39 @@ O vídeo do galpão na home é gerado por `npm run media:video` (`tools/encode-h
 ## Privacidade (LGPD)
 
 GTM e Meta Pixel só carregam depois que a pessoa clica em "Aceitar" no aviso de cookies (Google Consent Mode v2 começa negado). A escolha pode ser revista na política de privacidade. Os formulários montam a mensagem e abrem o WhatsApp e, ao mesmo tempo, enviam o lead (`POST /api/lead`, Worker em `src/worker/index.ts`) ao webhook do n8n, que grava na planilha da THR. A URL fica no secret `LEAD_WEBHOOK_URL` (`npx wrangler secret put LEAD_WEBHOOK_URL`). UTMs e gclid/fbclid são guardados no `localStorage` (`src/ts/attribution.ts`) e seguem junto. O campo oculto `website` é a armadilha de robôs.
+
+## Blog do Rankeando
+
+O blog recebe posts do [Rankeando](https://rankeando.com.br) (contrato v3: publicar, remover, categorias, listar, ler, substituir e restaurar). O site continua estático; o Worker (`src/worker/`) só entra nas rotas do blog e responde ao webhook.
+
+- Webhook: `POST /api/p12/webhook`. A assinatura (HMAC-SHA256, janela de 300 s) é conferida antes de qualquer outra coisa. Sem secret configurado responde 503 "não configurado".
+- Posts em `/blog/<slug>/`, categorias em `/blog/categoria/<slug>/`, lista em `/blog/`, mais `sitemap.xml` e `feed.xml` mesclados com o D1.
+- Banco D1 `thrmaquinas-blog` (binding `DB`, migrations em `migrations/`). Nunca edita o post original: uma troca do Rankeando (`post.substituir`) fica numa tabela à parte e vale em todas as páginas.
+
+### Como o post antigo entra na lista
+
+O único post que veio do WordPress (`/guia-completo-para-a-compra-de-maquinas-usadas-o-que-voce-precisa-saber/`) continua na URL de sempre e é HTML estático. O build também grava um "kit" em `dist/p12-kit/` (`modelo/` com a página do site, `posts.json` com o índice dos posts estáticos, `dados/<slug>.json` com o corpo, o SEO e o FAQ, `config.json` com a seção "Máquinas disponíveis agora"). O Worker lê o kit pelo binding `ASSETS` e, em `/blog/`, junta os cartões do D1 com os do `posts.json`, do mais novo ao mais velho (empate pelo slug), 12 por página (`?page=N`). Sem posts no D1 e sem trocas, `/blog/` é a página estática do build; se o D1 ou o modelo falharem, `/blog/`, o sitemap, o feed e o post antigo caem nos arquivos estáticos. As rotas do Worker ficam em `run_worker_first` no `wrangler.jsonc` (o `npm run check` confere que todo post estático está nessa lista e que nenhuma regra do `_redirects` mira uma rota do Worker).
+
+### Preparar e publicar (uma vez)
+
+```bash
+npx wrangler d1 create thrmaquinas-blog
+# copie o database_id mostrado e troque o 00000000-... em wrangler.jsonc
+npx wrangler d1 migrations apply thrmaquinas-blog --remote
+npx wrangler secret put RANKEANDO_WEBHOOK_SECRET   # a mesma chave que vai no Rankeando
+npm run deploy
+```
+
+No Rankeando: Integrações › Site, endereço `https://<host>/api/p12/webhook` (hoje `https://thrmaquinas.contato-097.workers.dev/api/p12/webhook`), cole a mesma chave e clique em Verificar agora. O domínio `thrmaquinas.com.br` ainda serve o WordPress antigo; quando virar para este site, troque o endereço para `https://thrmaquinas.com.br/api/p12/webhook` e mude `workers_dev` para `false`.
+
+### Testes e teste local
+
+```bash
+npm test                                   # vitest: vetores de assinatura, eventos, rotas e fallbacks
+cp .dev.vars.example .dev.vars             # chave de teste, nunca commitada
+npx wrangler d1 migrations apply thrmaquinas-blog --local
+npm run build && npx wrangler dev
+```
 
 ## Deploy
 
