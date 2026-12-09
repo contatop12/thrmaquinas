@@ -8,6 +8,7 @@ import { initGallery } from './gallery';
 import { initConsent, track } from './consent';
 import { $, $$, reducedMotion, onIdle } from './dom';
 import { captureAttribution, getAttribution } from './attribution';
+import { telefoneBrasileiro } from '../worker/antispam';
 
 // ---------- Cabeçalho: estado ao rolar + progresso de leitura (fallback) ----------
 function initHeader(): void {
@@ -230,6 +231,14 @@ function initWaForms(): void {
         err.textContent = `Preencha: ${invalid.map((f) => form.querySelector(`label[for="${f.id}"]`)?.textContent?.replace(/\(opcional\)/, '').trim()).join(', ')}.`;
         err.hidden = false;
         invalid[0].focus();
+        return;
+      }
+      const tel = form.querySelector<HTMLInputElement>('[name="Telefone"]');
+      if (tel && !telefoneBrasileiro(tel.value)) {
+        tel.setAttribute('aria-invalid', 'true');
+        err.textContent = 'Confira o WhatsApp: informe um número válido, com DDD.';
+        err.hidden = false;
+        tel.focus();
         return;
       }
       err.hidden = true;

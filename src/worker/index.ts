@@ -2,6 +2,8 @@
  * Worker da THR Máquinas: só trata POST /api/lead (run_worker_first: ["/api/*"]).
  * Valida, limpa e repassa o lead ao webhook do n8n (secret LEAD_WEBHOOK_URL), que grava na planilha.
  */
+import { telefoneBrasileiro, temLink } from './antispam';
+
 interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   LEAD_WEBHOOK_URL?: string;
@@ -42,13 +44,21 @@ async function handleLead(req: Request, env: Env, ctx: Ctx): Promise<Response> {
 
   const nome = str(b.nome, 200);
   const telefone = str(b.telefone, 40);
-  if (nome.length < 2 || telefone.replace(/\D/g, '').length < 10) return json({ ok: false, error: 'invalid_fields' }, 422);
+  if (nome.length < 2 || !telefoneBrasileiro(telefone)) return json({ ok: false, error: 'invalid_fields' }, 422);
 
   const formulario = FORMS[str(b.formulario, 20)] ? str(b.formulario, 20) : 'contato';
   const inCampos = b.campos && typeof b.campos === 'object' ? (b.campos as Record<string, unknown>) : {};
   const campos: Record<string, string> = {};
   for (const k of CAMPOS) { const v = str(inCampos[k], 2000); if (v) campos[k] = v; }
   campos['Formulário'] = FORMS[formulario];
+
+  // Link no que o visitante digita (nome e campos de texto) é spam; descarta em silêncio, como as outras armadilhas.
+  // Não vale para página, landing, referrer e utm, que têm URL legítima.
+  const digitado = [nome, ...CAMPOS.filter((k) => k !== 'Formulário').map((k) => campos[k] ?? '')].join(' | ');
+  if (temLink(digitado)) {
+    console.warn('lead descartado: link no texto (formulario=%s)', formulario);
+    return json({ ok: true });
+  }
 
   const inUtm = b.utm && typeof b.utm === 'object' ? (b.utm as Record<string, unknown>) : {};
   const utm: Record<string, string> = {};
