@@ -2,9 +2,16 @@
  * THR Máquinas — Cloudflare Workers (Static Assets)
  *
  * Site estático: HTML, CSS, JS e mídia saem direto da rede da Cloudflare, sem executar código.
- * Único código no servidor: POST /api/lead (src/worker/index.ts), que envia o lead ao n8n.
+ * Código no servidor (src/worker/index.ts): POST /api/lead (envia o lead ao n8n) e o blog do Rankeando (POST /api/p12/webhook
+ * mais as páginas /blog/, o sitemap.xml e o feed.xml, que juntam os posts do D1 aos do build).
  * Redirecionamentos do site antigo: dist/_redirects · cabeçalhos de cache/segurança: dist/_headers
  * (ambos gerados por build/build.ts).
+ *
+ * Antes do primeiro deploy com o blog (nada disso vai para o git; README, "Blog do Rankeando"):
+ *   1. npx wrangler d1 create thrmaquinas-blog                       → copie o database_id para d1_databases abaixo
+ *   2. npx wrangler d1 migrations apply thrmaquinas-blog --remote    → cria as tabelas (migrations/)
+ *   3. npx wrangler secret put RANKEANDO_WEBHOOK_SECRET              → a chave que o Rankeando mostra ao conectar o site
+ * Local: copie .dev.vars.example para .dev.vars (ignorado pelo git) e use `npm run dev`.
  *
  * Deploy:   npm run deploy        (build + verificação + upload)
  * Local:    npm run dev           (http://127.0.0.1:8788)
@@ -22,13 +29,41 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // só /api/* passa pelo Worker; o resto sai direto dos assets (com _redirects e _headers)
-    "run_worker_first": ["/api/*"],
+    // Só estas rotas passam pelo Worker; o resto sai direto dos assets (com _redirects e _headers).
+    //   /api/*                  POST /api/lead e o recebimento do Rankeando (/api/p12/webhook)
+    //   /blog, /blog/*          lista, posts e categorias do blog (D1 + o post antigo do build); sem posts no D1, sai o /blog/ estático
+    //   /sitemap.xml, /feed.xml o sitemap do build mais os posts do Rankeando; o RSS do blog
+    //   /p12-kit/*              dados e modelo de página gerados no build (o Worker responde 404 a visitantes)
+    //   o post antigo           o endereço dele na raiz (WordPress): estático, só passa pelo Worker para a troca de conteúdo do Rankeando.
+    //                           Todo post de content/posts.json precisa estar aqui (o npm run check confere).
+    // Os _redirects (/category/maquinas/, /feed/, /post-sitemap.xml...) não conflitam com estas rotas.
+    "run_worker_first": [
+      "/api/*",
+      "/blog",
+      "/blog/*",
+      "/sitemap.xml",
+      "/feed.xml",
+      "/p12-kit/*",
+      "/guia-completo-para-a-compra-de-maquinas-usadas-o-que-voce-precisa-saber",
+      "/guia-completo-para-a-compra-de-maquinas-usadas-o-que-voce-precisa-saber/"
+    ],
     // /sobre-nos → /sobre-nos/ (páginas são pasta/index.html, como no WordPress antigo)
     "html_handling": "auto-trailing-slash",
     // URL inexistente → dist/404.html com status 404
     "not_found_handling": "404-page"
   },
+  // Posts do Rankeando: D1 thrmaquinas-blog.
+  // ATENÇÃO: o database_id abaixo é um MARCADOR. Depois de `npx wrangler d1 create thrmaquinas-blog`, troque pelo id que o comando mostrar.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "thrmaquinas-blog",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Logs do Worker no painel (falhas do banco aparecem aqui; nenhum conteúdo de post é logado)
   "observability": { "enabled": true },
   // URL de teste <nome>.<subdomínio>.workers.dev. Depois de apontar o domínio próprio,
   // mude para false para não existir uma cópia indexável do site.

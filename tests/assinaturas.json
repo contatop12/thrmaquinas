@@ -1,0 +1,6 @@
+[
+  { "nome": "ping", "chave": "p12-vetor-de-teste-1", "t": 1760000000, "corpo": "{\"evento\":\"ping\",\"contrato\":1,\"desafio\":\"desafio-fixo-0001\"}", "assinatura": "3c6ae81ec5c58d28eed93666b429c54e68d54741a5fdc2d986ffb6729be3966c" },
+  { "nome": "corpo-vazio", "chave": "p12-vetor-de-teste-1", "t": 1760000000, "corpo": "", "assinatura": "2eb51fa074b981738e93b1e381b86fa564bf348c4c70d10175db8d37cc694522" },
+  { "nome": "post-remover", "chave": "p12-vetor-de-teste-1", "t": 1760000300, "corpo": "{\"evento\":\"post.remover\",\"contrato\":1,\"post\":{\"id\":\"art_exemplo_1\"}}", "assinatura": "faa403b4c2d98b8f9903de599e67f9b81229b8a873007620cb2615bf6d1f0e4a" },
+  { "nome": "acentos-chave-real", "chave": "Xb0kQ9r2_TzL-8vYf3NwPj6sHq1cVu4mRa7eGd5iKoE", "t": 1760000000, "corpo": "{\"titulo\":\"Ação é útil — 100%\"}", "assinatura": "c93b06442a373fe1760fe4fe884209a7595149af3133df3380016ffec69be51c" }
+]

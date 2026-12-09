@@ -17,6 +17,8 @@ import { ROOT, site, products, categories, posts, media, absolute, topCategories
 import { page, type Assets } from './lib/layout.ts';
 import * as P from './lib/pages.ts';
 import { imgUrl } from './lib/components.ts';
+import { kitConfig, kitModelo, kitPosts } from './lib/kit.ts';
+import { feedXml } from '../src/worker/p12/render.ts';
 
 const DIST = join(ROOT, 'dist');
 const t0 = performance.now();
@@ -103,7 +105,8 @@ const minifyOpts = {
   decodeEntities: false,
 };
 
-for (const def of [...pages, P.notFound()]) {
+// O modelo do blog (kit) é gerado como as outras páginas, mas não é indexável nem entra no sitemap.
+for (const def of [...pages, P.notFound(), kitModelo()]) {
   const out = await minify(page(def, assets), minifyOpts);
   const rel = def.path.endsWith('.html') ? def.path : `${def.path}index.html`;
   write(rel, out);
@@ -120,6 +123,18 @@ const sitemapEntries = pages.map((d) => {
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapEntries.join('\n')}\n</urlset>\n`,
+);
+
+// ---------- Kit do blog do Rankeando (dist/p12-kit/, ver build/lib/kit.ts) ----------
+const kit = kitPosts();
+write('p12-kit/config.json', JSON.stringify(kitConfig()));
+write('p12-kit/posts.json', JSON.stringify(kit.indice));
+for (const d of kit.dados) write(`p12-kit/dados/${d.slug}.json`, JSON.stringify(d));
+
+// ---------- feed.xml (só os posts do build; com o D1 no ar, o Worker junta os do Rankeando) ----------
+write(
+  'feed.xml',
+  feedXml(kit.indice.map((p) => ({ path: p.path, titulo: p.title, descricao: p.resumo ?? '', publicadoEm: p.date, categoria: p.categoriaNome ?? null }))),
 );
 
 // ---------- robots.txt ----------

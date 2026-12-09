@@ -132,6 +132,50 @@
 .article__faq { margin-block: 3rem var(--section); }
 .article__faq h2 { font: 800 var(--fs-xl)/1 var(--font-display); margin-bottom: 1.25rem; }
 
+/* ================= Blog do Rankeando (posts montados pelo Worker) ================= */
+.article__cats { margin-bottom: .75rem; font-weight: 600; color: var(--ink-2); }
+.article__cats a { color: var(--blue); text-decoration: none; }
+.article__cats a:hover { text-decoration: underline; }
+.article .prose a { color: var(--blue-600); }
+.article .prose img { border-radius: var(--r); height: auto; }
+.article .prose figure { margin-block: 1.6em; }
+.article .prose figcaption { margin-top: .5rem; font-size: var(--fs-xs); color: var(--ink-2); }
+.article .prose blockquote { border-left: 4px solid var(--safety); padding: .2rem 0 .2rem 1.1rem; color: var(--ink-2); }
+.article .prose table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
+.article .prose th, .article .prose td { padding: .55rem .7rem; border: 1px solid var(--line); text-align: left; }
+.article .prose th { background: var(--steel); }
+.article .prose iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r); }
+.article .prose h2[id], .article .prose h3[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
+/* Blocos que o Rankeando põe no texto: as classes ficam, o estilo é leve. */
+.p12-linha-fina { font-size: 1.15em; font-weight: 600; color: var(--ink-2); }
+.p12-resumo, .p12-leia-tambem, .p12-fontes, .rankeando-sumario { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--steel); }
+.p12-resumo { border-left: 5px solid var(--blue); border-radius: 0 var(--r) var(--r) 0; }
+.p12-fontes { font-size: .9375rem; color: var(--ink-2); }
+.p12-caixa-titulo { margin-bottom: .4rem; font: 800 1.3rem/1 var(--font-display); color: var(--blue); }
+.rankeando-sumario ol, .rankeando-sumario ul { margin-top: .5rem; }
+/* Índice automático (mais de dois títulos) */
+.toc { margin-bottom: 2rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--steel); }
+.toc__title { margin-bottom: .4rem; font: 800 1.3rem/1 var(--font-display); }
+.toc ol { padding-left: 1.25rem; }
+.toc li + li { margin-top: .25rem; }
+/* Assinatura do autor */
+.rankeando-assinatura { display: flex; gap: 1.1rem; align-items: flex-start; margin-top: 2.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--steel); font-size: 1rem; line-height: 1.55; }
+.rankeando-assinatura__foto { width: 88px; height: 88px; flex: none; border-radius: 50%; object-fit: cover; }
+.rankeando-assinatura__rotulo { font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+.rankeando-assinatura__nome { font: 800 1.5rem/1.1 var(--font-display); }
+.rankeando-assinatura__cargo { color: var(--ink-2); font-weight: 600; }
+.rankeando-assinatura__bio { margin-top: .4rem; }
+.rankeando-assinatura a { color: var(--blue); font-weight: 600; }
+@media (max-width: 599px) { .rankeando-assinatura { flex-direction: column; } }
+/* Lista do blog: filtro de categorias, cartão sem capa e paginação */
+.page-head + .section .cat-rail { margin-bottom: 1.5rem; }
+.post-teaser--sem-capa a { grid-template-columns: 1fr; }
+.pager { margin-top: 2rem; }
+.pager ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+.pager a { display: inline-flex; min-width: 2.5rem; min-height: 2.5rem; align-items: center; justify-content: center; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-weight: 600; text-decoration: none; }
+.pager a:hover { border-color: var(--ink); }
+.pager a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
 /* ================= 404 ================= */
 .notfound { text-align: left; }
 .notfound__code { font: 900 clamp(6rem, 20vw, 14rem)/.8 var(--font-display); color: transparent; -webkit-text-stroke: 2px var(--blue); }

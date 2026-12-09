@@ -1,14 +1,21 @@
 /**
- * Worker da THR Máquinas: só trata POST /api/lead (run_worker_first: ["/api/*"]).
- * Valida, limpa e repassa o lead ao webhook do n8n (secret LEAD_WEBHOOK_URL), que grava na planilha.
+ * Worker da THR Máquinas. Só entra nos caminhos de "assets.run_worker_first" (wrangler.jsonc); o resto do site sai direto dos arquivos estáticos.
+ *
+ *   POST /api/lead           valida, limpa e repassa o lead ao webhook do n8n (secret LEAD_WEBHOOK_URL), que grava na planilha
+ *   POST /api/p12/webhook    recebimento dos posts do Rankeando, contrato v3 (src/worker/p12/webhook.ts)
+ *   /blog, /sitemap.xml, /feed.xml, /p12-kit/*, post antigo   o blog (src/worker/p12/site.ts); o resto sai como o build fez
+ *
+ * Segredo do Rankeando (NÃO vai para o git): npx wrangler secret put RANKEANDO_WEBHOOK_SECRET
+ * Local: copie .dev.vars.example para .dev.vars. Tipos de Env: src/worker/worker-configuration.d.ts (npm run cf:types) e env.d.ts (segredos).
  */
 import { telefoneBrasileiro, temLink } from './antispam';
+import { limparCaches } from './p12/cache';
+import { segredoDoRankeando } from './p12/assinatura';
+import { categoriasDoSite, fonteDoEnv, servirSite, slugDoSite } from './p12/site';
+import { D1Store } from './p12/store';
+import { handleP12Webhook, P12_WEBHOOK_PATH } from './p12/webhook';
 
-interface Env {
-  ASSETS: { fetch(req: Request): Promise<Response> };
-  LEAD_WEBHOOK_URL?: string;
-}
-interface Ctx { waitUntil(p: Promise<unknown>): void }
+type Ctx = ExecutionContext;
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'gbraid', 'wbraid'];
 const CAMPOS = ['Formulário', 'Assunto', 'Empresa', 'Tipo de máquina', 'Marca e modelo', 'Ano', 'Cidade', 'Situação', 'Mensagem'];
@@ -84,9 +91,24 @@ async function handleLead(req: Request, env: Env, ctx: Ctx): Promise<Response> {
 
 export default {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
-    const { pathname } = new URL(req.url);
+    const url = new URL(req.url);
+    const { pathname } = url;
     if (pathname === '/api/lead') return handleLead(req, env, ctx);
+    // Recebimento dos posts do Rankeando (contrato v3): a assinatura é a autenticação e é conferida antes de qualquer outra coisa.
+    if (pathname === P12_WEBHOOK_PATH || pathname === `${P12_WEBHOOK_PATH}/`) {
+      const site = fonteDoEnv(env, url.origin);
+      return handleP12Webhook(req, {
+        segredo: segredoDoRankeando({ RANKEANDO_WEBHOOK_SECRET: env.RANKEANDO_WEBHOOK_SECRET, P12_WEBHOOK_SECRET: env.P12_WEBHOOK_SECRET }),
+        store: new D1Store(env.DB),
+        site,
+        slugDoSite: slugDoSite(site),
+        categoriasDoSite: categoriasDoSite(site),
+        agora: Math.floor(Date.now() / 1000),
+        aoMudarTrocas: () => ctx.waitUntil(limparCaches()),
+      });
+    }
     if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
-    return env.ASSETS.fetch(req);
+    // Blog, sitemap, feed, post antigo do site e o resto (que sai como o build fez, inclusive o que só passou aqui para conferir)
+    return servirSite(req, env);
   },
-};
+} satisfies ExportedHandler<Env>;

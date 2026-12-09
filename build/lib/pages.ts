@@ -669,6 +669,14 @@ ${ctaBand({ title: 'Ficou com alguma dúvida?', text: 'A equipe da THR responde 
   return { path: '/blog/', title, description, main, jsonld: [webPage({ path: '/blog/', title, description, type: 'CollectionPage' }), breadcrumbList(crumbs)] };
 }
 
+/** A seção "Máquinas disponíveis agora" do fim de todo post (também usada nos posts que o Worker monta com o Rankeando: vai no kit). */
+export const postMachines = (): Raw => html`<section class="section section--steel" aria-labelledby="post-machines">
+  <div class="wrap">
+    ${sectionHead({ id: 'post-machines', title: 'Máquinas disponíveis agora', align: 'split', action: btn('/maquinas/', 'Ver todas', 'ghost', 'arrow-right') })}
+    ${plateGrid(products.slice(0, 4), { cls: 'plate-grid--rail' })}
+  </div>
+</section>`;
+
 export function post(p: Post): PageDef {
   const crumbs: Crumb[] = [HOME, { name: 'Blog', path: '/blog/' }, { name: p.title, path: p.path }];
   const main = html`
@@ -687,12 +695,7 @@ export function post(p: Post): PageDef {
     <section class="article__faq" aria-labelledby="post-faq"><h2 id="post-faq">Perguntas frequentes</h2>${faqList(p.faq, 'faq-post')}</section>
   </div>
 </article>
-<section class="section section--steel" aria-labelledby="post-machines">
-  <div class="wrap">
-    ${sectionHead({ id: 'post-machines', title: 'Máquinas disponíveis agora', align: 'split', action: btn('/maquinas/', 'Ver todas', 'ghost', 'arrow-right') })}
-    ${plateGrid(products.slice(0, 4), { cls: 'plate-grid--rail' })}
-  </div>
-</section>`;
+${postMachines()}`;
   return {
     path: p.path,
     title: p.seoTitle,

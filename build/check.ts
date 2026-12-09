@@ -49,7 +49,8 @@ function resolves(path: string): boolean {
 }
 
 // ---------- Páginas ----------
-const pages = files.filter((f) => f.endsWith('.html'));
+// O modelo do blog (p12-kit) não é uma página do site: o Worker o preenche (conferido mais abaixo).
+const pages = files.filter((f) => f.endsWith('.html') && !f.startsWith('/p12-kit/'));
 const titles = new Map<string, string[]>();
 const descriptions = new Map<string, string[]>();
 const add = (m: Map<string, string[]>, k: string, page: string) => m.set(k, [...(m.get(k) ?? []), page]);
@@ -145,6 +146,38 @@ for (const f of ['/robots.txt', '/llms.txt', '/llms-full.txt', '/site.webmanifes
   if (!fileSet.has(f)) err('dist', `${f} ausente`);
 }
 if (!readFileSync(join(DIST, 'robots.txt'), 'utf8').includes(`Sitemap: ${site.url}/sitemap.xml`)) err('robots.txt', 'sem linha Sitemap');
+
+// ---------- Kit do blog do Rankeando (dist/p12-kit/) ----------
+// O Worker monta o blog a partir dele: sem o modelo ou sem os dados dos posts do build, o blog sai quebrado.
+{
+  const modelo = fileSet.has('/p12-kit/modelo/index.html') ? cheerio.load(readFileSync(join(DIST, 'p12-kit', 'modelo', 'index.html'), 'utf8')) : null;
+  if (!modelo) err('p12-kit', 'modelo/index.html ausente');
+  else {
+    if (modelo('main#main').length !== 1) err('p12-kit', 'o modelo precisa de um <main id="main">');
+    for (const [sel, nome] of [['title', '<title>'], ['meta[name="description"]', 'meta description'], ['link[rel="canonical"]', 'canonical'], ['meta[name="robots"]', 'meta robots'], ['meta[property="og:title"]', 'og:title'], ['meta[property="og:description"]', 'og:description'], ['meta[property="og:url"]', 'og:url'], ['meta[property="og:type"]', 'og:type'], ['meta[property="og:image"]', 'og:image'], ['meta[property="og:image:alt"]', 'og:image:alt'], ['svg symbol#i-arrow-right', 'ícone da seta (cartões da lista)']] as const) {
+      if (!modelo(sel).length) err('p12-kit', `o modelo não tem ${nome}, que o Worker troca`);
+    }
+  }
+  const config = fileSet.has('/p12-kit/config.json') ? JSON.parse(readFileSync(join(DIST, 'p12-kit', 'config.json'), 'utf8')) : null;
+  if (!config || typeof config.maquinas !== 'string' || !config.maquinas.includes('post-machines')) err('p12-kit', 'config.json sem a seção das máquinas');
+  const indice: { slug: string; path: string }[] = fileSet.has('/p12-kit/posts.json') ? JSON.parse(readFileSync(join(DIST, 'p12-kit', 'posts.json'), 'utf8')) : [];
+  if (!indice.length) err('p12-kit', 'posts.json vazio ou ausente');
+  // Cada post do build tem de estar no índice, ter os dados e a página, e o endereço dele tem de passar pelo Worker (wrangler.jsonc, run_worker_first),
+  // senão uma troca de conteúdo do Rankeando (post.substituir) gravaria no banco sem mudar a página.
+  const wrangler = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const primeiro: string[] = JSON.parse(wrangler).assets.run_worker_first;
+  for (const p of indice) {
+    if (!fileSet.has(`/p12-kit/dados/${p.slug}.json`)) err('p12-kit', `dados/${p.slug}.json ausente`);
+    if (!fileSet.has(`${p.path}index.html`)) err('p12-kit', `o post ${p.path} do índice não tem página`);
+    for (const caminho of [p.path, p.path.replace(/\/$/, '')]) {
+      if (!primeiro.includes(caminho)) err('wrangler.jsonc', `run_worker_first não tem ${caminho} (post do build: o Worker precisa vê-lo para a troca de conteúdo do Rankeando)`);
+    }
+  }
+  for (const r of ['/api/*', '/blog', '/blog/*', '/sitemap.xml', '/feed.xml', '/p12-kit/*']) if (!primeiro.includes(r)) err('wrangler.jsonc', `run_worker_first sem ${r}`);
+  if (!fileSet.has('/feed.xml')) err('dist', '/feed.xml ausente');
+  // Nenhuma regra do _redirects pode tirar uma rota que o Worker serve (nesses caminhos o _redirects nem é lido).
+  for (const r of redirects) if (/^\/(blog|sitemap\.xml|feed\.xml|p12-kit|api)(\/|$)/.test(r)) err('_redirects', `regra em rota do Worker: ${r}`);
+}
 
 // ---------- Rodapé exigido ----------
 const home = readFileSync(join(DIST, 'index.html'), 'utf8');
