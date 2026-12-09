@@ -53,12 +53,12 @@
     "not_found_handling": "404-page"
   },
   // Posts do Rankeando: D1 thrmaquinas-blog.
-  // ATENÇÃO: o database_id abaixo é um MARCADOR. Depois de `npx wrangler d1 create thrmaquinas-blog`, troque pelo id que o comando mostrar.
+  // Criado em 09/12/2026 (ENAM).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "thrmaquinas-blog",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "5afbdbc4-5276-4a08-a41e-3dbc3bea4537",
       "migrations_dir": "migrations"
     }
   ],
