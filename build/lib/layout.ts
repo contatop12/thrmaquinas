@@ -140,11 +140,11 @@ function searchDialog(): Raw {
 
 function consent(): Raw {
   if (!site.analytics.gtm && !site.analytics.metaPixel) return raw('');
-  return html`<div class="consent" data-consent hidden role="region" aria-label="Preferências de cookies">
-  <p>Usamos cookies de medição e anúncios para entender o uso do site e melhorar nossas campanhas. Veja a <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
+  return html`<div class="consent" data-consent hidden role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies para melhorar sua experiência e medir o desempenho do site. <a href="/politica-de-privacidade/">Saiba mais</a>.</p>
   <div class="consent__actions">
-    <button class="btn btn--ghost btn--sm" type="button" data-consent-choice="denied">Recusar</button>
-    <button class="btn btn--primary btn--sm" type="button" data-consent-choice="granted">Aceitar</button>
+    <button class="consent__no" type="button" data-consent-choice="denied">Não quero</button>
+    <button class="btn btn--primary btn--sm" type="button" data-consent-choice="granted">Entendi</button>
   </div>
 </div>`;
 }

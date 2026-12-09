@@ -358,12 +358,24 @@
 
 /* ================= Consentimento ================= */
 .consent {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 80; width: min(420px, calc(100vw - 2rem));
-  padding: 1.1rem 1.2rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2); font-size: .9375rem; animation: rise .4s var(--ease);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem .75rem; flex-wrap: wrap;
+  padding: .7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom));
+  background: var(--white); border-top: 1px solid var(--line); box-shadow: var(--shadow-2);
+  font-size: .875rem; line-height: 1.35; animation: rise .4s var(--ease);
 }
-.consent__actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .9rem; }
-
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 14rem; margin: 0; }
+.consent__actions { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+.consent__no {
+  min-height: 44px; padding: 0 .75rem; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: .8125rem; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.consent__no:hover { color: var(--ink); }
+.consent__no:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+@media (min-width: 801px) {
+  .consent { left: 1rem; right: auto; bottom: 1rem; width: min(560px, calc(100vw - 2rem)); border: 1px solid var(--line); border-radius: var(--r-lg); padding: .85rem 1.1rem; }
+}
 /* ================= WhatsApp flutuante ================= */
 .wa-float {
   position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60;
@@ -392,6 +404,12 @@
   .sticky-cta .btn--icon { width: 48px; min-height: 48px; }
   .has-sticky-cta .wa-float { display: none; }
   .has-sticky-cta .site-footer { padding-bottom: 5rem; }
+}
+
+/* Com o aviso aberto, o botão do WhatsApp e a barra fixa sobem acima dele */
+@media (max-width: 800px) {
+  .wa-float { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--consent-h, 0px)); }
+  .sticky-cta { bottom: var(--consent-h, 0px); }
 }
 
 /* ================= Formulários ================= */

@@ -721,10 +721,10 @@ ${pageHead({ crumbs, title: 'Política de privacidade', lead: 'A sua privacidade
     <ul>
       <li><strong>Mensagens que você envia:</strong> os formulários montam a mensagem e abrem o WhatsApp, e também enviam os dados preenchidos (nome, telefone e o que você escreveu) à equipe da THR, com a página e a origem do acesso (por exemplo, o anúncio ou a busca que trouxe você). Eles ficam guardados em planilha da empresa, só para responder ao seu pedido de compra, venda ou informação (LGPD, art. 7º, I e V).</li>
       <li><strong>Contato direto:</strong> quando você nos liga, envia e-mail ou mensagem, usamos esses dados só para atender sua solicitação e dar andamento a negociações.</li>
-      <li><strong>Dados de navegação:</strong> com o seu consentimento, usamos ferramentas de medição e anúncios (Google Tag Manager, Google Analytics e Meta Pixel) para entender o uso do site e melhorar nossas campanhas.</li>
+      <li><strong>Dados de navegação:</strong> usamos ferramentas de medição e anúncios (Google Tag Manager, Google Analytics e Meta Pixel) para entender o uso do site e melhorar nossas campanhas.</li>
     </ul>
     <h2>Cookies</h2>
-    <p>Cookies de medição e anúncios só são ativados se você clicar em “Aceitar” no aviso de cookies. Se recusar, o site funciona normalmente. Sua escolha fica salva no seu navegador e pode ser alterada a qualquer momento <button class="text-link" type="button" data-consent-reset>revendo suas preferências de cookies</button>.</p>
+    <p>O site usa cookies de medição e anúncios desde a primeira visita. Se você clicar em “Não quero” no aviso de cookies, essas ferramentas deixam de funcionar na hora, os cookies de medição são apagados e elas não são carregadas nas próximas visitas. Se clicar em “Entendi”, o aviso não aparece mais por 12 meses. Sua escolha fica salva no seu navegador. O site funciona normalmente nos dois casos.</p>
     <h2>Compartilhamento</h2>
     <p>Não vendemos nem compartilhamos dados pessoais publicamente. Os dados podem ser tratados por fornecedores que viabilizam o site e o atendimento (hospedagem, WhatsApp, Google e Meta), sempre conforme a legislação, ou quando exigido por lei.</p>
     <h2>Por quanto tempo guardamos</h2>
