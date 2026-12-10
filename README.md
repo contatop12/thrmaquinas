@@ -136,7 +136,7 @@ npx wrangler secret put RANKEANDO_WEBHOOK_SECRET   # a mesma chave que vai no Ra
 npm run deploy
 ```
 
-No Rankeando: Integrações › Site, endereço `https://<host>/api/p12/webhook` (hoje `https://thrmaquinas.contato-097.workers.dev/api/p12/webhook`), cole a mesma chave e clique em Verificar agora. O domínio `thrmaquinas.com.br` ainda serve o WordPress antigo; quando virar para este site, troque o endereço para `https://thrmaquinas.com.br/api/p12/webhook` e mude `workers_dev` para `false`.
+No Rankeando: Integrações › Site, endereço `https://thrmaquinas.com.br/api/p12/webhook`, cole a mesma chave e clique em Verificar agora. (O endereço `workers.dev` foi desligado quando o domínio passou para este site.)
 
 ### Testes e teste local
 
@@ -154,13 +154,19 @@ npx wrangler login    # uma vez, abre o navegador
 npm run deploy
 ```
 
-O Worker se chama `thrmaquinas` e publica em `thrmaquinas.<conta>.workers.dev`. Para usar um token em vez do login, defina `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente.
+O Worker `thrmaquinas` publica direto em **https://thrmaquinas.com.br** (custom domain em `routes` no `wrangler.jsonc`; a Cloudflare cuida do DNS e do certificado). Não há cópia em `workers.dev`. Para testar uma versão antes de publicar, use `npx wrangler versions upload`, que devolve uma URL de prévia.
 
-### Apontar o domínio
+Para usar um token em vez do login, defina `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente.
 
-No painel da Cloudflare: Workers & Pages → `thrmaquinas` → Settings → Domains & Routes → Add → Custom domain → `thrmaquinas.com.br` (e `www.thrmaquinas.com.br`). O domínio precisa estar na mesma conta Cloudflare.
+### www
 
-Depois de apontar, mude `workers_dev` para `false` no `wrangler.jsonc`, para não existir uma cópia do site indexável no endereço `workers.dev`.
+`www.thrmaquinas.com.br` é atendido por um Worker à parte, `thrmaquinas-www` (pasta `redirect-www/`), que só responde 301 para `https://thrmaquinas.com.br`, mantendo o caminho. Ele quase nunca muda; se precisar: `npm run deploy:www`.
+
+### Domínio: o que mudou na virada (10/12/2026)
+
+- Os registros DNS de `thrmaquinas.com.br` e `www` passaram a ser gerenciados pelos Workers (antes apontavam para o WordPress na Hostinger).
+- O e-mail não foi tocado: `mail.thrmaquinas.com.br`, MX e TXT continuam como estavam.
+- O WordPress antigo continua instalado na hospedagem, só não recebe mais o domínio. **Para voltar a ele:** em Workers & Pages, remova o custom domain de `thrmaquinas` e de `thrmaquinas-www` e recrie no DNS da zona os registros A de `@` e `www` (proxied) com o IP da hospedagem, que aparece no hPanel da Hostinger.
 
 ---
 

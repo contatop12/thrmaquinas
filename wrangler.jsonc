@@ -65,8 +65,11 @@
 
   // Logs do Worker no painel (falhas do banco aparecem aqui; nenhum conteúdo de post é logado)
   "observability": { "enabled": true },
-  // URL de teste <nome>.<subdomínio>.workers.dev. Depois de apontar o domínio próprio,
-  // mude para false para não existir uma cópia indexável do site.
-  "workers_dev": true,
+  // Domínio próprio (a Cloudflare cria o DNS e o certificado). O www tem um Worker à parte,
+  // só de redirecionamento para cá: redirect-www/ (npm run deploy:www).
+  "routes": [{ "pattern": "thrmaquinas.com.br", "custom_domain": true }],
+  // Sem cópia do site em <nome>.workers.dev (seria conteúdo duplicado). Para testar uma versão
+  // antes de publicar: npx wrangler versions upload → URL de prévia da versão.
+  "workers_dev": false,
   "preview_urls": true
 }
