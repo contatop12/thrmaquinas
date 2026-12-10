@@ -154,7 +154,7 @@ npx wrangler login    # uma vez, abre o navegador
 npm run deploy
 ```
 
-O Worker `thrmaquinas` publica direto em **https://thrmaquinas.com.br** (custom domain em `routes` no `wrangler.jsonc`; a Cloudflare cuida do DNS e do certificado). Não há cópia em `workers.dev`. Para testar uma versão antes de publicar, use `npx wrangler versions upload`, que devolve uma URL de prévia.
+O Worker `thrmaquinas` publica direto em **https://thrmaquinas.com.br** (rota `thrmaquinas.com.br/*` em `routes` no `wrangler.jsonc`). Não há cópia em `workers.dev`. Para testar uma versão antes de publicar, use `npx wrangler versions upload`, que devolve uma URL de prévia.
 
 Para usar um token em vez do login, defina `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente.
 
@@ -164,9 +164,9 @@ Para usar um token em vez do login, defina `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_
 
 ### Domínio: o que mudou na virada (10/12/2026)
 
-- Os registros DNS de `thrmaquinas.com.br` e `www` passaram a ser gerenciados pelos Workers (antes apontavam para o WordPress na Hostinger).
+- O domínio passou a ser atendido por **rotas de Worker** (`thrmaquinas.com.br/*` → `thrmaquinas`, `www.thrmaquinas.com.br/*` → `thrmaquinas-www`). O DNS não mudou: os registros de `@` e `www` continuam com proxy (nuvem laranja) e apontando para a Hostinger, mas as rotas desviam todo o tráfego para os Workers. **Não desligue o proxy desses registros**, senão o tráfego volta direto para a hospedagem.
 - O e-mail não foi tocado: `mail.thrmaquinas.com.br`, MX e TXT continuam como estavam.
-- O WordPress antigo continua instalado na hospedagem, só não recebe mais o domínio. **Para voltar a ele:** em Workers & Pages, remova o custom domain de `thrmaquinas` e de `thrmaquinas-www` e recrie no DNS da zona os registros A de `@` e `www` (proxied) com o IP da hospedagem, que aparece no hPanel da Hostinger.
+- O WordPress antigo continua instalado na hospedagem, só não recebe mais o domínio. **Para voltar a ele:** em Workers & Pages, remova as rotas de `thrmaquinas` e de `thrmaquinas-www` (Settings → Domains & Routes). O domínio volta na hora para o WordPress.
 
 ---
 
