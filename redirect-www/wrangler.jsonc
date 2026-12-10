@@ -1,0 +1,13 @@
+/**
+ * Redirecionamento www.thrmaquinas.com.br → thrmaquinas.com.br (301).
+ * Deploy: npm run deploy:www (na raiz do projeto)
+ */
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "thrmaquinas-www",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "www.thrmaquinas.com.br", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
