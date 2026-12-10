@@ -7,7 +7,7 @@
   "name": "thrmaquinas-www",
   "main": "index.js",
   "compatibility_date": "2026-11-01",
-  "routes": [{ "pattern": "www.thrmaquinas.com.br", "custom_domain": true }],
+  "routes": [{ "pattern": "www.thrmaquinas.com.br/*", "zone_name": "thrmaquinas.com.br" }],
   "workers_dev": false,
   "preview_urls": false
 }
