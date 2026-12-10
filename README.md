@@ -154,7 +154,7 @@ npx wrangler login    # uma vez, abre o navegador
 npm run deploy
 ```
 
-O Worker `thrmaquinas` publica direto em **https://thrmaquinas.com.br** (rota `thrmaquinas.com.br/*` em `routes` no `wrangler.jsonc`). Não há cópia em `workers.dev`. Para testar uma versão antes de publicar, use `npx wrangler versions upload`, que devolve uma URL de prévia.
+O Worker `thrmaquinas` publica direto em **<https://thrmaquinas.com.br>** (rota `thrmaquinas.com.br/*` em `routes` no `wrangler.jsonc`). Não há cópia em `workers.dev`. Para testar uma versão antes de publicar, use `npx wrangler versions upload`, que devolve uma URL de prévia.
 
 Para usar um token em vez do login, defina `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente.
 
