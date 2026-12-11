@@ -112,7 +112,27 @@ O vídeo do galpão na home é gerado por `npm run media:video` (`tools/encode-h
 
 ## Privacidade (LGPD)
 
-GTM e Meta Pixel só carregam depois que a pessoa clica em "Aceitar" no aviso de cookies (Google Consent Mode v2 começa negado). A escolha pode ser revista na política de privacidade. Os formulários montam a mensagem e abrem o WhatsApp e, ao mesmo tempo, enviam o lead (`POST /api/lead`, Worker em `src/worker/index.ts`) ao webhook do n8n, que grava na planilha da THR. A URL fica no secret `LEAD_WEBHOOK_URL` (`npx wrangler secret put LEAD_WEBHOOK_URL`). UTMs e gclid/fbclid são guardados no `localStorage` (`src/ts/attribution.ts`) e seguem junto. O campo oculto `website` é a armadilha de robôs.
+GTM e Meta Pixel carregam já na primeira visita (Google Consent Mode v2 começa liberado). O aviso de cookies tem "Entendi" e um "Não quero" discreto: quem recusa para o rastreamento na hora, tem os cookies de medição apagados e não é mais rastreado nas visitas seguintes (`src/ts/consent.ts`). Os formulários montam a mensagem e abrem o WhatsApp e, ao mesmo tempo, enviam o lead (`POST /api/lead`, Worker em `src/worker/index.ts`) ao webhook do n8n, que grava na planilha da THR. A URL fica no secret `LEAD_WEBHOOK_URL` (`npx wrangler secret put LEAD_WEBHOOK_URL`). UTMs e gclid/fbclid são guardados no `localStorage` (`src/ts/attribution.ts`) e seguem junto. O campo oculto `website` é a armadilha de robôs.
+
+## Rastreamento (GTM, GA4, Google Ads)
+
+O site não tem tag do Google no código: tudo passa pelo GTM `GTM-TLSDMG4V`. O Meta Pixel (`1071829770566851`) é a exceção, carregado direto pelo `consent.ts`, por isso o GTM **não** deve ter tag da Meta (contaria em dobro).
+
+O site só empurra eventos para o `dataLayer` (`track()` em `src/ts/consent.ts`, nada é enviado para quem clicou em "Não quero"):
+
+| Evento | Quando | Parâmetros |
+| --- | --- | --- |
+| `whatsapp_form` | formulário de venda ou de contato enviado (abre o WhatsApp e grava o lead) | `form` (`sell` ou `contact`), `lead_phone` (E.164, para as conversões otimizadas) |
+| `whatsapp_click` | clique em qualquer link com `data-track="whatsapp"` | `link_url`, `page` |
+| `phone_click` | clique em link `tel:` | `link_url`, `page` |
+
+Todo link novo de WhatsApp precisa de `data-track="whatsapp"` (o `waButton` já põe).
+
+No GTM, pasta "P12 \| Google Ads + GA4":
+
+- GA4 `G-5CNLMXN11R` (propriedade 454601867): `page_view` pela tag do Google, `generate_lead` (evento principal), `whatsapp_click` e `phone_click`.
+- Google Ads, conta 646-484-7505, tag `AW-16673782655`: uma conversão por evento acima (formulário com conversões otimizadas pelo telefone).
+- A tag antiga `WD - Whatsapp - Flutuante` (agência anterior) fica pausada: usava o mesmo rótulo da conversão de WhatsApp.
 
 ## Blog do Rankeando
 

@@ -247,7 +247,8 @@ function initWaForms(): void {
       const data = new FormData(form);
       for (const [k, v] of data) if (k !== 'Telefone' && k !== 'website' && String(v).trim()) lines.push(`*${k}:* ${String(v).trim()}`);
       if (kind === 'sell') lines.push('', 'Vou enviar as fotos da máquina nesta conversa.');
-      track('whatsapp_form', { form: kind });
+      // lead_phone (E.164) alimenta as conversões otimizadas do Google Ads; a tag do Google faz o hash antes de enviar.
+      track('whatsapp_form', { form: kind, lead_phone: telefoneBrasileiro(tel?.value ?? '') || undefined });
       sendLead(kind, data);
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
@@ -262,11 +263,14 @@ function initStickyCta(): void {
   new IntersectionObserver(([e]) => bar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(anchor);
 }
 
-// ---------- Rastreamento de cliques no WhatsApp ----------
+// ---------- Rastreamento de cliques no WhatsApp e no telefone (eventos do GTM: ver README, "Rastreamento") ----------
 function initTracking(): void {
   document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-track="whatsapp"]');
-    if (a) track('whatsapp_click', { link_url: a.href, page: location.pathname });
+    const el = e.target as Element;
+    const wa = el.closest<HTMLAnchorElement>('[data-track="whatsapp"]');
+    if (wa) return track('whatsapp_click', { link_url: wa.href, page: location.pathname });
+    const tel = el.closest<HTMLAnchorElement>('a[href^="tel:"]');
+    if (tel) track('phone_click', { link_url: tel.href, page: location.pathname });
   });
 }
 

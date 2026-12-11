@@ -106,7 +106,7 @@ function footer(): Raw {
     <div class="site-footer__col">
       <h2>Fale com a gente</h2>
       <address>
-        <a href="${whatsappUrl()}" target="_blank" rel="noopener">${brand('whatsapp')}${site.phoneDisplay}</a>
+        <a href="${whatsappUrl()}" target="_blank" rel="noopener" data-track="whatsapp">${brand('whatsapp')}${site.phoneDisplay}</a>
         <a href="mailto:${site.email}">${icon('mail')}${site.email}</a>
         <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}" target="_blank" rel="noopener">${icon('map-pin')}<span>${fullAddress()}</span></a>
       </address>
@@ -132,7 +132,7 @@ function searchDialog(): Raw {
     <ul class="search__results" data-search-results role="listbox" aria-label="Resultados"></ul>
     <div class="search__empty" data-search-empty hidden>
       <p>Nenhuma máquina disponível com esse termo agora.</p>
-      <a class="btn btn--wa btn--sm" href="${whatsappUrl('Olá! Estou procurando uma máquina que não encontrei no site:')}" target="_blank" rel="noopener">${brand('whatsapp')}<span>Pedir essa máquina no WhatsApp</span></a>
+      <a class="btn btn--wa btn--sm" href="${whatsappUrl('Olá! Estou procurando uma máquina que não encontrei no site:')}" target="_blank" rel="noopener" data-track="whatsapp">${brand('whatsapp')}<span>Pedir essa máquina no WhatsApp</span></a>
     </div>
   </div>
 </dialog>`;
