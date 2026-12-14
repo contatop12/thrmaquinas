@@ -35,6 +35,32 @@
 }
 .icon-btn:hover { border-color: var(--ink); }
 
+/* ================= Faixa de aviso (acima do menu) ================= */
+/* Rola junto com a página: some ao descer e o menu fixo segue no topo. */
+:root:has(.notice) { --notice-h: 38px; }
+.notice {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; min-height: var(--notice-h);
+  background: var(--blue-900); color: var(--white);
+  font: 600 .9375rem/1.3 var(--font-text);
+}
+.notice__text { display: none; }
+.notice__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.notice:hover .notice__track { animation-play-state: paused; }
+.notice__group { display: flex; flex: none; }
+.notice__item { display: inline-flex; align-items: center; gap: .6rem; padding-right: 3.5rem; white-space: nowrap; }
+.notice__icon { flex: none; width: 1.05rem; height: 1.05rem; color: var(--safety); }
+@media (max-width: 640px) {
+  :root:has(.notice) { --notice-h: 34px; }
+  .notice { font-size: .875rem; }
+}
+/* Sem movimento: texto parado e inteiro, quebrando linha se precisar */
+@media (prefers-reduced-motion: reduce) {
+  .notice { justify-content: center; padding: .55rem var(--gutter); text-align: center; }
+  .notice__text { display: block; }
+  .notice__track { display: none; }
+}
+
 /* ================= Cabeçalho ================= */
 .site-header {
   position: sticky; top: 0; z-index: 50;
@@ -129,7 +155,7 @@
   .brand img { height: 56px; }
   .nav-burger { display: inline-flex; }
   .nav {
-    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+    position: fixed; inset: calc(var(--header-h) + var(--nav-offset, 0px)) 0 0 0; z-index: 49;
     display: flex; flex-direction: column; gap: 1.5rem;
     padding: 1.5rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
     background: var(--paper); overflow-y: auto;

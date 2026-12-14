@@ -9,6 +9,8 @@ const read = <T>(file: string): T => JSON.parse(readFileSync(join(ROOT, 'content
 export interface Site {
   name: string;
   url: string;
+  /** Faixa de aviso rolando acima do menu, em todas as páginas. Vazio ou ausente: sem faixa. */
+  notice?: string;
   tagline: string;
   description: string;
   founder: string;

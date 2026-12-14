@@ -35,6 +35,23 @@ const NAV = [
   { path: '/contato/', label: 'Contato' },
 ];
 
+/**
+ * Faixa de aviso acima do menu (texto em content/site.json → notice). O letreiro rola com a
+ * mesma animação dos setores da home; leitores de tela recebem o texto uma vez só, e com
+ * redução de movimento a faixa fica parada, com o texto inteiro quebrando linha.
+ */
+function notice(): Raw | '' {
+  const text = site.notice?.trim();
+  if (!text) return '';
+  const item = html`<span class="notice__item">${icon('triangle-alert', 'icon notice__icon')}${text}</span>`;
+  return html`<div class="notice" role="note">
+  <p class="notice__text">${text}</p>
+  <div class="notice__track" aria-hidden="true">
+    ${[0, 1].map(() => html`<div class="notice__group">${item}${item}${item}</div>`)}
+  </div>
+</div>`;
+}
+
 function header(path: string): Raw {
   const isActive = (p: string) => (p === '/maquinas/' ? path.startsWith('/maquinas') || path.startsWith('/produto') || path.startsWith('/categoria-produto') : path.startsWith(p));
   return html`<header class="site-header" data-header>
@@ -205,6 +222,7 @@ ${SPECULATION}
 </head>
 <body class="${o.bodyClass ?? ''}">
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
+${notice()}
 ${header(o.path)}
 <main id="main" tabindex="-1">
 ${o.main}
