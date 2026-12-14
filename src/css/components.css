@@ -58,7 +58,7 @@
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s;
 }
 .notice__slide.is-active { opacity: 1; visibility: visible; transition: opacity .3s ease .3s, visibility 0s .3s; }
-.notice__icon { flex: none; width: 1.05rem; height: 1.05rem; }
+.notice__icon { flex: none; font-size: 1.1em; line-height: 1; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
 @media (max-width: 640px) {
   :root:has(.notice) { --notice-h: 34px; }
   .notice { font-size: .875rem; }
@@ -72,11 +72,17 @@
 /* ================= Cabeçalho ================= */
 .site-header {
   position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, box-shadow .3s;
+}
+/* Fundo fosco numa camada à parte: backdrop-filter no próprio cabeçalho faz dele o "container"
+   dos filhos position: fixed (Safari/iPhone e Firefox), e o menu do celular ficava preso na
+   altura do cabeçalho, sem aparecer sobre a página. */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: rgb(246 247 245 / .92);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color .3s, box-shadow .3s;
 }
 .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -12px rgb(10 27 63 / .25); }
 .site-header__bar { display: flex; align-items: center; gap: 1.5rem; height: var(--header-h); transition: height .3s var(--ease); }

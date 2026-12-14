@@ -37,7 +37,7 @@ const NAV = [
 
 /**
  * Faixa de aviso acima do menu (content/site.json → notice). Mostra uma frase por vez, trocando
- * a cada 4 s (src/ts/main.ts, initNotice); sem JavaScript fica a primeira. Leitores de tela
+ * a cada 2,5 s (src/ts/main.ts, initNotice); sem JavaScript fica a primeira. Leitores de tela
  * recebem a frase completa (notice.text) uma vez só.
  */
 function notice(): Raw | '' {
@@ -47,7 +47,7 @@ function notice(): Raw | '' {
   return html`<div class="notice" role="note">
   <p class="notice__text">${strongNo(site.notice!.text.trim() || items.join(' '))}</p>
   <div class="notice__slides" aria-hidden="true">
-    ${items.map((t, i) => html`<p class="notice__slide${raw(i === 0 ? ' is-active' : '')}">${icon('triangle-alert', 'icon notice__icon')}<span>${strongNo(t)}</span></p>`)}
+    ${items.map((t, i) => html`<p class="notice__slide${raw(i === 0 ? ' is-active' : '')}"><span class="notice__icon">⚠️</span><span>${strongNo(t)}</span></p>`)}
   </div>
 </div>`;
 }
