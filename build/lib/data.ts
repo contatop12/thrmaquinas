@@ -25,7 +25,8 @@ export interface Site {
   areaServed: string;
   segments: string[];
   social: Record<'instagram' | 'facebook' | 'linkedin' | 'tiktok', string>;
-  analytics: { gtm?: string; metaPixel?: string };
+  /** O Meta Pixel também vem pelo GTM (tags "[Meta]"), como o resto do rastreamento. */
+  analytics: { gtm?: string };
   reviews: { source: string; count: number; items: { author: string; text: string }[] };
   otherMachines: string[];
 }

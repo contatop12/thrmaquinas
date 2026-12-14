@@ -156,7 +156,7 @@ function searchDialog(): Raw {
 }
 
 function consent(): Raw {
-  if (!site.analytics.gtm && !site.analytics.metaPixel) return raw('');
+  if (!site.analytics.gtm) return raw('');
   return html`<div class="consent" data-consent hidden role="region" aria-label="Aviso de cookies">
   <p>Usamos cookies para melhorar sua experiência e medir o desempenho do site. <a href="/politica-de-privacidade/">Saiba mais</a>.</p>
   <div class="consent__actions">

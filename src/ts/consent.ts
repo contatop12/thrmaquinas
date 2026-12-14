@@ -1,6 +1,6 @@
 /**
  * Aviso de cookies (LGPD) e carregamento das ferramentas de marketing.
- * As ferramentas (GTM, Meta Pixel, Clarity via GTM) carregam já na primeira visita.
+ * O GTM carrega já na primeira visita e traz o resto (GA4, Google Ads, Meta Pixel, Clarity).
  * Quem clica em "Não quero" para o rastreamento na hora e não é rastreado nas visitas seguintes.
  */
 import { $, $$ } from './dom';
@@ -24,11 +24,10 @@ function gtag(..._args: unknown[]) { window.dataLayer.push(arguments); }
 
 let current: Choice | null = null;
 
-/** Envia um evento para o GTM (e Meta Pixel), exceto se o visitante recusou. */
+/** Envia um evento para o GTM, exceto se o visitante recusou. As tags da Meta saem do GTM. */
 export function track(event: string, params: Record<string, unknown> = {}): void {
   if (current === 'denied') return;
   window.dataLayer.push({ event, ...params });
-  if (event.startsWith('whatsapp')) window.fbq?.('track', 'Contact');
 }
 
 function readChoice(): Choice | null {
@@ -66,7 +65,7 @@ function stopTracking(): void {
   clearTrackingCookies();
 }
 
-function loadMarketing(cfg: { gtm?: string; metaPixel?: string }): void {
+function loadMarketing(cfg: { gtm?: string }): void {
   if (cfg.gtm && !document.getElementById('gtm-js')) {
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const s = document.createElement('script');
@@ -74,17 +73,6 @@ function loadMarketing(cfg: { gtm?: string; metaPixel?: string }): void {
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtm.js?id=${cfg.gtm}`;
     document.head.append(s);
-  }
-  if (cfg.metaPixel && !window.fbq) {
-    const n: any = (window.fbq = function (...args: unknown[]) { n.callMethod ? n.callMethod(...args) : n.queue.push(args); });
-    window._fbq = n;
-    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.append(s);
-    window.fbq('init', cfg.metaPixel);
-    window.fbq('track', 'PageView');
   }
 }
 
