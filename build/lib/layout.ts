@@ -38,8 +38,7 @@ const NAV = [
 /**
  * Faixa de aviso acima do menu (content/site.json → notice). Mostra uma frase por vez, trocando
  * a cada 4 s (src/ts/main.ts, initNotice); sem JavaScript fica a primeira. Leitores de tela
- * recebem a frase completa (notice.text) uma vez só, e com redução de movimento é ela que
- * aparece, parada.
+ * recebem a frase completa (notice.text) uma vez só.
  */
 function notice(): Raw | '' {
   const items = site.notice?.items.map((t) => t.trim()).filter(Boolean) ?? [];

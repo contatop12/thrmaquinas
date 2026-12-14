@@ -58,7 +58,7 @@ wrangler.jsonc        configuração do Cloudflare
 ## Editando o conteúdo
 
 - **Contato, endereço, redes, avaliações:** `content/site.json`.
-- **Faixa amarela de aviso acima do menu:** `notice` em `content/site.json`. `items` são as frases mostradas uma por vez, trocando a cada 4 segundos (um "NÃO " no começo sai em negrito); `text` é a mesma informação numa frase só, lida pelos leitores de tela e mostrada parada para quem desativa animações. Sem itens, a faixa some.
+- **Faixa amarela de aviso acima do menu:** `notice` em `content/site.json`. `items` são as frases mostradas uma por vez, trocando a cada 4 segundos (um "NÃO " no começo sai em negrito); `text` é a mesma informação numa frase só, lida pelos leitores de tela. Sem itens, a faixa some. A cor é `--alert` em `src/css/tokens.css`.
 - **Ficha técnica, destaques dos cards, nome e ano de uma máquina:** o item dela em `content/catalog.json` (`specs` e `highlights` são listas de pares `["Rótulo", "Valor"]`).
 - **Texto longo e fotos de uma máquina:** o item com o mesmo `slug` em `content/products.import.json`.
 - **Texto e título de uma categoria:** `content/catalog.json` → `categories` (`intro`, e opcionalmente `title` e `description` para o Google).

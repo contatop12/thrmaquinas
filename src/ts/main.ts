@@ -95,11 +95,11 @@ function initReveal(): void {
 }
 
 // ---------- Faixa de aviso: uma frase por vez, trocando a cada 4 s ----------
-// Para enquanto o mouse está em cima e com a aba em segundo plano; com redução de movimento a
-// faixa mostra a frase completa, parada (CSS), e nada roda aqui.
+// Para enquanto o mouse está em cima e com a aba em segundo plano. Roda também com redução de
+// movimento: nada se desloca, só a frase muda (o CSS global deixa a troca instantânea).
 function initNotice(): void {
   const slides = $$<HTMLElement>('.notice__slide');
-  if (slides.length < 2 || reducedMotion()) return;
+  if (slides.length < 2) return;
   const bar = slides[0].closest('.notice')!;
   let i = 0;
   let paused = false;
