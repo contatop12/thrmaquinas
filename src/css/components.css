@@ -81,8 +81,8 @@
 .site-header::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: rgb(246 247 245 / .92);
-  backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
 }
 .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -12px rgb(10 27 63 / .25); }
 .site-header__bar { display: flex; align-items: center; gap: 1.5rem; height: var(--header-h); transition: height .3s var(--ease); }
