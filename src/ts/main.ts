@@ -94,31 +94,6 @@ function initReveal(): void {
   targets.forEach((_, t) => io.observe(t));
 }
 
-// ---------- Texto digitado no hero ----------
-function initTyped(): void {
-  const host = $<HTMLElement>('[data-typed]');
-  const out = host && $<HTMLElement>('.typed__text', host);
-  if (!host || !out || reducedMotion()) return;
-  const words: string[] = JSON.parse(host.dataset.typed || '[]');
-  host.setAttribute('aria-live', 'off');
-  let w = 0;
-  let i = words[0].length;
-  let deleting = true;
-  const tick = () => {
-    const word = words[w];
-    if (deleting) {
-      i--;
-      if (i <= 0) { deleting = false; w = (w + 1) % words.length; }
-    } else {
-      i++;
-      if (i >= words[w].length) { deleting = true; out.textContent = words[w]; setTimeout(tick, 2200); return; }
-    }
-    out.textContent = (deleting ? word : words[w]).slice(0, Math.max(i, 0));
-    setTimeout(tick, deleting ? 28 : 70);
-  };
-  setTimeout(tick, 2600);
-}
-
 // ---------- Vídeo do galpão (carrega depois da página; respeita economia de dados) ----------
 function initHeroVideo(): void {
   const wrap = $('[data-hero-video]');
@@ -281,7 +256,6 @@ captureAttribution();
 initHeader();
 initNav();
 initReveal();
-initTyped();
 initHeroVideo();
 initScrollers();
 initMaps();

@@ -1,5 +1,4 @@
 /* ================= Movimento ================= */
-@keyframes caret { 50% { opacity: 0; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes ping { 0% { transform: scale(1); opacity: .8; } 80%, 100% { transform: scale(1.6); opacity: 0; } }

@@ -61,7 +61,6 @@ const SELL_STEPS: { title: string; text: string }[] = [
 export function home(): PageDef {
   const latest = products.slice(0, 8);
   const tiles = topCategories().sort((a, b) => b.products.length - a.products.length);
-  const typed = site.segments;
   const title = 'THR Máquinas | Compra e venda de máquinas industriais usadas em SP';
   const description = `Tornos CNC, centros de usinagem, retíficas, prensas e mais: ${count} máquinas industriais usadas à pronta-entrega em São Paulo. Também compramos sua máquina parada, à vista.`;
 
@@ -80,12 +79,13 @@ export function home(): PageDef {
       data-tall="/media/video/galpao-hero-720x1280.webm|/media/video/galpao-hero-720x1280.mp4"></video>
   </div>
   <div class="wrap hero__inner">
-    <h1 id="hero-title" class="hero__title">Compra e venda de máquinas industriais usadas</h1>
-    <p class="hero__for">para <span class="typed" data-typed="${JSON.stringify(typed)}"><span class="typed__text">${typed[0]}</span></span></p>
-    <p class="hero__lead">Tornos CNC, centros de usinagem, retíficas e prensas revisados, à pronta-entrega no nosso galpão em São Paulo. Sua máquina está parada? A gente compra, à vista.</p>
+    <h1 id="hero-title" class="hero__title">Máquinas para usinagem e metalurgia</h1>
+    <h2 class="hero__sub">Compra e venda em todo o Brasil</h2>
+    <p class="hero__lead">Tornos mecânicos e CNC, centros de usinagem, fresadoras para metal e retíficas planas.</p>
+    <p class="hero__proof">${icon('badge-check', 'icon hero__proof-icon')}Máquinas revisadas e prontas para uso</p>
     <div class="hero__actions">
-      ${waButton(whatsappUrl(), 'Falar com a THR', 'btn--lg')}
-      <a class="btn btn--outline-light btn--lg" href="/maquinas/">${icon('factory')}<span>Ver as ${count} máquinas</span></a>
+      <a class="btn btn--safety btn--lg" href="/maquinas/">${icon('factory')}<span>Ver equipamentos à venda</span></a>
+      <a class="btn btn--outline-light btn--lg" href="${whatsappUrl('Olá! Quero vender um equipamento para usinagem ou metalurgia. Posso enviar fotos e os dados para avaliação?')}" target="_blank" rel="noopener" data-track="whatsapp">${brand('whatsapp')}<span>Quero vender meu equipamento</span></a>
     </div>
   </div>
   <button class="hero__toggle icon-btn" type="button" data-video-toggle aria-label="Pausar vídeo de fundo" hidden>${icon('pause', 'icon i-pause')}${icon('play', 'icon i-play')}</button>
