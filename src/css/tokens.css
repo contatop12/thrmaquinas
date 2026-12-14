@@ -50,6 +50,7 @@
   --steel: #e2e7ee;         /* seções frias */
   --line: #cdd3dc;
   --safety: #ffc21a;        /* amarelo de sinalização */
+  --alert: #c62828;         /* vermelho da faixa de aviso (texto branco: contraste 5,6:1) */
   --wa: #0e7c41;            /* verde WhatsApp com contraste AA */
   --wa-700: #0a6535;
   --white: #fff;

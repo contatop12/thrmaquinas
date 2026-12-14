@@ -12,7 +12,7 @@ export interface Site {
   /**
    * Faixa de aviso acima do menu, em todas as páginas. `items`: frases mostradas uma por vez,
    * trocando a cada 4 s (um "NÃO " no começo sai em negrito). `text`: a mesma informação numa
-   * frase só, lida pelos leitores de tela e mostrada parada com redução de movimento.
+   * frase só, para leitores de tela.
    * Sem itens: sem faixa.
    */
   notice?: { items: string[]; text: string };
