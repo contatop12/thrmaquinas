@@ -94,7 +94,7 @@ function initReveal(): void {
   targets.forEach((_, t) => io.observe(t));
 }
 
-// ---------- Faixa de aviso: uma frase por vez, trocando a cada 4 s ----------
+// ---------- Faixa de aviso: uma frase por vez, trocando a cada 2,5 s ----------
 // Para enquanto o mouse está em cima e com a aba em segundo plano. Roda também com redução de
 // movimento: nada se desloca, só a frase muda (o CSS global deixa a troca instantânea).
 function initNotice(): void {
@@ -110,7 +110,7 @@ function initNotice(): void {
     slides[i].classList.remove('is-active');
     i = (i + 1) % slides.length;
     slides[i].classList.add('is-active');
-  }, 4000);
+  }, 2500);
 }
 
 // ---------- Vídeo do galpão (carrega depois da página; respeita economia de dados) ----------
