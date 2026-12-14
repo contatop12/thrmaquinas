@@ -184,7 +184,7 @@ write(
 
 ## Páginas principais
 
-- [Máquinas à venda](${absolute('/maquinas/')}): catálogo completo com ${products.length} máquinas, fotos e ficha técnica.
+- [Máquinas à venda](${absolute('/maquinas/')}): catálogo completo, com fotos e ficha técnica.
 - [Vender minha máquina](${absolute('/compra-de-maquinas/')}): como a THR compra máquinas industriais usadas, à vista.
 - [Sobre a THR Máquinas](${absolute('/sobre-nos/')})
 - [Contato](${absolute('/contato/')})

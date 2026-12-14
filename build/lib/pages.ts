@@ -15,7 +15,6 @@ export type PageDef = Omit<PageOpts, 'main'> & { main: Raw };
 const tel = `tel:${site.phone.replace(/[^+\d]/g, '')}`;
 const HOME: Crumb = { name: 'Início', path: '/' };
 const MAQ: Crumb = { name: 'Máquinas', path: '/maquinas/' };
-const count = products.length;
 
 /** Pré-carrega a imagem principal (LCP) no formato AVIF com o mesmo srcset do <img>. */
 function preload(key: string, sizes: string, mq?: string): Raw {
@@ -40,7 +39,7 @@ const HOME_FAQ: Pair[] = [
   ['As máquinas anunciadas estão à pronta-entrega?', `Sim. As máquinas do site estão à pronta-entrega no nosso galpão em São Paulo. Como o estoque muda rápido, confirme a disponibilidade do modelo pelo WhatsApp antes de agendar a visita.`],
   ['Posso ver a máquina antes de comprar?', `Pode. Agende uma visita ao galpão na ${site.address.street}, em ${site.address.city}, para inspecionar o equipamento de perto. Se preferir, peça fotos e vídeos adicionais pelo WhatsApp.`],
   ['As máquinas usadas passam por revisão?', 'Sim. Todas as máquinas passam por controle de qualidade antes de serem colocadas à venda, e o time técnico da THR revisa os equipamentos para garantir o funcionamento conforme as especificações originais.'],
-  ['Que tipos de máquina a THR vende?', `Tornos CNC e convencionais, centros de usinagem verticais e horizontais, retíficas (plana, cilíndrica e centerless), fresadoras, prensas mecânicas, laminadoras de rosca, máquinas de medição tridimensional e alimentadores de barras. Hoje são ${count} máquinas disponíveis; se não encontrar o que procura, a equipe busca para você.`],
+  ['Que tipos de máquina a THR vende?', `Tornos CNC e convencionais, centros de usinagem verticais e horizontais, retíficas (plana, cilíndrica e centerless), fresadoras, prensas mecânicas, laminadoras de rosca, máquinas de medição tridimensional e alimentadores de barras. Se não encontrar o que procura, a equipe busca para você.`],
   ['Quanto vale a minha máquina usada?', 'O valor depende do estado, da marca, do modelo e do histórico de manutenção. A avaliação da THR considera esses fatores e você acompanha cada etapa da negociação, sem surpresas.'],
 ];
 
@@ -62,7 +61,7 @@ export function home(): PageDef {
   const latest = products.slice(0, 8);
   const tiles = topCategories().sort((a, b) => b.products.length - a.products.length);
   const title = 'THR Máquinas | Compra e venda de máquinas industriais usadas em SP';
-  const description = `Tornos CNC, centros de usinagem, retíficas, prensas e mais: ${count} máquinas industriais usadas à pronta-entrega em São Paulo. Também compramos sua máquina parada, à vista.`;
+  const description = 'Tornos CNC, centros de usinagem, retíficas e prensas usados à pronta-entrega em São Paulo, com fotos reais. Também compramos sua máquina parada, à vista.';
 
   const main = html`
 <section class="hero" aria-labelledby="hero-title">
@@ -109,7 +108,7 @@ export function home(): PageDef {
 
 <section class="section section--steel inventory" aria-labelledby="inv-title">
   <div class="wrap">
-    ${sectionHead({ id: 'inv-title', title: 'Recém-chegadas ao galpão', lead: 'Fotos reais do equipamento, ficha técnica completa e atendimento direto pelo WhatsApp.', align: 'split', action: btn('/maquinas/', `Ver todas as ${count}`, 'ghost', 'arrow-right') })}
+    ${sectionHead({ id: 'inv-title', title: 'Recém-chegadas ao galpão', lead: 'Fotos reais do equipamento, ficha técnica completa e atendimento direto pelo WhatsApp.', align: 'split', action: btn('/maquinas/', 'Ver todas as máquinas', 'ghost', 'arrow-right') })}
     ${plateGrid(latest, { cls: 'plate-grid--rail' })}
   </div>
 </section>
@@ -220,10 +219,10 @@ const OTHER_BLOCK = () => html`<section class="section section--concrete" aria-l
 
 export function catalog(): PageDef {
   const title = 'Máquinas industriais usadas à venda | THR Máquinas';
-  const description = `${count} máquinas industriais usadas à pronta-entrega em São Paulo: tornos CNC, centros de usinagem, retíficas, prensas e mais. Fotos reais e ficha técnica.`;
+  const description = 'Máquinas industriais usadas à pronta-entrega em São Paulo: tornos CNC, centros de usinagem, retíficas, prensas e mais. Fotos reais e ficha técnica.';
   const brands = [...new Set(products.map((p) => p.brand).filter(Boolean))] as string[];
   const main = html`
-${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas industriais usadas à venda', lead: `${count} máquinas à pronta-entrega no galpão da THR em São Paulo, com fotos reais e ficha técnica. Valor sob consulta pelo WhatsApp.` })}
+${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas industriais usadas à venda', lead: 'Máquinas à pronta-entrega no galpão da THR em São Paulo, com fotos reais e ficha técnica. Valor sob consulta pelo WhatsApp.' })}
 <section class="section section--tight catalog" aria-label="Catálogo de máquinas" data-catalog>
   <div class="wrap">
     <div class="toolbar">
@@ -243,10 +242,10 @@ ${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas industriais usadas à venda'
       </div>
     </div>
     <div class="chips" role="group" aria-label="Filtrar por categoria">
-      <button type="button" class="chip" aria-pressed="true" data-chip="">Todas <span class="count">${count}</span></button>
+      <button type="button" class="chip" aria-pressed="true" data-chip="">Todas</button>
       ${categories.filter((c) => c.products.length).map((c) => html`<button type="button" class="${cx('chip', c.parent && 'chip--sub')}" aria-pressed="false" data-chip="${c.slug}">${c.name} <span class="count">${c.products.length}</span></button>`)}
     </div>
-    <p class="result-count" aria-live="polite" data-result-count>${count} máquinas</p>
+    <p class="result-count" aria-live="polite" data-result-count></p>
     ${plateGrid(products, { headingLevel: 2, eagerFirst: 2 })}
     <div class="empty" data-empty hidden>
       ${icon('search-x', 'icon empty__icon')}

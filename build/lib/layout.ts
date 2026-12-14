@@ -36,18 +36,19 @@ const NAV = [
 ];
 
 /**
- * Faixa de aviso acima do menu (texto em content/site.json → notice). O letreiro rola com a
- * mesma animação dos setores da home; leitores de tela recebem o texto uma vez só, e com
- * redução de movimento a faixa fica parada, com o texto inteiro quebrando linha.
+ * Faixa de aviso acima do menu (content/site.json → notice). Mostra uma frase por vez, trocando
+ * a cada 4 s (src/ts/main.ts, initNotice); sem JavaScript fica a primeira. Leitores de tela
+ * recebem a frase completa (notice.text) uma vez só, e com redução de movimento é ela que
+ * aparece, parada.
  */
 function notice(): Raw | '' {
-  const text = site.notice?.trim();
-  if (!text) return '';
-  const item = html`<span class="notice__item">${icon('triangle-alert', 'icon notice__icon')}${text}</span>`;
+  const items = site.notice?.items.map((t) => t.trim()).filter(Boolean) ?? [];
+  if (!items.length) return '';
+  const strongNo = (t: string) => (t.startsWith('NÃO ') ? html`<strong>NÃO</strong>${t.slice(3)}` : t);
   return html`<div class="notice" role="note">
-  <p class="notice__text">${text}</p>
-  <div class="notice__track" aria-hidden="true">
-    ${[0, 1].map(() => html`<div class="notice__group">${item}${item}${item}</div>`)}
+  <p class="notice__text">${strongNo(site.notice!.text.trim() || items.join(' '))}</p>
+  <div class="notice__slides" aria-hidden="true">
+    ${items.map((t, i) => html`<p class="notice__slide${raw(i === 0 ? ' is-active' : '')}">${icon('triangle-alert', 'icon notice__icon')}<span>${strongNo(t)}</span></p>`)}
   </div>
 </div>`;
 }

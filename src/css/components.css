@@ -38,29 +38,40 @@
 .icon-btn:hover { border-color: var(--ink); }
 
 /* ================= Faixa de aviso (acima do menu) ================= */
-/* Rola junto com a página: some ao descer e o menu fixo segue no topo. */
+/* Rola junto com a página: some ao descer e o menu fixo segue no topo. Uma frase por vez,
+   parada; a troca apaga a atual e acende a próxima (classe is-active, posta pelo main.ts). */
 :root:has(.notice) { --notice-h: 38px; }
 .notice {
   position: relative; overflow: hidden;
-  display: flex; align-items: center; min-height: var(--notice-h);
+  display: flex; align-items: center; justify-content: center; min-height: var(--notice-h);
+  padding: .35rem var(--gutter);
   background: var(--safety); color: var(--blue-900);
-  font: 700 .9375rem/1.3 var(--font-text);
+  font: 500 .9375rem/1.3 var(--font-text); text-align: center;
 }
-.notice__text { display: none; }
-.notice__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
-.notice:hover .notice__track { animation-play-state: paused; }
-.notice__group { display: flex; flex: none; }
-.notice__item { display: inline-flex; align-items: center; gap: .6rem; padding-right: 3.5rem; white-space: nowrap; }
+.notice strong { font-weight: 800; }
+/* Frase completa: só para leitores de tela (mesmo recorte do .sr-only) */
+.notice__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.notice__slides { display: grid; }
+.notice__slide {
+  grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s;
+}
+.notice__slide.is-active { opacity: 1; visibility: visible; transition: opacity .3s ease .3s, visibility 0s .3s; }
 .notice__icon { flex: none; width: 1.05rem; height: 1.05rem; }
 @media (max-width: 640px) {
   :root:has(.notice) { --notice-h: 34px; }
   .notice { font-size: .875rem; }
 }
-/* Sem movimento: texto parado e inteiro, quebrando linha se precisar */
+/* Telas bem estreitas: sem o ícone, cada frase cabe numa linha */
+@media (max-width: 359px) {
+  .notice { font-size: .8125rem; }
+  .notice__icon { display: none; }
+}
+/* Sem movimento: a frase completa, parada, quebrando linha se precisar */
 @media (prefers-reduced-motion: reduce) {
-  .notice { justify-content: center; padding: .55rem var(--gutter); text-align: center; }
-  .notice__text { display: block; }
-  .notice__track { display: none; }
+  .notice { padding-block: .55rem; }
+  .notice__text { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+  .notice__slides { display: none; }
 }
 
 /* ================= Cabeçalho ================= */
