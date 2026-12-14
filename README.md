@@ -58,7 +58,8 @@ wrangler.jsonc        configuração do Cloudflare
 ## Editando o conteúdo
 
 - **Contato, endereço, redes, avaliações:** `content/site.json`.
-- **Faixa vermelha de aviso acima do menu:** `notice` em `content/site.json`. `items` são as frases mostradas uma por vez, com o emoji ⚠️ na frente, trocando a cada 2,5 segundos (um "NÃO " no começo sai em negrito); `text` é a mesma informação numa frase só, lida pelos leitores de tela. Sem itens, a faixa some. A cor é `--alert` em `src/css/tokens.css`.
+- **Faixa vermelha de aviso acima do menu:** `notice` em `content/site.json`. `lead` ("NÃO trabalhamos com", com o "NÃO" em negrito) e `prefix` ("máquinas de") ficam parados, com o emoji ⚠️ na frente; só os `items` (costura, marcenaria, lavar, confecção) trocam, um por vez, a cada 2 segundos, numa etiqueta amarela. No celular são duas linhas: "NÃO trabalhamos com" e "máquinas de [nome]". O botão de pausa à direita para e retoma a troca. `text` é a mesma informação numa frase só, lida pelos leitores de tela (que não ouvem a troca). A faixa tem `data-nosnippet` e o `npm run check` barra esses termos em título, descrição, alt e JSON-LD. Sem itens, a faixa some. A cor é `--alert` em `src/css/tokens.css`.
+- **Textos de WhatsApp (portfólio, máquina específica, busca sem resultado, venda, outras opções):** `src/ts/whatsapp.ts`, usado pelo build e pelo navegador.
 - **Ficha técnica, destaques dos cards, nome e ano de uma máquina:** o item dela em `content/catalog.json` (`specs` e `highlights` são listas de pares `["Rótulo", "Valor"]`).
 - **Texto longo e fotos de uma máquina:** o item com o mesmo `slug` em `content/products.import.json`.
 - **Texto e título de uma categoria:** `content/catalog.json` → `categories` (`intro`, e opcionalmente `title` e `description` para o Google).
@@ -123,11 +124,22 @@ O site só empurra eventos para o `dataLayer` (`track()` em `src/ts/consent.ts`,
 
 | Evento | Quando | Parâmetros |
 | --- | --- | --- |
-| `whatsapp_form` | formulário de venda ou de contato enviado (abre o WhatsApp e grava o lead) | `form` (`sell` ou `contact`), `lead_phone` (E.164, para as conversões otimizadas) |
-| `whatsapp_click` | clique em qualquer link com `data-track="whatsapp"` | `link_url`, `page` |
+| `whatsapp_form` | formulário de venda ou de contato enviado (abre o WhatsApp e grava o lead) | `form` (`sell` ou `contact`), `lead_phone` (E.164, para as conversões otimizadas), `lead_intent`, `cta_origin` (`formulario`), `page_type` |
+| `whatsapp_click` | clique em qualquer link com `data-track="whatsapp"` (um evento por clique) | `link_url` (sem a mensagem), `page`, `page_type`, `cta_action`, `cta_origin`, `cta_position`, `lead_intent`, `item_id`, `item_name`, `item_category` |
+| `busca_sem_resultado` | busca do cabeçalho ou filtro do catálogo sem nenhum anúncio (1 s depois de parar de digitar, uma vez por termo e página; erro de carregamento não conta) | `search_term` (minúsculo, até 60 caracteres, sem e-mail nem telefone), `search_origin` (`busca` ou `catalogo`), `filter_category`, `page`, `page_type` |
 | `phone_click` | clique em link `tel:` | `link_url`, `page` |
 
-Todo link novo de WhatsApp precisa de `data-track="whatsapp"` (o `waButton` já põe).
+`cta_action` diz qual botão foi: `whatsapp_solicitar_portfolio`, `whatsapp_consultar_disponibilidade`, `whatsapp_buscar_maquina`, `whatsapp_vender_maquina`, `whatsapp_produto`, `whatsapp_equipamentos_semelhantes` ou `whatsapp_contato` (os demais). `lead_intent`: `compra`, `venda` ou `contato`. `page_type`: `home`, `catalogo`, `categoria`, `produto`, `venda`, `contato`, `sobre`, `blog`, `post`, `erro_404` ou `outra`. Parâmetro sem valor vai como `undefined`, para o GTM não reaproveitar o do evento anterior. A mensagem do WhatsApp nunca vai para o Analytics.
+
+Todo link novo de WhatsApp precisa de `data-track="whatsapp"` (o `waButton` já põe) e, se for um botão novo, `data-cta`, `data-cta-origin` e `data-cta-position` (`trackAttrs` em `build/lib/components.ts`).
+
+**Pendente no GTM** (o site já envia; nada disso foi mexido no container):
+
+1. Criar variáveis de camada de dados para `page_type`, `cta_action`, `cta_origin`, `cta_position`, `lead_intent`, `item_id`, `item_name`, `item_category`, `search_term`, `search_origin` e `filter_category`.
+2. Na tag GA4 de `whatsapp_click`, mandar esses parâmetros. Opcional: uma tag GA4 de evento com o nome `{{cta_action}}`, para ver cada botão como evento próprio no GA4.
+3. Criar acionador e tag GA4 para `busca_sem_resultado`, com `search_term`, `search_origin`, `filter_category` e `page_type`. Registrar as dimensões personalizadas no GA4.
+4. Não marcar os eventos novos como conversão principal: a conversão de WhatsApp do Google Ads continua sendo o `whatsapp_click`, como antes.
+5. O `link_url` do `whatsapp_click` não leva mais o `?text=...`. Se algum acionador filtrava pela mensagem, ajuste para `cta_action`.
 
 No GTM, pasta "P12 \| Google Ads + GA4":
 

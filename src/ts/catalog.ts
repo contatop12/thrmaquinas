@@ -1,5 +1,6 @@
 /** Filtros do catálogo: categoria, texto e ordenação, com estado na URL (?q=&cat=&ordem=). */
 import { $, $$, norm } from './dom';
+import { personalizeWa, reportNoResults, cancelNoResults } from './no-results';
 
 export function initCatalog(): void {
   const root = $('[data-catalog]');
@@ -11,6 +12,8 @@ export function initCatalog(): void {
   const chips = $$<HTMLButtonElement>('[data-chip]', root);
   const count = $<HTMLElement>('[data-result-count]', root)!;
   const empty = $<HTMLElement>('[data-empty]', root)!;
+  // "Não encontrou a máquina que procura?" logo abaixo: com o aviso de sem resultado na tela, seriam dois convites iguais seguidos.
+  const findCta = $<HTMLElement>('[data-find-cta]');
 
   const params = new URLSearchParams(location.search);
   let cat = params.get('cat') ?? '';
@@ -46,9 +49,15 @@ export function initCatalog(): void {
     if (active && rail && rail.scrollWidth > rail.clientWidth) {
       rail.scrollTo({ left: active.offsetLeft - rail.offsetLeft - 16, behavior: push ? 'smooth' : 'instant' });
     }
-    // Sem filtro não mostra o total do estoque; filtrando, diz quantas apareceram
-    count.textContent = cat || terms.length ? `${shown} ${shown === 1 ? 'máquina encontrada' : 'máquinas encontradas'}` : '';
+    // Sem filtro não mostra contagem nenhuma; filtrando, diz quantos anúncios apareceram (não é o estoque da empresa)
+    count.textContent = cat || terms.length ? `${shown} ${shown === 1 ? 'anúncio encontrado' : 'anúncios encontrados'}` : '';
     empty.hidden = shown > 0;
+    if (findCta) findCta.hidden = shown === 0;
+    if (shown === 0) {
+      const catName = active?.dataset.chipName ?? '';
+      personalizeWa($<HTMLAnchorElement>('[data-wa-searched]', empty), q.value, catName);
+      reportNoResults('catalogo', q.value, catName);
+    } else cancelNoResults();
     const p = new URLSearchParams();
     if (q.value.trim()) p.set('q', q.value.trim());
     if (cat) p.set('cat', cat);
@@ -61,6 +70,7 @@ export function initCatalog(): void {
   q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => apply(), 120); });
   sort.addEventListener('change', () => apply());
   for (const ch of chips) ch.addEventListener('click', () => { cat = ch.dataset.chip ?? ''; apply(true); });
+  $('[data-clear-filters]', root)?.addEventListener('click', () => { q.value = ''; cat = ''; apply(true); q.focus(); });
   addEventListener('popstate', () => {
     const p = new URLSearchParams(location.search);
     cat = p.get('cat') ?? '';

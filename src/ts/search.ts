@@ -1,12 +1,17 @@
 /** Busca instantânea de máquinas (paleta de comandos). O índice é pré-carregado em segundo plano. */
 import { $, $$, norm, escapeHtml, onIdle } from './dom';
+import { personalizeWa, reportNoResults, cancelNoResults, flushNoResults } from './no-results';
 
 interface Item { n: string; u: string; c: string; y: number | null; b: string | null; i: string; h: string; k: string }
 
 let index: Item[] | null = null;
 let loading: Promise<Item[]> | null = null;
+// Falha de rede não fica guardada: a próxima tentativa busca de novo.
 const load = (): Promise<Item[]> =>
-  (loading ??= fetch('/search-index.json').then((r) => r.json()).then((d: Item[]) => (index = d)));
+  (loading ??= fetch('/search-index.json')
+    .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+    .then((d: Item[]) => (index = d))
+    .catch((e) => { loading = null; throw e; }));
 
 function score(item: Item, terms: string[]): number {
   const name = norm(item.n);
@@ -48,25 +53,48 @@ export function initSearch(): void {
   const list = $<HTMLUListElement>('[data-search-results]', dialog)!;
   const hint = $<HTMLElement>('[data-search-hint]', dialog)!;
   const empty = $<HTMLElement>('[data-search-empty]', dialog)!;
+  const failure = $<HTMLElement>('[data-search-error]', dialog);
   let active = -1;
 
   const open = () => {
-    load();
+    load().catch(() => {});
     if (!dialog.open) dialog.showModal();
     input.select();
     render();
   };
   const close = () => dialog.close();
+  dialog.addEventListener('close', flushNoResults);
 
   const render = async () => {
-    const q = norm(input.value.trim());
-    const items = index ?? (await load());
+    const raw = input.value.trim();
+    const q = norm(raw);
+    let items: Item[];
+    try {
+      items = index ?? (await load());
+    } catch {
+      // Erro técnico (rede, arquivo): não é "sem resultado", então não dispara o evento nem oferece o filtro vazio.
+      cancelNoResults();
+      list.innerHTML = '';
+      hint.hidden = true;
+      empty.hidden = true;
+      if (failure) failure.hidden = false;
+      active = -1;
+      input.setAttribute('aria-activedescendant', '');
+      return;
+    }
+    if (failure) failure.hidden = true;
+    hint.hidden = false;
     const terms = q.split(/\s+/).filter(Boolean);
     const results = terms.length
       ? items.map((it) => [it, score(it, terms)] as const).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).map(([it]) => it)
       : items.slice(0, 6);
-    hint.textContent = terms.length ? `${results.length} ${results.length === 1 ? 'máquina encontrada' : 'máquinas encontradas'}` : 'Recém-chegadas ao galpão:';
-    empty.hidden = !!results.length || !terms.length;
+    hint.textContent = terms.length ? `${results.length} ${results.length === 1 ? 'anúncio encontrado' : 'anúncios encontrados'}` : 'Recém-chegadas ao galpão:';
+    const none = terms.length > 0 && !results.length;
+    empty.hidden = !none;
+    if (none) {
+      personalizeWa($<HTMLAnchorElement>('[data-wa-searched]', empty), raw);
+      reportNoResults('busca', raw);
+    } else cancelNoResults();
     active = results.length ? 0 : -1;
     list.innerHTML = results
       .slice(0, 12)
@@ -104,6 +132,8 @@ export function initSearch(): void {
   });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
   $('[data-search-close]', dialog)?.addEventListener('click', close);
+  $('[data-search-clear]', dialog)?.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+  $('[data-search-retry]', dialog)?.addEventListener('click', () => { render(); input.focus(); });
 
   document.addEventListener('click', (e) => {
     if ((e.target as Element).closest('[data-search-open]')) { e.preventDefault(); open(); }
@@ -114,9 +144,10 @@ export function initSearch(): void {
     if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); open(); }
   });
   // Pré-carrega o índice quando o usuário demonstra intenção, ou no ocioso
+  const preload = () => { load().catch(() => {}); };
   for (const t of $$('[data-search-open]')) {
-    t.addEventListener('pointerenter', () => load(), { once: true });
-    t.addEventListener('focus', () => load(), { once: true });
+    t.addEventListener('pointerenter', preload, { once: true });
+    t.addEventListener('focus', preload, { once: true });
   }
-  onIdle(() => load(), 4000);
+  onIdle(preload, 4000);
 }

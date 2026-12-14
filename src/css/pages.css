@@ -11,8 +11,12 @@
 .toolbar select { width: auto; min-height: 50px; background: var(--white); padding-right: 2.25rem; }
 .catalog .chips { margin-bottom: 1.25rem; }
 .result-count { margin: 0 0 1.25rem; color: var(--ink-2); font-weight: 600; }
-.empty { display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; text-align: center; color: var(--ink-2); }
-.empty__icon { width: 3rem; height: 3rem; color: var(--line); }
+.empty { display: grid; justify-items: center; gap: 1rem; padding: 2.5rem 1rem 3rem; text-align: center; color: var(--ink-2); }
+.empty p { max-width: 52ch; }
+.empty__icon { width: 3rem; height: 3rem; color: var(--blue); opacity: .55; }
+.empty__title { color: var(--ink); font: 800 var(--fs-xl)/1.05 var(--font-display); }
+.empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .25rem; }
+@media (max-width: 520px) { .empty__actions .btn { width: 100%; white-space: normal; } }
 .brands { margin-top: 2.5rem; color: var(--ink-2); font-size: .9375rem; }
 .subcats { margin-bottom: 1.5rem; }
 

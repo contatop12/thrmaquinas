@@ -123,6 +123,31 @@ for (const file of pages) {
   $('a[target="_blank"]').each((_, el) => {
     if (!($(el).attr('rel') ?? '').includes('noopener')) err(page, `target=_blank sem rel="noopener": ${$(el).attr('href')}`);
   });
+
+  // Faixa de aviso: fora dos trechos do Google e sem título (H1–H3)
+  const notice = $('[data-notice]');
+  if (notice.length && notice.attr('data-nosnippet') === undefined) err(page, 'faixa de aviso sem data-nosnippet');
+  if (notice.find('h1, h2, h3').length) err(page, 'faixa de aviso com título (h1–h3)');
+
+  // Os equipamentos que a THR NÃO vende não entram em título, descrição, Open Graph, alt nem JSON-LD
+  const metaText = [
+    $('title').text(),
+    ...$('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]').map((_, el) => $(el).attr('content') ?? '').get(),
+    ...$('img[alt]').map((_, el) => $(el).attr('alt') ?? '').get(),
+    $('script[type="application/ld+json"]').text(),
+  ].join(' ');
+  const excluded = metaText.match(/costura|marcenaria|confec[çc][ãa]o|m[áa]quinas? de lavar/i);
+  if (excluded) err(page, `"${excluded[0]}" em metadados, alt ou JSON-LD (só a faixa de aviso fala disso)`);
+
+  // Nenhum texto pode apresentar os anúncios como o estoque inteiro da empresa
+  const visible = $('main, header, footer').text().replace(/\s+/g, ' ');
+  const limiting = (visible + ' ' + metaText).match(/ver todas as m[áa]quinas|todas as m[áa]quinas dispon[íi]veis(?! est[ãa]o anunciadas)|todo o (nosso )?estoque|cat[áa]logo completo|hoje h[áa] \d+|\d+ m[áa]quinas? dispon[íi]ve(l|is)|nenhuma m[áa]quina (encontrada|dispon[íi]vel)/i);
+  if (limiting) err(page, `texto que limita o estoque ao que está anunciado: "${limiting[0]}"`);
+
+  // Formulários: o aviso de atendimento exclusivo fica logo acima do botão de envio
+  $('form[data-wa-form]').each((_, f) => {
+    if (!$(f).find('button[type="submit"]').prev().is('.form__qualify')) err(page, 'formulário sem o aviso "Atendimento exclusivo…" logo acima do botão');
+  });
 }
 
 for (const [t, ps] of titles) if (ps.length > 1) err(ps.join(', '), `<title> repetido: "${t}"`);
