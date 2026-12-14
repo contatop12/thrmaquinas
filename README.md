@@ -28,7 +28,7 @@ O `npm run dev` usa o próprio `wrangler dev`, então redirecionamentos, cabeça
 
 ```text
 content/              conteúdo do site (o que normalmente se edita)
-  site.json           empresa: contatos, endereço, redes, avaliações, IDs do GTM e do Meta Pixel
+  site.json           empresa: contatos, endereço, redes, avaliações, ID do GTM
   catalog.json        máquinas (nome, marca, ano, destaques, ficha técnica) e categorias
   products.import.json  fotos, descrição longa e SEO de cada máquina (importados do WordPress)
   categories.import.json, posts.import.json   importação original do WordPress (referência)
@@ -112,11 +112,11 @@ O vídeo do galpão na home é gerado por `npm run media:video` (`tools/encode-h
 
 ## Privacidade (LGPD)
 
-GTM e Meta Pixel carregam já na primeira visita (Google Consent Mode v2 começa liberado). O aviso de cookies tem "Entendi" e um "Não quero" discreto: quem recusa para o rastreamento na hora, tem os cookies de medição apagados e não é mais rastreado nas visitas seguintes (`src/ts/consent.ts`). Os formulários montam a mensagem e abrem o WhatsApp e, ao mesmo tempo, enviam o lead (`POST /api/lead`, Worker em `src/worker/index.ts`) ao webhook do n8n, que grava na planilha da THR. A URL fica no secret `LEAD_WEBHOOK_URL` (`npx wrangler secret put LEAD_WEBHOOK_URL`). UTMs e gclid/fbclid são guardados no `localStorage` (`src/ts/attribution.ts`) e seguem junto. O campo oculto `website` é a armadilha de robôs.
+O GTM carrega já na primeira visita (Google Consent Mode v2 começa liberado). O aviso de cookies tem "Entendi" e um "Não quero" discreto: quem recusa para o rastreamento na hora, tem os cookies de medição apagados e não é mais rastreado nas visitas seguintes (`src/ts/consent.ts`). Os formulários montam a mensagem e abrem o WhatsApp e, ao mesmo tempo, enviam o lead (`POST /api/lead`, Worker em `src/worker/index.ts`) ao webhook do n8n, que grava na planilha da THR. A URL fica no secret `LEAD_WEBHOOK_URL` (`npx wrangler secret put LEAD_WEBHOOK_URL`). UTMs e gclid/fbclid são guardados no `localStorage` (`src/ts/attribution.ts`) e seguem junto. O campo oculto `website` é a armadilha de robôs.
 
 ## Rastreamento (GTM, GA4, Google Ads)
 
-O site não tem tag do Google no código: tudo passa pelo GTM `GTM-TLSDMG4V`. O Meta Pixel (`1071829770566851`) é a exceção, carregado direto pelo `consent.ts`, por isso o GTM **não** deve ter tag da Meta (contaria em dobro).
+O site não tem tag nenhuma no código: tudo passa pelo GTM `GTM-TLSDMG4V`, no padrão P12 de container (`gtm-geral-v1`). Isso inclui o Meta Pixel (`1071829770566851`), que até 14/12/2026 vinha direto do `consent.ts`. Não volte a pôr o pixel no código, senão os eventos da Meta contam em dobro.
 
 O site só empurra eventos para o `dataLayer` (`track()` em `src/ts/consent.ts`, nada é enviado para quem clicou em "Não quero"):
 
@@ -130,9 +130,10 @@ Todo link novo de WhatsApp precisa de `data-track="whatsapp"` (o `waButton` já 
 
 No GTM, pasta "P12 \| Google Ads + GA4":
 
-- GA4 `G-5CNLMXN11R` (propriedade 454601867): `page_view` pela tag do Google, `generate_lead` (evento principal), `whatsapp_click` e `phone_click`.
-- Google Ads, conta 646-484-7505, tag `AW-16673782655`: uma conversão por evento acima (formulário com conversões otimizadas pelo telefone).
-- A tag antiga `WD - Whatsapp - Flutuante` (agência anterior) fica pausada: usava o mesmo rótulo da conversão de WhatsApp.
+- GA4 `G-5CNLMXN11R` (propriedade 454601867): a tag do Google vai com `send_page_view=false`, e o `page_view` sai da tag `01 | [GA4] - page_view`. Também `generate_lead` (evento principal), `whatsapp_click` e `phone_click`, todos com `event_id` (variável `00 - Unique Event ID`).
+- Google Ads, conta 646-484-7505, tag `AW-16673782655`: uma conversão por evento acima (formulário com conversões otimizadas pelo telefone), `01 | GADS USER PROVIDED` no formulário, `00 | [GADS] TAG REMARKETING` e `00 | TAG VINCULADOR` em todas as páginas.
+- Meta Pixel `1071829770566851` (template "Facebook Pixel by Stape"): `PageView` em todas as páginas, `Lead` no formulário (com o telefone) e `Contact` no formulário e no clique de WhatsApp, como o site fazia antes.
+- As tags antigas da agência anterior ficam pausadas: `WD - Whatsapp - Flutuante` (usava o mesmo rótulo da conversão de WhatsApp) e `WD -Gtag` (vinculador repetido).
 
 ## Blog do Rankeando
 
