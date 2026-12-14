@@ -2,7 +2,7 @@
 .hero {
   position: relative; isolation: isolate;
   display: flex; flex-direction: column; justify-content: center;
-  min-height: min(calc(100svh - var(--header-h)), 860px);
+  min-height: min(calc(100svh - var(--header-h) - var(--notice-h)), 860px);
   padding-block: clamp(4rem, 9vw, 7rem);
   color: var(--white); background: var(--blue-900);
 }
@@ -33,7 +33,7 @@
 .hero__toggle[aria-pressed="true"] .i-play { display: block; }
 .hero__toggle[aria-pressed="true"] .i-pause { display: none; }
 @media (max-width: 760px) {
-  .hero { padding-bottom: 2rem; justify-content: flex-end; min-height: calc(100svh - var(--header-h) - 2rem); }
+  .hero { padding-bottom: 2rem; justify-content: flex-end; min-height: calc(100svh - var(--header-h) - var(--notice-h) - 2rem); }
   .hero__actions .btn { flex: 1 1 100%; }
 }
 

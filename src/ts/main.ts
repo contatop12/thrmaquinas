@@ -41,6 +41,9 @@ function initNav(): void {
   };
   burger?.addEventListener('click', () => {
     const open = burger.getAttribute('aria-expanded') !== 'true';
+    // A faixa de aviso fica acima do cabeçalho e rola com a página: no topo, o cabeçalho ainda
+    // não encostou em 0, então o menu (fixo) desce o mesmo tanto para começar logo abaixo dele.
+    if (open) nav?.style.setProperty('--nav-offset', `${Math.max(0, $('[data-header]')?.getBoundingClientRect().top ?? 0)}px`);
     burger.setAttribute('aria-expanded', String(open));
     nav?.classList.toggle('is-open', open);
     document.documentElement.classList.toggle('nav-open', open);
