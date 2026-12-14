@@ -2,7 +2,8 @@ import { html, raw, jsonLd, type Raw } from './html.ts';
 import { icon, brand, spriteFor } from './icons.ts';
 import { site, absolute, whatsappUrl, topCategories, categories, fullAddress } from './data.ts';
 import { organization, website } from './seo.ts';
-import { waButton } from './components.ts';
+import { waButton, trackAttrs } from './components.ts';
+import { WA_MSG } from '../../src/ts/whatsapp.ts';
 
 export interface Assets {
   css: string;
@@ -25,7 +26,22 @@ export interface PageOpts {
   /** Barra fixa de ação no celular (página de máquina) */
   stickyBar?: Raw;
   modified?: string;
+  /** Tipo de página para o rastreamento (data-page-type no <body>); padrão: deduzido do endereço */
+  pageType?: string;
+  /** Atributos extras do <body> (ex.: dados da máquina para o rastreamento) */
+  bodyAttrs?: Raw;
 }
+
+const pageTypeOf = (path: string) =>
+  path === '/' ? 'home'
+  : path === '/maquinas/' ? 'catalogo'
+  : path.startsWith('/categoria-produto/') ? 'categoria'
+  : path.startsWith('/produto/') ? 'produto'
+  : path === '/compra-de-maquinas/' ? 'venda'
+  : path === '/contato/' ? 'contato'
+  : path === '/sobre-nos/' ? 'sobre'
+  : path.startsWith('/blog/') || path.startsWith('/p12-kit/') ? 'blog'
+  : 'outra';
 
 const NAV = [
   { path: '/maquinas/', label: 'Máquinas à venda', mega: true },
@@ -36,19 +52,28 @@ const NAV = [
 ];
 
 /**
- * Faixa de aviso acima do menu (content/site.json → notice). Mostra uma frase por vez, trocando
- * a cada 2,5 s (src/ts/main.ts, initNotice); sem JavaScript fica a primeira. Leitores de tela
- * recebem a frase completa (notice.text) uma vez só.
+ * Faixa de aviso acima do menu (content/site.json → notice). "NÃO trabalhamos com máquinas de"
+ * fica parado e só o nome em destaque troca, a cada 2 s (src/ts/main.ts, initNotice): nunca aparece
+ * o nome de um equipamento sem o "NÃO". Os nomes ficam empilhados no mesmo lugar, que tem a largura
+ * do maior, então nada se mexe na troca. Sem JavaScript fica o primeiro. No celular são duas
+ * linhas: "NÃO trabalhamos com" e "máquinas de [nome]".
+ * Leitores de tela leem só a frase completa (notice.text), uma vez. data-nosnippet: o Google não
+ * usa estes termos nos resultados de busca.
  */
 function notice(): Raw | '' {
-  const items = site.notice?.items.map((t) => t.trim()).filter(Boolean) ?? [];
-  if (!items.length) return '';
-  const strongNo = (t: string) => (t.startsWith('NÃO ') ? html`<strong>NÃO</strong>${t.slice(3)}` : t);
-  return html`<div class="notice" role="note">
-  <p class="notice__text">${strongNo(site.notice!.text.trim() || items.join(' '))}</p>
-  <div class="notice__slides" aria-hidden="true">
-    ${items.map((t, i) => html`<p class="notice__slide${raw(i === 0 ? ' is-active' : '')}"><span class="notice__icon">⚠️</span><span>${strongNo(t)}</span></p>`)}
-  </div>
+  const n = site.notice;
+  const items = n?.items.map((t) => t.trim()).filter(Boolean) ?? [];
+  if (!n || !items.length) return '';
+  const lead = n.lead.trim();
+  const prefix = n.prefix?.trim() ?? '';
+  const strongNo = (t: string) => (/^NÃO\s/.test(t) ? html`<strong>NÃO</strong>${t.slice(3)}` : t);
+  return html`<div class="notice" role="note" aria-label="Aviso" data-nosnippet data-notice>
+  <p class="notice__sr">${n.text.trim() || `${lead} ${prefix} ${items.join(', ')}`}</p>
+  <p class="notice__line" aria-hidden="true">
+    <span class="notice__fixed"><span class="notice__icon">⚠️</span><span>${strongNo(lead)}</span></span>
+    <span class="notice__tail">${prefix ? html`<span>${prefix}</span>` : ''}<span class="notice__slot">${items.map((t, i) => html`<span class="notice__item${raw(i === 0 ? ' is-active' : '')}">${t}</span>`)}</span></span>
+  </p>
+  ${items.length > 1 ? html`<button class="notice__toggle" type="button" data-notice-toggle aria-pressed="false" aria-label="Pausar avisos" hidden>${icon('pause', 'icon i-pause')}${icon('play', 'icon i-play')}</button>` : ''}
 </div>`;
 }
 
@@ -67,10 +92,10 @@ function header(path: string): Raw {
           <div class="mega" id="mega">
             <ul class="mega__list">
               ${topCategories().map(
-                (c) => html`<li><a href="${c.path}"><span>${c.name}</span><span class="count">${c.products.length}</span></a>${c.children.filter((k) => k.products.length).length ? html`<ul>${c.children.filter((k) => k.products.length).map((k) => html`<li><a href="${k.path}">${k.name} <span class="count">${k.products.length}</span></a></li>`)}</ul>` : ''}</li>`,
+                (c) => html`<li><a href="${c.path}"><span>${c.name}</span></a>${c.children.filter((k) => k.products.length).length ? html`<ul>${c.children.filter((k) => k.products.length).map((k) => html`<li><a href="${k.path}">${k.name}</a></li>`)}</ul>` : ''}</li>`,
               )}
             </ul>
-            <a class="mega__all" href="/maquinas/">Ver todas as máquinas disponíveis ${icon('arrow-right')}</a>
+            <a class="mega__all" href="/maquinas/">Explorar equipamentos ${icon('arrow-right')}</a>
           </div>
         </li>`
             : html`<li class="nav__item"><a class="nav__link" href="${n.path}"${raw(isActive(n.path) ? ' aria-current="page"' : '')}>${n.label}</a></li>`,
@@ -108,7 +133,7 @@ function footer(): Raw {
     </div>
     <nav class="site-footer__col" aria-label="Máquinas por categoria">
       <h2>Máquinas</h2>
-      <ul>${categories.filter((c) => c.products.length && !c.parent).map((c) => html`<li><a href="${c.path}">${c.name}</a></li>`)}<li><a href="/maquinas/">Todas as máquinas</a></li></ul>
+      <ul>${categories.filter((c) => c.products.length && !c.parent).map((c) => html`<li><a href="${c.path}">${c.name}</a></li>`)}<li><a href="/maquinas/">Explorar equipamentos</a></li></ul>
     </nav>
     <nav class="site-footer__col" aria-label="Institucional">
       <h2>Empresa</h2>
@@ -148,8 +173,19 @@ function searchDialog(): Raw {
     <p class="search__hint" data-search-hint>Digite o tipo de máquina, a marca, o modelo ou o ano.</p>
     <ul class="search__results" data-search-results role="listbox" aria-label="Resultados"></ul>
     <div class="search__empty" data-search-empty hidden>
-      <p>Nenhuma máquina disponível com esse termo agora.</p>
-      <a class="btn btn--wa btn--sm" href="${whatsappUrl('Olá! Estou procurando uma máquina que não encontrei no site:')}" target="_blank" rel="noopener" data-track="whatsapp">${brand('whatsapp')}<span>Pedir essa máquina no WhatsApp</span></a>
+      <p class="search__empty-title">Não encontrou o equipamento que procura?</p>
+      <p>Temos outras opções além das anunciadas no site. Fale com nossa equipe para consultar a disponibilidade do equipamento que você procura.</p>
+      <div class="search__empty-actions">
+        <a class="btn btn--wa btn--sm" href="${whatsappUrl(WA_MSG.notFound)}" target="_blank" rel="noopener" data-track="whatsapp"${trackAttrs({ action: 'whatsapp_consultar_disponibilidade', origin: 'busca_sem_resultado', position: 'busca_rapida' })} data-wa-searched>${brand('whatsapp')}<span>Consultar disponibilidade pelo WhatsApp</span></a>
+        <button class="btn btn--ghost btn--sm" type="button" data-search-clear>${icon('eraser')}<span>Limpar busca</span></button>
+      </div>
+    </div>
+    <div class="search__error" data-search-error hidden>
+      <p>Não conseguimos carregar a busca agora. Confira sua conexão e tente de novo, ou fale direto com a equipe.</p>
+      <div class="search__empty-actions">
+        <button class="btn btn--primary btn--sm" type="button" data-search-retry>${icon('refresh-cw')}<span>Tentar de novo</span></button>
+        ${waButton(whatsappUrl(WA_MSG.notFound), 'Consultar pelo WhatsApp', 'btn--sm', { action: 'whatsapp_consultar_disponibilidade', origin: 'busca', position: 'erro_busca' })}
+      </div>
     </div>
   </div>
 </dialog>`;
@@ -212,7 +248,7 @@ ${o.preload ?? ''}
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${o.ogImageAlt ?? `${site.name}: máquinas industriais usadas em São Paulo`}">
+<meta property="og:image:alt" content="${o.ogImageAlt ?? `${site.name}: máquinas para usinagem e metalurgia`}">
 ${o.modified ? html`<meta property="og:updated_time" content="${o.modified}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="BR-SP">
@@ -220,7 +256,7 @@ ${o.modified ? html`<meta property="og:updated_time" content="${o.modified}">` :
 ${jsonLd({ '@context': 'https://schema.org', '@graph': [organization(), website(), ...(o.jsonld ?? [])].map(stripContext) })}
 ${SPECULATION}
 </head>
-<body class="${o.bodyClass ?? ''}">
+<body class="${o.bodyClass ?? ''}" data-page-type="${o.pageType ?? pageTypeOf(o.path)}"${o.bodyAttrs ?? ''}>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
 ${notice()}
 ${header(o.path)}

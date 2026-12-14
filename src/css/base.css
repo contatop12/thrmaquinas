@@ -113,6 +113,10 @@ body::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:active {
   flex-wrap: wrap; max-width: none;
 }
 .section-head--split > div { max-width: 60ch; }
+.section-head .section-lead strong { color: var(--ink); font-weight: 700; }
+.section-head__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.section-head--split > .section-head__actions { max-width: none; }
+@media (max-width: 520px) { .section-head__actions, .section-head__actions .btn { width: 100%; } .section-head__actions .btn { white-space: normal; } }
 .section-title {
   font: 800 var(--fs-2xl)/1 var(--font-display);
   letter-spacing: .005em;

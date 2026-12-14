@@ -10,12 +10,12 @@ export interface Site {
   name: string;
   url: string;
   /**
-   * Faixa de aviso acima do menu, em todas as páginas. `items`: frases mostradas uma por vez,
-   * trocando a cada 2,5 s (um "NÃO " no começo sai em negrito). `text`: a mesma informação numa
-   * frase só, para leitores de tela.
-   * Sem itens: sem faixa.
+   * Faixa de aviso acima do menu, em todas as páginas. `lead` e `prefix` ficam fixos ("NÃO trabalhamos
+   * com" + "máquinas de", com o "NÃO" em negrito; no celular o `prefix` desce para a linha do nome);
+   * `items` são os nomes em destaque (etiqueta amarela), um por vez, trocando a cada 2 s, na ordem da
+   * lista. `text`: a mesma informação numa frase só, lida pelos leitores de tela. Sem itens: sem faixa.
    */
-  notice?: { items: string[]; text: string };
+  notice?: { lead: string; prefix?: string; items: string[]; text: string };
   tagline: string;
   description: string;
   founder: string;
@@ -305,6 +305,8 @@ export const absolute = (path: string) => new URL(path, site.url).href;
 export const whatsappUrl = (text = site.whatsappGreeting) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const productWhatsapp = (p: Product) =>
   whatsappUrl(`Olá! Vi no site a máquina "${p.name}"${p.year ? ` (${p.year})` : ''} e gostaria de mais informações.\n${absolute(p.path)}`);
+/** "Torno CNC" → "torno CNC": minúscula só nas palavras comuns, siglas ficam (CNC, IEMCA). */
+export const lower = (s: string) => s.replace(/(^|[\s(/-])([A-ZÀ-Ý])([a-zà-ÿ]+)/g, (_, b: string, a: string, r: string) => b + a.toLowerCase() + r);
 export const topCategories = () => categories.filter((c) => !c.parent && c.products.length);
 export const fullAddress = () => `${site.address.street}, ${site.address.city} - ${site.address.region}, ${site.address.postalCode}`;
 export const yearsActive = () => new Date().getFullYear() - site.foundingYear;

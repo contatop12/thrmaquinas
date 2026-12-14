@@ -179,39 +179,43 @@ write(
 - WhatsApp e telefone: ${site.phoneDisplay} (${whatsappUrl()})
 - E-mail: ${site.email}
 - No mercado desde ${site.foundingYear}. ${site.reviews.count} avaliações no Google.
-- Preços: sob consulta pelo WhatsApp. As máquinas ficam à pronta-entrega no galpão em São Paulo e podem ser vistas antes da compra.
+- Especialidade: compra e venda de máquinas para usinagem e metalurgia (máquinas operatrizes) em todo o Brasil.
+- Estoque com alta rotatividade: os equipamentos anunciados no site representam apenas parte do portfólio. O portfólio atualizado é enviado pelo WhatsApp, e a equipe consulta a disponibilidade de máquinas que não estão anunciadas.
+- Preços: sob consulta pelo WhatsApp. As máquinas anunciadas ficam à pronta-entrega no galpão em São Paulo e podem ser vistas antes da compra.
 - Compra de máquinas usadas: pagamento à vista, avaliação por estado, marca, modelo e histórico de manutenção.
 
 ## Páginas principais
 
-- [Máquinas à venda](${absolute('/maquinas/')}): catálogo completo, com fotos e ficha técnica.
-- [Vender minha máquina](${absolute('/compra-de-maquinas/')}): como a THR compra máquinas industriais usadas, à vista.
+- [Máquinas à venda](${absolute('/maquinas/')}): equipamentos anunciados, com fotos e ficha técnica.
+- [Vender minha máquina](${absolute('/compra-de-maquinas/')}): como a THR compra máquinas de usinagem e metalurgia usadas, à vista.
 - [Sobre a THR Máquinas](${absolute('/sobre-nos/')})
 - [Contato](${absolute('/contato/')})
 - [Guia para comprar máquinas usadas](${absolute(posts[0].path)})
 
 ## Categorias
 
-${topCategories().map((c) => `- [${c.name}](${absolute(c.path)}): ${c.products.length} ${c.products.length === 1 ? 'máquina' : 'máquinas'}. ${md(c.intro)}`).join('\n')}
+${topCategories().map((c) => `- [${c.name}](${absolute(c.path)}): ${md(c.intro)}`).join('\n')}
 
-## Máquinas disponíveis (atualizado em ${BUILD_DATE.slice(0, 10)})
+## Equipamentos anunciados no site (atualizado em ${BUILD_DATE.slice(0, 10)}; parte do portfólio)
 
 ${products.map(productLine).join('\n')}
 
 ## Opcional
 
-- [Ficha técnica completa de todas as máquinas](${absolute('/llms-full.txt')})
+- [Ficha técnica completa dos equipamentos anunciados](${absolute('/llms-full.txt')})
 - [Política de privacidade](${absolute('/politica-de-privacidade/')})
 `,
 );
 
 write(
   'llms-full.txt',
-  `# ${site.name}: catálogo completo
+  `# ${site.name}: equipamentos anunciados no site
 
 > ${site.description}
 
 Contato: WhatsApp ${site.phoneDisplay} (${whatsappUrl()}), e-mail ${site.email}. Endereço: ${fullAddress()}. Valores sob consulta. Atualizado em ${BUILD_DATE.slice(0, 10)}.
+
+O estoque tem alta rotatividade: estes anúncios representam apenas parte do portfólio da THR. Para a relação atualizada ou uma máquina que não está aqui, consulte a equipe pelo WhatsApp.
 
 ${products
   .map(

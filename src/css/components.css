@@ -27,6 +27,11 @@
 .btn--block { width: 100%; }
 .btn--icon { padding: 0; width: 40px; min-height: 40px; }
 .btn--icon .icon { width: 1.3em; height: 1.3em; }
+/* Celular estreito: o texto do botão quebra em duas linhas em vez de alargar a página */
+@media (max-width: 480px) {
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
+  .btn--lg { padding-inline: 1.1rem; }
+}
 
 .icon-btn {
   display: inline-grid; place-items: center;
@@ -38,35 +43,57 @@
 .icon-btn:hover { border-color: var(--ink); }
 
 /* ================= Faixa de aviso (acima do menu) ================= */
-/* Rola junto com a página: some ao descer e o menu fixo segue no topo. Uma frase por vez,
-   parada; a troca apaga a atual e acende a próxima (classe is-active, posta pelo main.ts).
-   Troca também com redução de movimento: só a opacidade muda (lá a transição fica instantânea). */
-:root:has(.notice) { --notice-h: 38px; }
+/* Rola junto com a página: some ao descer e o menu fixo segue no topo. "NÃO trabalhamos com
+   máquinas de" fica parado; os nomes, em etiqueta amarela, ficam empilhados na mesma célula
+   (largura e altura do maior, reservadas desde o início: a troca não mexe em nada). A troca apaga
+   o atual e só depois acende o próximo (classe is-active, posta pelo main.ts). Com redução de
+   movimento a troca é instantânea (regra global do motion.css). Desktop: uma linha; celular: duas. */
+:root:has(.notice) { --notice-h: 40px; }
 .notice {
-  position: relative; overflow: hidden;
+  position: relative;
   display: flex; align-items: center; justify-content: center; min-height: var(--notice-h);
-  padding: .35rem var(--gutter);
+  /* espaço do botão de pausa dos dois lados, para a frase continuar centralizada */
+  padding: .3rem calc(var(--gutter) + 2.25rem);
   background: var(--alert); color: var(--white);
-  font: 500 .9375rem/1.3 var(--font-text); text-align: center;
+  font: 600 .9375rem/1.3 var(--font-text); text-align: center;
 }
-.notice strong { font-weight: 800; }
+.notice strong { font-weight: 800; letter-spacing: .03em; -webkit-text-stroke: .35px currentColor; }
 /* Frase completa: só para leitores de tela (mesmo recorte do .sr-only) */
-.notice__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.notice__slides { display: grid; }
-.notice__slide {
-  grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: .5rem;
+.notice__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.notice__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .3em; }
+.notice__fixed { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.notice__tail { display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; }
+.notice__slot { display: inline-grid; justify-items: start; text-align: left; }
+/* Nome em destaque: etiqueta amarela de sinalização com texto azul-escuro (contraste 11:1;
+   amarelo direto sobre o vermelho ficaria em 3,6:1) */
+.notice__item {
+  grid-area: 1 / 1; white-space: nowrap;
+  padding: .05rem .45rem; border-radius: 4px;
+  background: var(--safety); color: var(--blue-900); font-weight: 800; letter-spacing: .01em;
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s;
 }
-.notice__slide.is-active { opacity: 1; visibility: visible; transition: opacity .3s ease .3s, visibility 0s .3s; }
+.notice__item.is-active { opacity: 1; visibility: visible; transition: opacity .3s ease .3s, visibility 0s .3s; }
 .notice__icon { flex: none; font-size: 1.1em; line-height: 1; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
-@media (max-width: 640px) {
-  :root:has(.notice) { --notice-h: 34px; }
-  .notice { font-size: .875rem; }
+.notice__toggle {
+  position: absolute; top: 50%; right: max(.25rem, calc(var(--gutter) - .5rem)); translate: 0 -50%;
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  background: none; border: 0; border-radius: 50%; color: inherit; opacity: .85;
+  transition: background-color .2s, opacity .2s;
 }
-/* Telas bem estreitas: sem o ícone, cada frase cabe numa linha */
+.notice__toggle:hover { opacity: 1; background: rgb(255 255 255 / .16); }
+.notice__toggle .icon { width: 16px; height: 16px; }
+.notice__toggle .i-play, .notice__toggle[aria-pressed="true"] .i-pause { display: none; }
+.notice__toggle[aria-pressed="true"] .i-play { display: block; }
+/* Celular: "NÃO trabalhamos com" numa linha, "máquinas de [nome]" na de baixo */
+@media (max-width: 640px) {
+  :root:has(.notice) { --notice-h: 54px; }
+  .notice { padding-block: .3rem; font-size: .9063rem; line-height: 1.3; }
+  .notice__line { row-gap: .15rem; }
+  .notice__tail { flex-basis: 100%; justify-content: center; }
+  .notice__toggle { width: 44px; height: 44px; }
+}
 @media (max-width: 359px) {
-  .notice { font-size: .8125rem; }
-  .notice__icon { display: none; }
+  .notice { font-size: .875rem; padding-inline: calc(.75rem + 2.25rem); }
 }
 
 /* ================= Cabeçalho ================= */
@@ -299,6 +326,7 @@
 /* ================= Chips / filtros ================= */
 .chips, .subcats, .cat-rail ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
 .chip, .cat-rail a {
+  position: relative; /* prende o texto oculto ("anúncios") dentro da faixa rolável */
   display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .85rem;
   background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 99px;
   font-weight: 600; font-size: .9375rem; text-decoration: none; transition: background-color .2s, border-color .2s, color .2s;
@@ -356,6 +384,49 @@
 .cta-band p { margin-top: .75rem; color: rgb(255 255 255 / .85); font-size: var(--fs-md); max-width: 52ch; }
 .cta-band__actions { display: flex; gap: .75rem; flex-wrap: wrap; }
 
+/* ================= "Não encontrou a máquina que procura?" (depois da lista de máquinas) ================= */
+.find-cta { background: var(--blue-900); color: var(--white); padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem); border-top: 6px solid var(--safety); }
+.find-cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.find-cta__text { flex: 1 1 28rem; max-width: 46rem; }
+.find-cta__title { font: 800 var(--fs-2xl)/1 var(--font-display); color: var(--white); }
+.find-cta__text p { margin-top: .85rem; color: rgb(255 255 255 / .86); font-size: var(--fs-md); line-height: 1.5; }
+.find-cta__text strong { color: var(--safety); font-weight: 700; }
+.find-cta__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 640px) {
+  .find-cta__actions { flex-direction: column; width: 100%; }
+  .find-cta__actions .btn { width: 100%; white-space: normal; text-align: center; }
+}
+
+/* ================= Aviso de estoque (catálogo): o site mostra só parte do portfólio ================= */
+.stock-note {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem 1.25rem;
+  margin-bottom: 1.75rem; padding: 1.1rem 1.4rem;
+  background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--safety); border-radius: var(--r);
+  box-shadow: var(--shadow-1);
+}
+.stock-note__icon { width: 2.25rem; height: 2.25rem; padding: .45rem; border-radius: 10px; background: rgb(255 194 26 / .22); color: var(--blue); }
+.stock-note__title { font: 800 1.6rem/1 var(--font-display); }
+.stock-note__body p { margin-top: .35rem; color: var(--ink-2); font-size: 1rem; line-height: 1.45; max-width: 68ch; }
+.stock-note__body strong { color: var(--ink); font-weight: 700; }
+@media (max-width: 760px) {
+  .stock-note { grid-template-columns: auto 1fr; padding: 1rem 1.1rem; }
+  .stock-note__cta { grid-column: 1 / -1; width: 100%; white-space: normal; text-align: center; }
+}
+
+/* ================= Página da máquina: "Procura outro modelo?" ================= */
+.similar-cta {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: 1.25rem 1.5rem;
+  background: var(--steel); border-radius: var(--r-lg); border-left: 6px solid var(--blue);
+}
+.similar-cta__icon { width: 2.25rem; height: 2.25rem; color: var(--blue); }
+.similar-cta__title { font: 800 1.6rem/1 var(--font-display); }
+.similar-cta__body p { margin-top: .35rem; color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
+@media (max-width: 760px) {
+  .similar-cta { grid-template-columns: auto 1fr; }
+  .similar-cta__btn { grid-column: 1 / -1; width: 100%; white-space: normal; text-align: center; }
+}
+
 /* ================= Mapa ================= */
 .map { position: relative; margin-top: 1.5rem; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; background: var(--steel); border: 1px solid var(--line); }
 .map__placeholder {
@@ -394,7 +465,10 @@
 .search__results strong { display: block; font-weight: 600; line-height: 1.25; }
 .search__results span { display: block; color: var(--ink-2); font-size: .875rem; margin-top: .1rem; }
 .search__results mark { background: rgb(255 194 26 / .45); color: inherit; border-radius: 2px; }
-.search__empty { display: grid; gap: .85rem; justify-items: start; padding: .75rem .5rem; }
+.search__empty, .search__error { display: grid; gap: .75rem; justify-items: start; padding: .75rem .5rem; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.search__empty-title { color: var(--ink); font: 800 1.5rem/1.05 var(--font-display); }
+.search__empty-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.search__empty-actions .btn { min-height: 44px; }
 
 /* ================= Consentimento ================= */
 .consent {
@@ -448,7 +522,11 @@
 
 /* Com o aviso aberto, o botão do WhatsApp e a barra fixa sobem acima dele */
 @media (max-width: 800px) {
-  .wa-float { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--consent-h, 0px)); }
+  .wa-float { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--consent-h, 0px)); transition: transform .3s var(--ease), opacity .25s, visibility 0s; }
+  /* No topo da home os botões de WhatsApp já estão à vista: o flutuante sai para não cobrir o texto */
+  .wa-float-off .wa-float { opacity: 0; visibility: hidden; transform: scale(.6); transition: transform .3s var(--ease), opacity .25s, visibility 0s .3s; }
+  /* Espaço no fim do rodapé para o botão não cobrir os créditos */
+  .site-footer { padding-bottom: 5.5rem; }
   .sticky-cta { bottom: var(--consent-h, 0px); }
 }
 
@@ -475,6 +553,15 @@
 .radio input:focus-visible + span { outline: 3px solid var(--safety); outline-offset: 2px; }
 .form__error { color: #b42318; font-weight: 600; font-size: .9375rem; }
 .form__note { color: var(--ink-2); font-size: .875rem; text-align: center; }
+/* Qualificação antes do contato: informativo (azul), não alerta; fica logo acima do botão */
+.form__qualify {
+  display: flex; align-items: flex-start; gap: .55rem;
+  margin-bottom: -.35rem; padding: .65rem .85rem;
+  background: rgb(0 52 141 / .06); border: 1px solid rgb(0 52 141 / .16); border-radius: var(--r);
+  color: var(--ink); font-size: .875rem; line-height: 1.4;
+}
+.form__qualify strong { font-weight: 700; color: var(--blue); }
+.form__qualify-icon { width: 18px; height: 18px; margin-top: .05em; color: var(--blue); }
 
 /* ================= Rodapé ================= */
 .site-footer { background: var(--blue-950); color: rgb(255 255 255 / .82); font-size: 1rem; }

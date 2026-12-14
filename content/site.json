@@ -2,15 +2,18 @@
   "name": "THR Máquinas",
   "url": "https://thrmaquinas.com.br",
   "notice": {
+    "lead": "NÃO trabalhamos com",
+    "prefix": "máquinas de",
     "items": [
-      "NÃO trabalhamos com máquina de costura",
-      "NÃO trabalhamos com máquina de lavar",
-      "NÃO trabalhamos com máquina para marcenaria"
+      "costura",
+      "marcenaria",
+      "lavar",
+      "confecção"
     ],
-    "text": "NÃO trabalhamos com máquinas de costura, máquinas de lavar ou máquinas para marcenaria."
+    "text": "Não trabalhamos com máquinas de costura, de marcenaria, de lavar ou de confecção."
   },
-  "tagline": "Compra e venda de máquinas industriais usadas em São Paulo",
-  "description": "A THR Máquinas compra e vende máquinas industriais usadas em São Paulo: tornos CNC, centros de usinagem, retíficas, fresadoras, prensas e laminadoras de rosca à pronta-entrega. Também compramos sua máquina parada, com pagamento à vista.",
+  "tagline": "Compra e venda de máquinas para usinagem e metalurgia",
+  "description": "A THR Máquinas compra e vende máquinas operatrizes usadas para usinagem e metalurgia em todo o Brasil, com galpão em São Paulo: tornos mecânicos e CNC, centros de usinagem, fresadoras, retíficas, prensas mecânicas, laminadoras de rosca e máquinas de medição tridimensional. Também compramos sua máquina parada, com pagamento à vista.",
   "founder": "Thiago Resende",
   "foundingYear": 2008,
   "phone": "+55 11 97544-2801",

@@ -1,14 +1,16 @@
 import { html, raw, cx, type Raw } from './html.ts';
 import { icon, brand } from './icons.ts';
 import {
-  site, products, categories, categoryBySlug, posts, media, topCategories, whatsappUrl, productWhatsapp, fullAddress, absolute, clip,
+  site, products, categories, categoryBySlug, posts, media, topCategories, whatsappUrl, productWhatsapp, fullAddress, absolute, clip, lower,
   type Product, type Category, type Post, type Pair,
 } from './data.ts';
 import {
-  picture, imgUrl, plateGrid, specTable, vtName, breadcrumb, faqList, categoryRail, reviews, ctaBand, mapFacade, sectionHead, waButton, btn, type Crumb,
+  picture, imgUrl, plateGrid, specTable, vtName, breadcrumb, faqList, categoryRail, reviews, ctaBand, mapFacade, sectionHead, waButton, btn,
+  stockText, stockNote, findMachineCta, qualifyNote, similarCta, portfolioButton, trackAttrs, itemAttrs, adCount, type Crumb,
 } from './components.ts';
 import { breadcrumbList, product as productLd, itemList, faqPage, webPage, blogPosting } from './seo.ts';
 import type { PageOpts } from './layout.ts';
+import { WA_MSG } from '../../src/ts/whatsapp.ts';
 
 export type PageDef = Omit<PageOpts, 'main'> & { main: Raw };
 
@@ -34,13 +36,18 @@ const pageHead = (o: { crumbs: Crumb[]; title: string; lead?: Raw | string; id?:
 </section>`;
 
 // ===================================================================== HOME
+// Respostas com HTML: o JSON-LD (faqPage) usa o mesmo texto, sem as tags.
 const HOME_FAQ: Pair[] = [
-  ['A THR Máquinas compra máquinas industriais usadas?', `Sim. Compramos máquinas de empresas de usinagem, automotivas, de estamparia, da linha branca e da área aeroespacial, com pagamento à vista. Envie marca, modelo, ano e fotos pelo WhatsApp ${site.phoneDisplay} para receber a avaliação. <a href="/compra-de-maquinas/">Veja como funciona a compra</a>.`],
+  ['Quais tipos de máquinas a THR compra e vende?', 'A THR Máquinas é especializada na compra e venda de máquinas para usinagem e metalurgia, incluindo tornos mecânicos e CNC, centros de usinagem, fresadoras, retíficas planas, cilíndricas e centerless, prensas mecânicas, laminadoras de rosca, máquinas de medição tridimensional e alimentadores de barras.'],
+  ['Todas as máquinas disponíveis estão anunciadas no site?', 'Não. Devido à alta rotatividade do nosso estoque, os equipamentos anunciados no site representam apenas parte do nosso portfólio. Entre em contato pelo WhatsApp para receber a relação atualizada de equipamentos disponíveis.'],
+  ['Posso solicitar uma máquina que não está anunciada no site?', 'Sim. Informe à nossa equipe o tipo de equipamento, marca, modelo e especificações técnicas desejadas. Verificaremos a disponibilidade e as opções que atendem às suas necessidades.'],
+  ['Como receber o portfólio atualizado da THR Máquinas?', `Entre em contato pelo WhatsApp e solicite nosso portfólio atualizado de máquinas para usinagem e metalurgia. Nossa equipe poderá informar os equipamentos disponíveis, suas especificações técnicas e condições comerciais. <a href="${whatsappUrl(WA_MSG.portfolio)}" target="_blank" rel="noopener" data-track="whatsapp"${trackAttrs({ action: 'whatsapp_solicitar_portfolio', origin: 'perguntas_frequentes', position: 'resposta_portfolio' }).value}>Solicitar portfólio atualizado</a>`],
   ['As máquinas anunciadas estão à pronta-entrega?', `Sim. As máquinas do site estão à pronta-entrega no nosso galpão em São Paulo. Como o estoque muda rápido, confirme a disponibilidade do modelo pelo WhatsApp antes de agendar a visita.`],
   ['Posso ver a máquina antes de comprar?', `Pode. Agende uma visita ao galpão na ${site.address.street}, em ${site.address.city}, para inspecionar o equipamento de perto. Se preferir, peça fotos e vídeos adicionais pelo WhatsApp.`],
   ['As máquinas usadas passam por revisão?', 'Sim. Todas as máquinas passam por controle de qualidade antes de serem colocadas à venda, e o time técnico da THR revisa os equipamentos para garantir o funcionamento conforme as especificações originais.'],
-  ['Que tipos de máquina a THR vende?', `Tornos CNC e convencionais, centros de usinagem verticais e horizontais, retíficas (plana, cilíndrica e centerless), fresadoras, prensas mecânicas, laminadoras de rosca, máquinas de medição tridimensional e alimentadores de barras. Se não encontrar o que procura, a equipe busca para você.`],
+  ['Como vender uma máquina de usinagem ou metalurgia para a THR?', 'Envie pelo WhatsApp as fotos do equipamento, marca, modelo, ano de fabricação, localização e informações sobre o estado de conservação. Nossa equipe avaliará o equipamento e entrará em contato para dar continuidade à negociação.'],
   ['Quanto vale a minha máquina usada?', 'O valor depende do estado, da marca, do modelo e do histórico de manutenção. A avaliação da THR considera esses fatores e você acompanha cada etapa da negociação, sem surpresas.'],
+  ['A THR compra e vende máquinas em todo o Brasil?', 'Sim. A THR Máquinas realiza a compra e venda de equipamentos para usinagem e metalurgia em todo o Brasil. Entre em contato para consultar a disponibilidade e as condições de negociação para sua região.'],
 ];
 
 const REASONS: { title: string; text: string; ic: string }[] = [
@@ -60,8 +67,8 @@ const SELL_STEPS: { title: string; text: string }[] = [
 export function home(): PageDef {
   const latest = products.slice(0, 8);
   const tiles = topCategories().sort((a, b) => b.products.length - a.products.length);
-  const title = 'THR Máquinas | Compra e venda de máquinas industriais usadas em SP';
-  const description = 'Tornos CNC, centros de usinagem, retíficas e prensas usados à pronta-entrega em São Paulo, com fotos reais. Também compramos sua máquina parada, à vista.';
+  const title = 'Máquinas para usinagem e metalurgia usadas | THR Máquinas';
+  const description = 'Compra e venda de máquinas operatrizes usadas em todo o Brasil: tornos mecânicos e CNC, centros de usinagem, fresadoras, retíficas planas e prensas mecânicas.';
 
   const main = html`
 <section class="hero" aria-labelledby="hero-title">
@@ -84,7 +91,7 @@ export function home(): PageDef {
     <p class="hero__proof">${icon('badge-check', 'icon hero__proof-icon')}Máquinas revisadas e prontas para uso</p>
     <div class="hero__actions">
       <a class="btn btn--safety btn--lg" href="/maquinas/">${icon('factory')}<span>Ver equipamentos à venda</span></a>
-      <a class="btn btn--outline-light btn--lg" href="${whatsappUrl('Olá! Quero vender um equipamento para usinagem ou metalurgia. Posso enviar fotos e os dados para avaliação?')}" target="_blank" rel="noopener" data-track="whatsapp">${brand('whatsapp')}<span>Quero vender meu equipamento</span></a>
+      <a class="btn btn--outline-light btn--lg" href="${whatsappUrl(WA_MSG.sell)}" target="_blank" rel="noopener" data-track="whatsapp"${trackAttrs({ action: 'whatsapp_vender_maquina', origin: 'banner_principal', position: 'banner' })}>${brand('whatsapp')}<span>Quero vender meu equipamento</span></a>
     </div>
   </div>
   <button class="hero__toggle icon-btn" type="button" data-video-toggle aria-label="Pausar vídeo de fundo" hidden>${icon('pause', 'icon i-pause')}${icon('play', 'icon i-play')}</button>
@@ -92,14 +99,14 @@ export function home(): PageDef {
 
 <section class="section bays" aria-labelledby="bays-title">
   <div class="wrap">
-    ${sectionHead({ id: 'bays-title', title: 'Encontre pelo tipo de máquina', lead: 'Cada categoria mostra só o que está disponível agora no galpão.', align: 'split', action: btn('/maquinas/', 'Ver catálogo completo', 'ghost', 'layout-grid') })}
+    ${sectionHead({ id: 'bays-title', title: 'Encontre pelo tipo de máquina', lead: 'Anúncios de máquinas para usinagem e metalurgia, separados por tipo de equipamento.', align: 'split', action: btn('/maquinas/', 'Ver equipamentos à venda', 'ghost', 'layout-grid') })}
     <ul class="bays__grid" data-reveal-group>
       ${tiles.map((c, i) => {
         // capa escolhida em catalog.json, se for de uma máquina ainda à venda; senão a 1ª foto da 1ª máquina
         const cover = c.cover && c.products.some((p) => p.images.includes(c.cover!)) ? c.cover : c.products[0].images[0];
         return html`<li class="${cx('bay', i === 0 && 'bay--lead')}"><a href="${c.path}">
           ${picture(cover, { alt: '', sizes: i === 0 ? '(min-width: 900px) 40vw, 92vw' : '(min-width: 900px) 20vw, 46vw' })}
-          <span class="bay__label"><span class="bay__name">${c.name}</span><span class="bay__count">${c.products.length} ${c.products.length === 1 ? 'máquina' : 'máquinas'}</span></span>
+          <span class="bay__label"><span class="bay__name">${c.name}</span><span class="bay__count">${c.products.length} ${c.products.length === 1 ? 'anúncio' : 'anúncios'}</span></span>
         </a></li>`;
       })}
     </ul>
@@ -108,26 +115,12 @@ export function home(): PageDef {
 
 <section class="section section--steel inventory" aria-labelledby="inv-title">
   <div class="wrap">
-    ${sectionHead({ id: 'inv-title', title: 'Recém-chegadas ao galpão', lead: 'Fotos reais do equipamento, ficha técnica completa e atendimento direto pelo WhatsApp.', align: 'split', action: btn('/maquinas/', 'Ver todas as máquinas', 'ghost', 'arrow-right') })}
+    ${sectionHead({ id: 'inv-title', title: 'Equipamentos em destaque', lead: stockText(), align: 'split', action: html`<div class="section-head__actions">${portfolioButton('', 'home')}${btn('/maquinas/', 'Explorar equipamentos', 'ghost', 'arrow-right')}</div>` })}
     ${plateGrid(latest, { cls: 'plate-grid--rail' })}
   </div>
 </section>
 
-<section class="section sell" aria-labelledby="sell-title">
-  <div class="wrap sell__grid">
-    <div class="sell__intro" data-reveal>
-      <h2 id="sell-title" class="section-title">Máquina parada é dinheiro parado. A THR compra a sua, à vista.</h2>
-      <p class="section-lead">Compramos equipamentos de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial. Avaliação justa, processo transparente e pagamento à vista.</p>
-      <div class="sell__actions">
-        ${waButton(whatsappUrl('Olá! Quero vender uma máquina industrial. Seguem os dados:'), 'Enviar fotos da máquina', 'btn--lg')}
-        <a class="text-link" href="/compra-de-maquinas/">Como funciona a compra ${icon('arrow-right')}</a>
-      </div>
-    </div>
-    <ol class="steps" data-reveal-group>
-      ${SELL_STEPS.map((s, i) => html`<li class="step"><span class="step__n" aria-hidden="true">${i + 1}</span><h3>${s.title}</h3><p>${s.text}</p></li>`)}
-    </ol>
-  </div>
-</section>
+${findMachineCta('home')}
 
 <section class="section why" aria-labelledby="why-title">
   <div class="wrap why__grid">
@@ -142,6 +135,22 @@ export function home(): PageDef {
       </ul>
       <a class="text-link" href="/sobre-nos/">Conheça a THR Máquinas ${icon('arrow-right')}</a>
     </div>
+  </div>
+</section>
+
+<section class="section sell" aria-labelledby="sell-title">
+  <div class="wrap sell__grid">
+    <div class="sell__intro" data-reveal>
+      <h2 id="sell-title" class="section-title">Máquina parada é dinheiro parado. A THR compra a sua, à vista.</h2>
+      <p class="section-lead">Compramos máquinas para usinagem e metalurgia de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial. Avaliação justa, processo transparente e pagamento à vista.</p>
+      <div class="sell__actions">
+        ${waButton(whatsappUrl(WA_MSG.sell), 'Quero vender meu equipamento', 'btn--lg', { action: 'whatsapp_vender_maquina', position: 'secao_venda' })}
+        <a class="text-link" href="/compra-de-maquinas/">Como funciona a compra ${icon('arrow-right')}</a>
+      </div>
+    </div>
+    <ol class="steps" data-reveal-group>
+      ${SELL_STEPS.map((s, i) => html`<li class="step"><span class="step__n" aria-hidden="true">${i + 1}</span><h3>${s.title}</h3><p>${s.text}</p></li>`)}
+    </ol>
   </div>
 </section>
 
@@ -188,9 +197,7 @@ export function home(): PageDef {
       </a>
     </article>
   </div>
-</section>
-
-${ctaBand({ title: 'Procurando uma máquina específica?', text: 'Se ela não está no site, a gente busca para você. Conte o que precisa pelo WhatsApp.', wa: whatsappUrl('Olá! Estou procurando a seguinte máquina:') })}`;
+</section>`;
 
   return {
     path: '/',
@@ -201,7 +208,7 @@ ${ctaBand({ title: 'Procurando uma máquina específica?', text: 'Se ela não es
     preload: raw(
       preload('site/galpao-fundo-tall', '100vw', '(max-width: 700px)').value + preload('site/galpao-fundo-wide', '100vw', '(min-width: 701px)').value,
     ),
-    jsonld: [webPage({ path: '/', title, description }), faqPage(HOME_FAQ), itemList(latest, 'Máquinas recém-chegadas')],
+    jsonld: [webPage({ path: '/', title, description }), faqPage(HOME_FAQ), itemList(latest, 'Equipamentos em destaque')],
   };
 }
 
@@ -209,22 +216,34 @@ ${ctaBand({ title: 'Procurando uma máquina específica?', text: 'Se ela não es
 const OTHER_BLOCK = () => html`<section class="section section--concrete" aria-labelledby="other-title">
   <div class="wrap other">
     <div>
-      <h2 id="other-title" class="section-title">Não encontrou a máquina que procura?</h2>
-      <p class="section-lead">O estoque muda toda semana. Também trabalhamos com estes equipamentos: conte o que você precisa e a equipe procura para você.</p>
-      ${waButton(whatsappUrl('Olá! Estou procurando a seguinte máquina:'), 'Pedir uma máquina')}
+      <h2 id="other-title" class="section-title">Outras máquinas que negociamos</h2>
+      <p class="section-lead">Além dos equipamentos anunciados, a THR também compra e vende estas máquinas para usinagem e metalurgia. Consulte a disponibilidade com a equipe.</p>
+      ${waButton(whatsappUrl(WA_MSG.specific), 'Consultar disponibilidade', '', { action: 'whatsapp_consultar_disponibilidade', position: 'outras_maquinas' })}
     </div>
     <ul class="tag-list">${site.otherMachines.map((m) => html`<li>${m}</li>`)}</ul>
   </div>
 </section>`;
 
+/** Sem resultado na busca ou nos filtros: o contato no lugar do "nada encontrado" (o WhatsApp leva o termo; src/ts/catalog.ts). */
+const emptyResults = () => html`<div class="empty" data-empty hidden>
+  ${icon('search-x', 'icon empty__icon')}
+  <h3 class="empty__title">Não encontrou o equipamento que procura?</h3>
+  <p>Temos outras opções além das anunciadas no site. Fale com nossa equipe para consultar a disponibilidade do equipamento que você procura.</p>
+  <div class="empty__actions">
+    <a class="btn btn--wa" href="${whatsappUrl(WA_MSG.notFound)}" target="_blank" rel="noopener" data-track="whatsapp"${trackAttrs({ action: 'whatsapp_consultar_disponibilidade', origin: 'busca_sem_resultado', position: 'filtro_catalogo' })} data-wa-searched>${brand('whatsapp')}<span>Consultar disponibilidade pelo WhatsApp</span></a>
+    <button class="btn btn--ghost" type="button" data-clear-filters>${icon('eraser')}<span>Limpar filtros</span></button>
+  </div>
+</div>`;
+
 export function catalog(): PageDef {
-  const title = 'Máquinas industriais usadas à venda | THR Máquinas';
-  const description = 'Máquinas industriais usadas à pronta-entrega em São Paulo: tornos CNC, centros de usinagem, retíficas, prensas e mais. Fotos reais e ficha técnica.';
+  const title = 'Máquinas operatrizes usadas à venda | THR Máquinas';
+  const description = 'Máquinas operatrizes usadas para usinagem e metalurgia: tornos CNC e mecânicos, centros de usinagem, fresadoras, retíficas e prensas, com fotos reais e ficha técnica.';
   const brands = [...new Set(products.map((p) => p.brand).filter(Boolean))] as string[];
   const main = html`
-${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas industriais usadas à venda', lead: 'Máquinas à pronta-entrega no galpão da THR em São Paulo, com fotos reais e ficha técnica. Valor sob consulta pelo WhatsApp.' })}
-<section class="section section--tight catalog" aria-label="Catálogo de máquinas" data-catalog>
+${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas operatrizes usadas à venda', lead: 'Tornos, centros de usinagem, fresadoras, retíficas e prensas para usinagem e metalurgia, com fotos reais e ficha técnica. Valor sob consulta pelo WhatsApp.' })}
+<section class="section section--tight catalog" aria-labelledby="destaques-title" data-catalog>
   <div class="wrap">
+    ${stockNote('destaques-title', 'catalogo')}
     <div class="toolbar">
       <div class="toolbar__search">
         ${icon('search', 'icon')}
@@ -243,27 +262,23 @@ ${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas industriais usadas à venda'
     </div>
     <div class="chips" role="group" aria-label="Filtrar por categoria">
       <button type="button" class="chip" aria-pressed="true" data-chip="">Todas</button>
-      ${categories.filter((c) => c.products.length).map((c) => html`<button type="button" class="${cx('chip', c.parent && 'chip--sub')}" aria-pressed="false" data-chip="${c.slug}">${c.name} <span class="count">${c.products.length}</span></button>`)}
+      ${categories.filter((c) => c.products.length).map((c) => html`<button type="button" class="${cx('chip', c.parent && 'chip--sub')}" aria-pressed="false" data-chip="${c.slug}" data-chip-name="${c.name}">${c.name} ${adCount(c.products.length)}</button>`)}
     </div>
     <p class="result-count" aria-live="polite" data-result-count></p>
-    ${plateGrid(products, { headingLevel: 2, eagerFirst: 2 })}
-    <div class="empty" data-empty hidden>
-      ${icon('search-x', 'icon empty__icon')}
-      <p>Nenhuma máquina disponível com esse filtro agora.</p>
-      ${waButton(whatsappUrl('Olá! Estou procurando uma máquina que não encontrei no site:'), 'Pedir essa máquina')}
-    </div>
-    <p class="brands">Marcas no catálogo: ${brands.join(', ')}.</p>
+    ${plateGrid(products, { headingLevel: 3, eagerFirst: 2 })}
+    ${emptyResults()}
+    <p class="brands">Marcas nos anúncios: ${brands.join(', ')}.</p>
   </div>
 </section>
-${OTHER_BLOCK()}
-${ctaBand({ title: 'Quer saber o valor de uma máquina?', text: 'Chame no WhatsApp com o nome da máquina e a equipe responde com valor, condições e disponibilidade.' })}`;
+${findMachineCta('catalogo')}
+${OTHER_BLOCK()}`;
   return {
     path: '/maquinas/',
     title,
     description,
     main,
     preload: preload(products[0].images[0], '(min-width: 1200px) 300px, (min-width: 700px) 45vw, 92vw'),
-    jsonld: [webPage({ path: '/maquinas/', title, description, type: 'CollectionPage' }), breadcrumbList([HOME, MAQ]), itemList(products, 'Máquinas industriais usadas à venda')],
+    jsonld: [webPage({ path: '/maquinas/', title, description, type: 'CollectionPage' }), breadcrumbList([HOME, MAQ]), itemList(products, 'Máquinas operatrizes usadas à venda')],
   };
 }
 
@@ -282,34 +297,36 @@ export function category(c: Category): PageDef {
   const title = h1.length > 50 ? h1 : `${h1} | THR Máquinas`;
   const description = clip(c.seoDescription.replace(/Lemca/g, 'IEMCA') || `${c.name} usados à pronta-entrega em São Paulo. ${c.intro}`);
   const siblings = categories.filter((x) => x.products.length && x.slug !== c.slug && (x.parent === c.parent || x.parent === c.slug || x.slug === c.parent));
+  const n = c.products.length;
   const faq: Pair[] = [
-    [`Quantas ${c.name.toLowerCase().startsWith('torno') || c.name.toLowerCase().startsWith('centro') || c.name.toLowerCase().startsWith('alimentador') ? 'unidades' : 'máquinas'} de ${c.name.toLowerCase()} estão disponíveis?`, `Hoje há ${c.products.length} ${c.products.length === 1 ? 'máquina' : 'máquinas'} nesta categoria, à pronta-entrega em São Paulo: ${c.products.map((p) => p.name).join(', ')}.`],
-    ['Como consulto o valor?', `Clique em consultar no WhatsApp na máquina de interesse ou chame no ${site.phoneDisplay}. A equipe responde com valor, condições e disponibilidade.`],
+    [`Quais modelos de ${lower(c.name)} estão anunciados no site?`, `No momento, ${n === 1 ? 'há 1 anúncio' : `há ${n} anúncios`} nesta categoria: ${c.products.map((p) => p.name).join(', ')}. Como o nosso estoque tem alta rotatividade, os equipamentos anunciados representam apenas parte do nosso portfólio. Fale com a equipe pelo WhatsApp para consultar outros modelos disponíveis.`],
+    ['Como consulto o valor?', `Clique em “Tenho interesse neste equipamento” na página da máquina ou chame no ${site.phoneDisplay}. A equipe responde com valor, condições e disponibilidade.`],
   ];
   const main = html`
 ${pageHead({ crumbs, title: h1, lead: c.intro, extra: categoryRail(topCategories(), c.parent ?? c.slug) })}
-<section class="section section--tight" aria-label="${c.name} disponíveis">
+<section class="section section--tight" aria-label="${c.name} à venda">
   <div class="wrap">
-    ${c.children.filter((k) => k.products.length).length ? html`<nav class="subcats" aria-label="Subcategorias">${c.children.filter((k) => k.products.length).map((k) => html`<a class="chip" href="${k.path}">${k.name} <span class="count">${k.products.length}</span></a>`)}</nav>` : ''}
-    <p class="result-count">${c.products.length} ${c.products.length === 1 ? 'máquina disponível' : 'máquinas disponíveis'}</p>
+    ${c.children.filter((k) => k.products.length).length ? html`<nav class="subcats" aria-label="Subcategorias">${c.children.filter((k) => k.products.length).map((k) => html`<a class="chip" href="${k.path}">${k.name}</a>`)}</nav>` : ''}
+    <p class="result-count">${n} ${n === 1 ? 'equipamento encontrado nesta categoria' : 'equipamentos encontrados nesta categoria'}</p>
     ${plateGrid(c.products, { headingLevel: 2, eagerFirst: 2 })}
   </div>
 </section>
+${findMachineCta('categoria')}
 <section class="section section--concrete" aria-labelledby="cat-faq">
   <div class="wrap faq-layout">
     <div>
-      <h2 id="cat-faq" class="section-title">Dúvidas sobre ${c.name.toLowerCase()}</h2>
+      <h2 id="cat-faq" class="section-title">Dúvidas sobre ${lower(c.name)}</h2>
       ${siblings.length ? html`<p class="section-lead">Veja também:</p><ul class="link-list">${siblings.map((s) => html`<li><a href="${s.path}">${s.name}</a></li>`)}</ul>` : ''}
     </div>
     ${faqList(faq, 'faq-cat')}
   </div>
-</section>
-${ctaBand({ title: `Procurando ${c.name.toLowerCase()} com outra especificação?`, text: 'Conte o que você precisa e a equipe procura a máquina certa para o seu processo.', wa: whatsappUrl(`Olá! Procuro ${c.name.toLowerCase()} com estas especificações:`) })}`;
+</section>`;
   return {
     path: c.path,
     title,
     description,
     main,
+    bodyAttrs: html` data-item-category="${c.name}"`,
     ogImage: `/media/og/${c.products[0].slug}.jpg`,
     preload: preload(c.products[0].images[0], '(min-width: 1200px) 300px, (min-width: 700px) 45vw, 92vw'),
     jsonld: [webPage({ path: c.path, title, description, type: 'CollectionPage' }), breadcrumbList(crumbs), itemList(c.products, h1), faqPage(faq)],
@@ -362,7 +379,7 @@ export function product(p: Product): PageDef {
         <p class="plate__status">${icon('circle-check')}Disponível para entrega em ${p.city}</p>
       </div>
       <div class="product__actions">
-        ${waButton(wa, 'Consultar valor no WhatsApp', 'btn--lg btn--block')}
+        ${waButton(wa, 'Tenho interesse neste equipamento', 'btn--lg btn--block', { action: 'whatsapp_produto', position: 'ficha_principal' })}
         <div class="product__actions-row">
           <a class="btn btn--ghost" href="${tel}">${icon('phone')}<span>Ligar</span></a>
           <button class="btn btn--ghost" type="button" data-share data-share-title="${p.name}" data-share-url="${absolute(p.path)}">${icon('share-2')}<span>Compartilhar</span></button>
@@ -383,15 +400,16 @@ export function product(p: Product): PageDef {
     </section>
     ${p.descriptionHtml ? html`<section class="product__about prose" aria-labelledby="sobre-maquina"><h2 id="sobre-maquina" class="section-title section-title--sm">Sobre esta máquina</h2>${raw(p.descriptionHtml)}</section>` : ''}
   </div>
+  <div class="wrap">${similarCta(p)}</div>
 </article>
 
 <section class="section section--steel" aria-labelledby="related-title">
   <div class="wrap">
-    ${sectionHead({ id: 'related-title', title: 'Outras máquinas disponíveis', align: 'split', action: btn(p.primary.path, `Ver ${p.primary.name.toLowerCase()}`, 'ghost', 'arrow-right') })}
+    ${sectionHead({ id: 'related-title', title: 'Outros equipamentos anunciados', align: 'split', action: btn(p.primary.path, `Ver ${lower(p.primary.name)}`, 'ghost', 'arrow-right') })}
     ${plateGrid(related, { cls: 'plate-grid--rail' })}
   </div>
 </section>
-${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra máquinas industriais usadas, com avaliação justa e pagamento à vista.', wa: whatsappUrl('Olá! Quero vender uma máquina industrial.'), secondary: html`<a class="btn btn--outline-light btn--lg" href="/compra-de-maquinas/">${icon('hand-coins')}<span>Como funciona</span></a>` })}
+${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra máquinas para usinagem e metalurgia, com avaliação justa e pagamento à vista.', wa: whatsappUrl(WA_MSG.sell), waLabel: 'Quero vender meu equipamento', track: { action: 'whatsapp_vender_maquina', position: 'faixa_final' }, secondary: html`<a class="btn btn--outline-light btn--lg" href="/compra-de-maquinas/">${icon('hand-coins')}<span>Como funciona</span></a>` })}
 
 <dialog class="lightbox" data-lightbox aria-label="Fotos ampliadas de ${p.name}">
   <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Fechar">${icon('x')}</button>
@@ -404,7 +422,7 @@ ${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra m
   const sticky = html`<div class="sticky-cta" data-sticky-cta>
   <div class="sticky-cta__name"><strong>${p.name}</strong><span>Valor sob consulta</span></div>
   <a class="btn btn--ghost btn--icon" href="${tel}" aria-label="Ligar para a THR Máquinas">${icon('phone')}</a>
-  ${waButton(wa, 'Consultar')}
+  ${waButton(wa, 'Tenho interesse', '', { action: 'whatsapp_produto', position: 'barra_fixa' })}
 </div>`;
 
   return {
@@ -412,6 +430,7 @@ ${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra m
     title,
     description,
     main,
+    bodyAttrs: itemAttrs(p),
     ogType: 'product',
     ogImage: `/media/og/${p.slug}.jpg`,
     ogImageAlt: p.name,
@@ -425,25 +444,25 @@ ${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra m
 
 // ===================================================================== VENDER MÁQUINA
 const SELL_FAQ: Pair[] = [
-  ['Quais máquinas a THR compra?', `Máquinas industriais de usinagem, automotivas, de estamparia, linha branca e área aeroespacial: tornos CNC e convencionais, centros de usinagem, retíficas, fresadoras, prensas, laminadoras de rosca, tridimensionais, alimentadores de barras, eletroerosão, injetoras e outras. Na dúvida, envie os dados pelo WhatsApp.`],
+  ['Quais máquinas a THR compra?', `Máquinas para usinagem e metalurgia, de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial: tornos CNC e convencionais, centros de usinagem, retíficas, fresadoras, prensas, laminadoras de rosca, tridimensionais, alimentadores de barras, eletroerosão, injetoras e outras. Na dúvida, envie os dados pelo WhatsApp.`],
   ['Que informações devo enviar para a avaliação?', 'Marca, modelo, ano de fabricação, comando (se for CNC), estado de funcionamento, cidade onde a máquina está e fotos gerais, da plaqueta de identificação e do painel. Quanto mais completo, mais rápida a avaliação.'],
   ['Como é feito o pagamento?', 'A THR compra máquinas industriais com pagamento à vista, após a avaliação e o acordo sobre a proposta.'],
   ['Como a THR define o valor da minha máquina?', 'A avaliação considera o estado, a marca, o modelo e o histórico de manutenção do equipamento. Você é informado em cada etapa, com transações claras e sem surpresas.'],
 ];
 
 export function sell(): PageDef {
-  const title = 'Venda sua máquina industrial usada à vista | THR Máquinas';
-  const description = 'Máquina industrial parada? A THR Máquinas compra equipamentos de usinagem, automotiva, estamparia, linha branca e área aeroespacial. Avaliação justa e pagamento à vista.';
+  const title = 'Venda sua máquina de usinagem ou metalurgia | THR Máquinas';
+  const description = 'Máquina operatriz parada? A THR compra tornos, centros de usinagem, fresadoras, retíficas e prensas usados em todo o Brasil. Avaliação justa e pagamento à vista.';
   const crumbs: Crumb[] = [HOME, { name: 'Vender minha máquina', path: '/compra-de-maquinas/' }];
   const main = html`
 <section class="sell-hero" aria-labelledby="page-title">
   <div class="wrap sell-hero__grid">
     <div>
       ${breadcrumb(crumbs)}
-      <h1 id="page-title" class="page-title">Compramos sua máquina industrial usada, com pagamento à vista</h1>
-      <p class="page-lead">Você tem máquinas que não usa mais? A THR torna a venda fácil, segura e rentável: avaliação justa, processo transparente e o melhor retorno possível pelo seu equipamento.</p>
+      <h1 id="page-title" class="page-title">Compramos sua máquina de usinagem ou metalurgia, com pagamento à vista</h1>
+      <p class="page-lead">Você tem máquinas operatrizes que não usa mais? A THR torna a venda fácil, segura e rentável: avaliação justa, processo transparente e o melhor retorno possível pelo seu equipamento.</p>
       <div class="hero__actions">
-        ${waButton(whatsappUrl('Olá! Quero vender uma máquina industrial. Seguem os dados:'), 'Enviar fotos pelo WhatsApp', 'btn--lg')}
+        ${waButton(whatsappUrl(WA_MSG.sell), 'Enviar fotos pelo WhatsApp', 'btn--lg', { action: 'whatsapp_vender_maquina', position: 'topo_venda' })}
         <a class="btn btn--ghost btn--lg" href="#formulario">${icon('clipboard-list')}<span>Preencher formulário</span></a>
       </div>
     </div>
@@ -497,6 +516,7 @@ export function sell(): PageDef {
       <div class="field"><label for="s-obs">Observações <span class="opt">(opcional)</span></label><textarea id="s-obs" name="Observações" rows="3" placeholder="Comando, acessórios, motivo da venda…"></textarea></div>
       <div class="sr-only" aria-hidden="true"><label>Não preencha este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="form__error" data-form-error hidden role="alert"></p>
+      ${qualifyNote()}
       <button class="btn btn--wa btn--lg btn--block" type="submit">${brand('whatsapp')}<span>Enviar pelo WhatsApp</span></button>
       <p class="form__note">Ao enviar, abrimos uma conversa com a THR no WhatsApp e os dados chegam à nossa equipe, que os usa só para responder ao seu pedido.</p>
     </form>
@@ -507,7 +527,7 @@ export function sell(): PageDef {
   <div class="wrap other">
     <div>
       <h2 id="buy-what" class="section-title">O que compramos</h2>
-      <p class="section-lead">Equipamentos de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial.</p>
+      <p class="section-lead">Máquinas para usinagem e metalurgia de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial.</p>
     </div>
     <ul class="tag-list">${[...categories.filter((c) => !c.parent).map((c) => c.name), ...site.otherMachines].map((m) => html`<li>${m}</li>`)}</ul>
   </div>
@@ -519,7 +539,7 @@ export function sell(): PageDef {
     ${faqList(SELL_FAQ, 'faq-sell')}
   </div>
 </section>
-${ctaBand({ title: 'Prefere conversar?', text: 'Ligue ou chame no WhatsApp e explique qual máquina você quer vender.', wa: whatsappUrl('Olá! Quero vender uma máquina industrial.') })}`;
+${ctaBand({ title: 'Prefere conversar?', text: 'Ligue ou chame no WhatsApp e explique qual máquina você quer vender.', wa: whatsappUrl(WA_MSG.sell), track: { action: 'whatsapp_vender_maquina', position: 'faixa_final' } })}`;
   return {
     path: '/compra-de-maquinas/',
     title,
@@ -528,8 +548,8 @@ ${ctaBand({ title: 'Prefere conversar?', text: 'Ligue ou chame no WhatsApp e exp
     jsonld: [webPage({ path: '/compra-de-maquinas/', title, description }), breadcrumbList(crumbs), faqPage(SELL_FAQ), {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Compra de máquinas industriais usadas',
-      serviceType: 'Compra de máquinas industriais usadas com pagamento à vista',
+      name: 'Compra de máquinas operatrizes usadas para usinagem e metalurgia',
+      serviceType: 'Compra de máquinas operatrizes usadas com pagamento à vista',
       provider: { '@id': `${site.url}/#empresa` },
       areaServed: { '@type': 'Country', name: 'Brasil' },
       url: absolute('/compra-de-maquinas/'),
@@ -540,7 +560,7 @@ ${ctaBand({ title: 'Prefere conversar?', text: 'Ligue ou chame no WhatsApp e exp
 // ===================================================================== SOBRE
 export function about(): PageDef {
   const title = 'Sobre a THR Máquinas | Compra e venda de máquinas desde ' + site.foundingYear;
-  const description = 'Conheça a THR Máquinas, especializada em compra e venda de máquinas industriais para usinagem, automotiva, estamparia, linha branca e área aeroespacial, em São Paulo.';
+  const description = `Conheça a THR Máquinas: compra e venda de máquinas para usinagem e metalurgia desde ${site.foundingYear}, para os setores automotivo, de estamparia e aeroespacial.`;
   const crumbs: Crumb[] = [HOME, { name: 'Sobre a THR', path: '/sobre-nos/' }];
   const values = [
     ['Integridade', 'Transparência em todas as transações e relacionamentos de longo prazo com os clientes.'],
@@ -548,7 +568,7 @@ export function about(): PageDef {
     ['Compromisso', 'Atendimento dedicado e personalizado, do primeiro contato à entrega.'],
   ];
   const main = html`
-${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na compra e venda de máquinas industriais de alta qualidade, com soluções eficientes e econômicas para a sua produção.' })}
+${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na compra e venda de máquinas para usinagem e metalurgia, com soluções eficientes e econômicas para a sua produção.' })}
 <section class="section section--tight" aria-label="Nossa história">
   <div class="wrap about">
     <figure class="about__photo" data-reveal>
@@ -556,9 +576,9 @@ ${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na comp
       <figcaption>${icon('map-pin')}${fullAddress()}</figcaption>
     </figure>
     <div class="prose">
-      <p>Bem-vindo à THR Máquinas. Desde ${site.foundingYear}, nossa missão é fornecer soluções eficientes e econômicas para empresas que precisam de máquinas industriais, com a melhor relação custo-benefício.</p>
-      <p>Desde a fundação, nos dedicamos a um serviço que entende e supera as expectativas de cada cliente. Com uma equipe de especialistas, trabalhamos com uma ampla gama de equipamentos industriais, para quem quer comprar uma máquina e para quem precisa vender um equipamento parado.</p>
-      <p>Nosso compromisso é com a excelência: buscamos sempre melhorias para oferecer as melhores soluções em máquinas industriais, com atendimento dedicado e personalizado.</p>
+      <p>Bem-vindo à THR Máquinas. Desde ${site.foundingYear}, nossa missão é fornecer soluções eficientes e econômicas para empresas que precisam de máquinas para usinagem e metalurgia, com a melhor relação custo-benefício.</p>
+      <p>Desde a fundação, nos dedicamos a um serviço que entende e supera as expectativas de cada cliente. Com uma equipe de especialistas, trabalhamos com máquinas operatrizes como tornos, centros de usinagem, fresadoras, retíficas e prensas, para quem quer comprar uma máquina e para quem precisa vender um equipamento parado, em todo o Brasil.</p>
+      <p>Nosso compromisso é com a excelência: buscamos sempre melhorias para oferecer as melhores soluções em máquinas para usinagem e metalurgia, com atendimento dedicado e personalizado.</p>
       <p>À frente da THR está ${site.founder}. Valorizamos a transparência em todas as negociações e construímos relacionamentos duradouros com quem compra e com quem vende.</p>
     </div>
   </div>
@@ -589,10 +609,10 @@ ${ctaBand({ title: 'Vamos conversar sobre a sua próxima máquina?', text: 'Entr
 // ===================================================================== CONTATO
 export function contact(): PageDef {
   const title = 'Contato | THR Máquinas: WhatsApp, telefone e endereço';
-  const description = `Fale com a THR Máquinas pelo WhatsApp ${site.phoneDisplay}, e-mail ou visite nosso galpão em São Paulo. Compra e venda de máquinas industriais usadas.`;
+  const description = `Fale com a THR Máquinas pelo WhatsApp ${site.phoneDisplay}, e-mail ou visite nosso galpão em São Paulo. Compra e venda de máquinas para usinagem e metalurgia.`;
   const crumbs: Crumb[] = [HOME, { name: 'Contato', path: '/contato/' }];
   const main = html`
-${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para ajudar com todas as suas necessidades em máquinas industriais. O caminho mais rápido é o WhatsApp.' })}
+${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para ajudar na compra e na venda de máquinas para usinagem e metalurgia. O caminho mais rápido é o WhatsApp.' })}
 <section class="section section--tight" aria-label="Canais de atendimento">
   <div class="wrap contact">
     <ul class="channels" data-reveal-group>
@@ -614,6 +634,7 @@ ${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para
       <div class="field"><label for="c-msg">Mensagem</label><textarea id="c-msg" name="Mensagem" rows="4" required placeholder="Qual máquina você procura ou quer vender?"></textarea></div>
       <div class="sr-only" aria-hidden="true"><label>Não preencha este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="form__error" data-form-error hidden role="alert"></p>
+      ${qualifyNote()}
       <button class="btn btn--wa btn--lg btn--block" type="submit">${brand('whatsapp')}<span>Enviar pelo WhatsApp</span></button>
       <p class="form__note">O envio abre uma conversa no WhatsApp com sua mensagem e os dados chegam à nossa equipe, que os usa só para responder ao seu pedido.</p>
     </form>
@@ -644,8 +665,8 @@ ${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
 
 export function blog(): PageDef {
-  const title = 'Blog THR Máquinas | Dicas sobre máquinas industriais usadas';
-  const description = 'Dicas, guias e novidades sobre compra e venda de máquinas industriais usadas: inspeção, avaliação, negociação e documentação.';
+  const title = 'Blog THR Máquinas | Dicas sobre máquinas operatrizes usadas';
+  const description = 'Dicas e guias sobre compra e venda de máquinas operatrizes usadas para usinagem e metalurgia: inspeção, avaliação, negociação e documentação.';
   const crumbs: Crumb[] = [HOME, { name: 'Blog', path: '/blog/' }];
   const main = html`
 ${pageHead({ crumbs, title: 'Blog da THR Máquinas', lead: 'Guias práticos para comprar e vender máquinas industriais usadas com segurança.' })}
@@ -668,10 +689,10 @@ ${ctaBand({ title: 'Ficou com alguma dúvida?', text: 'A equipe da THR responde 
   return { path: '/blog/', title, description, main, jsonld: [webPage({ path: '/blog/', title, description, type: 'CollectionPage' }), breadcrumbList(crumbs)] };
 }
 
-/** A seção "Máquinas disponíveis agora" do fim de todo post (também usada nos posts que o Worker monta com o Rankeando: vai no kit). */
+/** A seção de máquinas do fim de todo post (também usada nos posts que o Worker monta com o Rankeando: vai no kit). */
 export const postMachines = (): Raw => html`<section class="section section--steel" aria-labelledby="post-machines">
   <div class="wrap">
-    ${sectionHead({ id: 'post-machines', title: 'Máquinas disponíveis agora', align: 'split', action: btn('/maquinas/', 'Ver todas', 'ghost', 'arrow-right') })}
+    ${sectionHead({ id: 'post-machines', title: 'Conheça alguns dos nossos equipamentos', align: 'split', action: btn('/maquinas/', 'Explorar equipamentos', 'ghost', 'arrow-right') })}
     ${plateGrid(products.slice(0, 4), { cls: 'plate-grid--rail' })}
   </div>
 </section>`;
@@ -703,6 +724,7 @@ ${postMachines()}`;
     ogType: 'article',
     ogImage: `/media/og/${p.slug}.jpg`,
     modified: p.modified,
+    pageType: 'post',
     preload: preload(p.cover, '(min-width: 800px) 760px, 100vw'),
     jsonld: [breadcrumbList(crumbs), blogPosting(p), faqPage(p.faq)],
   };
@@ -753,11 +775,11 @@ export function notFound(): PageDef {
     <p class="page-lead">O endereço pode ter mudado ou a máquina já foi vendida. Busque outra máquina ou veja as categorias.</p>
     <div class="hero__actions">
       <button class="btn btn--primary btn--lg" type="button" data-search-open>${icon('search')}<span>Buscar máquina</span></button>
-      <a class="btn btn--ghost btn--lg" href="/maquinas/">${icon('layout-grid')}<span>Ver todas as máquinas</span></a>
+      <a class="btn btn--ghost btn--lg" href="/maquinas/">${icon('layout-grid')}<span>Explorar equipamentos</span></a>
     </div>
     ${categoryRail(topCategories())}
   </div>
 </section>`;
-  return { path: '/404.html', title: 'Página não encontrada | THR Máquinas', description: 'Página não encontrada.', main, noindex: true };
+  return { path: '/404.html', title: 'Página não encontrada | THR Máquinas', description: 'Página não encontrada.', main, noindex: true, pageType: 'erro_404' };
 }
 

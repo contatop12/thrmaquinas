@@ -8,6 +8,7 @@ import { initGallery } from './gallery';
 import { initConsent, track } from './consent';
 import { $, $$, reducedMotion, onIdle } from './dom';
 import { captureAttribution, getAttribution } from './attribution';
+import { intentOf } from './whatsapp';
 import { telefoneBrasileiro } from '../worker/antispam';
 
 // ---------- Cabeçalho: estado ao rolar + progresso de leitura (fallback) ----------
@@ -81,6 +82,9 @@ function initReveal(): void {
     const t = el.matches('.section-title') && el.parentElement ? el.parentElement : el;
     targets.set(t, [...(targets.get(t) ?? []), el]);
   }
+  // threshold 0: revela assim que a borda do bloco passa da linha de 92% da tela. Com um limite
+  // em fração (ex.: 0.08), uma grade alta no celular (18 cards ≈ 10.000 px) nunca chega a 8%
+  // visível, e o Safari só avisa quando a fração cruza o limite: a grade ficava invisível.
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -89,28 +93,48 @@ function initReveal(): void {
         io.unobserve(e.target);
       }
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0 },
   );
   targets.forEach((_, t) => io.observe(t));
 }
 
-// ---------- Faixa de aviso: uma frase por vez, trocando a cada 2,5 s ----------
-// Para enquanto o mouse está em cima e com a aba em segundo plano. Roda também com redução de
-// movimento: nada se desloca, só a frase muda (o CSS global deixa a troca instantânea).
+// ---------- Faixa de aviso: o "NÃO trabalhamos com" fica, só o complemento troca ----------
+// Troca a cada 2 s (pedido do cliente): a troca apaga o atual (300 ms) e depois acende o próximo
+// (300 ms), sem sobrepor, então cada complemento fica 1,4 s inteiro na tela. Para com o mouse em
+// cima, com a aba em segundo plano e no botão de pausa. Com redução de movimento também troca,
+// sem fade (o CSS global zera a transição), no mesmo ritmo de 2 s.
 function initNotice(): void {
-  const slides = $$<HTMLElement>('.notice__slide');
-  if (slides.length < 2) return;
-  const bar = slides[0].closest('.notice')!;
+  const bar = $<HTMLElement>('[data-notice]');
+  const items = bar ? $$<HTMLElement>('.notice__item', bar) : [];
+  if (!bar || items.length < 2) return;
+  const toggle = $<HTMLButtonElement>('[data-notice-toggle]', bar);
+  const CYCLE = 2000; // de um complemento ao próximo
   let i = 0;
+  let timer: number | undefined;
   let paused = false;
-  bar.addEventListener('mouseenter', () => { paused = true; });
-  bar.addEventListener('mouseleave', () => { paused = false; });
-  setInterval(() => {
-    if (paused || document.hidden) return;
-    slides[i].classList.remove('is-active');
-    i = (i + 1) % slides.length;
-    slides[i].classList.add('is-active');
-  }, 2500);
+  let hover = false;
+  const schedule = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(next, ms); };
+  function next(): void {
+    if (paused) return;
+    if (hover || document.hidden) return schedule(1000);
+    items[i].classList.remove('is-active');
+    i = (i + 1) % items.length;
+    items[i].classList.add('is-active');
+    schedule(CYCLE);
+  }
+  bar.addEventListener('mouseenter', () => { hover = true; });
+  bar.addEventListener('mouseleave', () => { hover = false; });
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? 'Retomar avisos' : 'Pausar avisos');
+      if (paused) clearTimeout(timer);
+      else schedule(CYCLE);
+    });
+  }
+  schedule(CYCLE);
 }
 
 // ---------- Vídeo do galpão (carrega depois da página; respeita economia de dados) ----------
@@ -245,7 +269,9 @@ function initWaForms(): void {
       for (const [k, v] of data) if (k !== 'Telefone' && k !== 'website' && String(v).trim()) lines.push(`*${k}:* ${String(v).trim()}`);
       if (kind === 'sell') lines.push('', 'Vou enviar as fotos da máquina nesta conversa.');
       // lead_phone (E.164) alimenta as conversões otimizadas do Google Ads; a tag do Google faz o hash antes de enviar.
-      track('whatsapp_form', { form: kind, lead_phone: telefoneBrasileiro(tel?.value ?? '') || undefined });
+      const assunto = String(data.get('Assunto') ?? '');
+      const intent = kind === 'sell' || /vender/i.test(assunto) ? 'venda' : /comprar/i.test(assunto) ? 'compra' : 'contato';
+      track('whatsapp_form', { form: kind, lead_phone: telefoneBrasileiro(tel?.value ?? '') || undefined, lead_intent: intent, cta_origin: 'formulario', page_type: document.body.dataset.pageType });
       sendLead(kind, data);
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
@@ -260,12 +286,62 @@ function initStickyCta(): void {
   new IntersectionObserver(([e]) => bar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(anchor);
 }
 
+// ---------- WhatsApp flutuante: some no celular enquanto o topo da home (que já tem os botões) está na tela ----------
+function initWaFloat(): void {
+  const hero = $('.hero');
+  if (!hero || !$('.wa-float') || !('IntersectionObserver' in window)) return;
+  // Olha só a faixa de baixo da tela (30%), onde o botão fica: some enquanto o topo da home ocupa
+  // essa faixa. Limite 0 de propósito: o Safari só avisa quando a fração visível cruza um limite.
+  new IntersectionObserver(([e]) => document.documentElement.classList.toggle('wa-float-off', e.isIntersecting), { rootMargin: '-70% 0px 0px 0px' }).observe(hero);
+}
+
 // ---------- Rastreamento de cliques no WhatsApp e no telefone (eventos do GTM: ver README, "Rastreamento") ----------
+/** Área fixa do site onde está o botão; fora delas, a origem é o tipo de página. */
+function areaOf(el: Element): string | undefined {
+  if (el.closest('.wa-float')) return 'botao_flutuante';
+  if (el.closest('.site-footer')) return 'rodape';
+  if (el.closest('.nav')) return 'menu';
+  if (el.closest('.site-header')) return 'cabecalho';
+  if (el.closest('.hero')) return 'banner_principal';
+  if (el.closest('[data-wa-form]')) return 'formulario';
+  if (el.closest('.faq, .faq-layout, .article__faq')) return 'perguntas_frequentes';
+  if (el.closest('[data-search-dialog]')) return 'busca';
+  return undefined;
+}
+
+/**
+ * Um clique = um evento `whatsapp_click` (o mesmo que já conta conversão no Google Ads), agora com
+ * a ação (cta_action: whatsapp_solicitar_portfolio, whatsapp_produto…), a origem e a posição do
+ * botão, a intenção e a máquina. Todos os parâmetros vão sempre, vazios quando não se aplicam,
+ * para o GTM não reaproveitar o valor de um clique anterior. O link vai sem a mensagem.
+ */
+function waClickParams(a: HTMLAnchorElement): Record<string, unknown> {
+  const body = document.body.dataset;
+  const pageType = body.pageType ?? 'outra';
+  const action = a.dataset.cta ?? 'whatsapp_contato';
+  const item = a.closest<HTMLElement>('[data-item-id]')?.dataset ?? body;
+  const section = a.closest('section, aside, dialog');
+  let url = a.href;
+  try { const u = new URL(a.href); url = u.origin + u.pathname; } catch { /* href relativo/estranho: segue como está */ }
+  return {
+    link_url: url,
+    page: location.pathname,
+    page_type: pageType,
+    cta_action: action,
+    cta_origin: a.dataset.ctaOrigin ?? areaOf(a) ?? pageType,
+    cta_position: a.dataset.ctaPosition ?? section?.getAttribute('aria-labelledby') ?? section?.id ?? undefined,
+    lead_intent: intentOf(action),
+    item_id: item.itemId || undefined,
+    item_name: item.itemName || undefined,
+    item_category: item.itemCategory || body.itemCategory || undefined,
+  };
+}
+
 function initTracking(): void {
   document.addEventListener('click', (e) => {
     const el = e.target as Element;
     const wa = el.closest<HTMLAnchorElement>('[data-track="whatsapp"]');
-    if (wa) return track('whatsapp_click', { link_url: wa.href, page: location.pathname });
+    if (wa) return track('whatsapp_click', waClickParams(wa));
     const tel = el.closest<HTMLAnchorElement>('a[href^="tel:"]');
     if (tel) track('phone_click', { link_url: tel.href, page: location.pathname });
   });
@@ -282,6 +358,7 @@ initMaps();
 initShare();
 initWaForms();
 initStickyCta();
+initWaFloat();
 initSearch();
 initCatalog();
 initGallery();
