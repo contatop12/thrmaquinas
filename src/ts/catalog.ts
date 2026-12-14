@@ -46,7 +46,8 @@ export function initCatalog(): void {
     if (active && rail && rail.scrollWidth > rail.clientWidth) {
       rail.scrollTo({ left: active.offsetLeft - rail.offsetLeft - 16, behavior: push ? 'smooth' : 'instant' });
     }
-    count.textContent = `${shown} ${shown === 1 ? 'máquina' : 'máquinas'}${cat || terms.length ? ' encontradas' : ''}`.replace('1 máquina encontradas', '1 máquina encontrada');
+    // Sem filtro não mostra o total do estoque; filtrando, diz quantas apareceram
+    count.textContent = cat || terms.length ? `${shown} ${shown === 1 ? 'máquina encontrada' : 'máquinas encontradas'}` : '';
     empty.hidden = shown > 0;
     const p = new URLSearchParams();
     if (q.value.trim()) p.set('q', q.value.trim());

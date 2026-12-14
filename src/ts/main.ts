@@ -94,6 +94,25 @@ function initReveal(): void {
   targets.forEach((_, t) => io.observe(t));
 }
 
+// ---------- Faixa de aviso: uma frase por vez, trocando a cada 4 s ----------
+// Para enquanto o mouse está em cima e com a aba em segundo plano; com redução de movimento a
+// faixa mostra a frase completa, parada (CSS), e nada roda aqui.
+function initNotice(): void {
+  const slides = $$<HTMLElement>('.notice__slide');
+  if (slides.length < 2 || reducedMotion()) return;
+  const bar = slides[0].closest('.notice')!;
+  let i = 0;
+  let paused = false;
+  bar.addEventListener('mouseenter', () => { paused = true; });
+  bar.addEventListener('mouseleave', () => { paused = false; });
+  setInterval(() => {
+    if (paused || document.hidden) return;
+    slides[i].classList.remove('is-active');
+    i = (i + 1) % slides.length;
+    slides[i].classList.add('is-active');
+  }, 4000);
+}
+
 // ---------- Vídeo do galpão (carrega depois da página; respeita economia de dados) ----------
 function initHeroVideo(): void {
   const wrap = $('[data-hero-video]');
@@ -256,6 +275,7 @@ captureAttribution();
 initHeader();
 initNav();
 initReveal();
+initNotice();
 initHeroVideo();
 initScrollers();
 initMaps();
