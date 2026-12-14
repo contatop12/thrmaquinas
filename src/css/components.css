@@ -14,6 +14,8 @@
 .btn:hover { color: var(--btn-fg); transform: translateY(-1px); box-shadow: var(--shadow-1); }
 .btn:active { transform: translateY(0); }
 .btn--primary:hover { --btn-bg: var(--blue-600); }
+.btn--safety { --btn-bg: var(--safety); --btn-fg: var(--blue-900); }
+.btn--safety:hover { --btn-bg: #ffd04d; }
 .btn--wa { --btn-bg: var(--wa); }
 .btn--wa:hover { --btn-bg: var(--wa-700); }
 .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-bd: var(--line); }
@@ -41,15 +43,15 @@
 .notice {
   position: relative; overflow: hidden;
   display: flex; align-items: center; min-height: var(--notice-h);
-  background: var(--blue-900); color: var(--white);
-  font: 600 .9375rem/1.3 var(--font-text);
+  background: var(--safety); color: var(--blue-900);
+  font: 700 .9375rem/1.3 var(--font-text);
 }
 .notice__text { display: none; }
 .notice__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
 .notice:hover .notice__track { animation-play-state: paused; }
 .notice__group { display: flex; flex: none; }
 .notice__item { display: inline-flex; align-items: center; gap: .6rem; padding-right: 3.5rem; white-space: nowrap; }
-.notice__icon { flex: none; width: 1.05rem; height: 1.05rem; color: var(--safety); }
+.notice__icon { flex: none; width: 1.05rem; height: 1.05rem; }
 @media (max-width: 640px) {
   :root:has(.notice) { --notice-h: 34px; }
   .notice { font-size: .875rem; }
