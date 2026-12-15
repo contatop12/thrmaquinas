@@ -24,7 +24,7 @@
 .product-crumbs { padding-top: 1.25rem; }
 .product { padding-block: 1.5rem var(--section); }
 .product__grid { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; }
-.product__info { position: sticky; top: calc(var(--header-h) + 1.5rem); display: grid; gap: 1.25rem; }
+.product__info { position: sticky; top: calc(var(--notice-h) + var(--header-h) + 1.5rem); display: grid; gap: 1.25rem; }
 .product__cat a { display: inline-block; padding: .25rem .65rem; background: var(--safety); color: var(--ink); border-radius: var(--r-sm); font-weight: 600; font-size: .875rem; text-decoration: none; }
 .product__title { font: 800 clamp(2.4rem, 1.6rem + 2.8vw, 3.75rem)/.95 var(--font-display); letter-spacing: .005em; }
 .product__meta { margin-top: -.5rem; color: var(--ink-2); font-size: 1.0625rem; }
@@ -37,7 +37,7 @@
 .product__details { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: clamp(3rem, 6vw, 5rem); align-items: start; }
 .product__details .section-title { margin-bottom: 1.25rem; }
 /* Ficha acompanha a leitura da descrição longa em telas largas */
-@media (min-height: 760px) { .product__specs { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
+@media (min-height: 760px) { .product__specs { position: sticky; top: calc(var(--notice-h) + var(--header-h) + 1.5rem); } }
 .product__about { color: var(--ink); }
 .product__about > h2 + * { margin-top: 0; }
 @media (max-width: 1000px) {
@@ -149,7 +149,7 @@
 .article .prose th, .article .prose td { padding: .55rem .7rem; border: 1px solid var(--line); text-align: left; }
 .article .prose th { background: var(--steel); }
 .article .prose iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r); }
-.article .prose h2[id], .article .prose h3[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.article .prose h2[id], .article .prose h3[id] { scroll-margin-top: calc(var(--notice-h) + var(--header-h) + 1rem); }
 /* Blocos que o Rankeando põe no texto: as classes ficam, o estilo é leve. */
 .p12-linha-fina { font-size: 1.15em; font-weight: 600; color: var(--ink-2); }
 .p12-resumo, .p12-leia-tambem, .p12-fontes, .rankeando-sumario { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--steel); }

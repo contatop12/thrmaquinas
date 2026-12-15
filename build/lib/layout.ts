@@ -55,8 +55,8 @@ const NAV = [
  * Faixa de aviso acima do menu (content/site.json → notice). "NÃO trabalhamos com máquinas de"
  * fica parado e só o nome em destaque troca, a cada 2 s (src/ts/main.ts, initNotice): nunca aparece
  * o nome de um equipamento sem o "NÃO". Os nomes ficam empilhados no mesmo lugar, que tem a largura
- * do maior, então nada se mexe na troca. Sem JavaScript fica o primeiro. No celular são duas
- * linhas: "NÃO trabalhamos com" e "máquinas de [nome]".
+ * do maior, então nada se mexe na troca. Sem JavaScript fica o primeiro. Sempre uma linha: no
+ * celular a letra diminui com a largura da tela para a frase caber.
  * Leitores de tela leem só a frase completa (notice.text), uma vez. data-nosnippet: o Google não
  * usa estes termos nos resultados de busca.
  */
@@ -73,7 +73,6 @@ function notice(): Raw | '' {
     <span class="notice__fixed"><span class="notice__icon">⚠️</span><span>${strongNo(lead)}</span></span>
     <span class="notice__tail">${prefix ? html`<span>${prefix}</span>` : ''}<span class="notice__slot">${items.map((t, i) => html`<span class="notice__item${raw(i === 0 ? ' is-active' : '')}">${t}</span>`)}</span></span>
   </p>
-  ${items.length > 1 ? html`<button class="notice__toggle" type="button" data-notice-toggle aria-pressed="false" aria-label="Pausar avisos" hidden>${icon('pause', 'icon i-pause')}${icon('play', 'icon i-play')}</button>` : ''}
 </div>`;
 }
 
@@ -217,8 +216,11 @@ export function page(o: PageOpts, assets: Assets): string {
   const url = absolute(o.path);
   const ogImage = absolute(o.ogImage ?? '/media/og/thr-maquinas.jpg');
   const title = o.title;
+  // has-notice: dá a altura da faixa ao CSS (--notice-h) sem depender de :has(), para o menu fixo
+  // ficar logo abaixo dela também em navegadores antigos.
+  const bar = notice();
   const doc = html`<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR"${raw(bar ? ' class="has-notice"' : '')}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -258,7 +260,7 @@ ${SPECULATION}
 </head>
 <body class="${o.bodyClass ?? ''}" data-page-type="${o.pageType ?? pageTypeOf(o.path)}"${o.bodyAttrs ?? ''}>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
-${notice()}
+${bar}
 ${header(o.path)}
 <main id="main" tabindex="-1">
 ${o.main}

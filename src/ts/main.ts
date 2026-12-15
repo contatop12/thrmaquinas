@@ -101,21 +101,18 @@ function initReveal(): void {
 // ---------- Faixa de aviso: o "NÃO trabalhamos com" fica, só o complemento troca ----------
 // Troca a cada 2 s (pedido do cliente): a troca apaga o atual (300 ms) e depois acende o próximo
 // (300 ms), sem sobrepor, então cada complemento fica 1,4 s inteiro na tela. Para com o mouse em
-// cima, com a aba em segundo plano e no botão de pausa. Com redução de movimento também troca,
-// sem fade (o CSS global zera a transição), no mesmo ritmo de 2 s.
+// cima e com a aba em segundo plano; sem botão de pausa (pedido do cliente). Com redução de
+// movimento também troca, sem fade (o CSS global zera a transição), no mesmo ritmo de 2 s.
 function initNotice(): void {
   const bar = $<HTMLElement>('[data-notice]');
   const items = bar ? $$<HTMLElement>('.notice__item', bar) : [];
   if (!bar || items.length < 2) return;
-  const toggle = $<HTMLButtonElement>('[data-notice-toggle]', bar);
   const CYCLE = 2000; // de um complemento ao próximo
   let i = 0;
   let timer: number | undefined;
-  let paused = false;
   let hover = false;
   const schedule = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(next, ms); };
   function next(): void {
-    if (paused) return;
     if (hover || document.hidden) return schedule(1000);
     items[i].classList.remove('is-active');
     i = (i + 1) % items.length;
@@ -124,16 +121,6 @@ function initNotice(): void {
   }
   bar.addEventListener('mouseenter', () => { hover = true; });
   bar.addEventListener('mouseleave', () => { hover = false; });
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      toggle.setAttribute('aria-pressed', String(paused));
-      toggle.setAttribute('aria-label', paused ? 'Retomar avisos' : 'Pausar avisos');
-      if (paused) clearTimeout(timer);
-      else schedule(CYCLE);
-    });
-  }
   schedule(CYCLE);
 }
 

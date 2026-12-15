@@ -124,7 +124,7 @@
 
 /* ================= FAQ / visita / blog ================= */
 .faq-layout { display: grid; gap: clamp(2rem, 4vw, 4rem); grid-template-columns: .8fr 1.2fr; align-items: start; }
-.faq-layout > div:first-child { position: sticky; top: calc(var(--header-h) + 2rem); display: grid; gap: 1.25rem; justify-items: start; }
+.faq-layout > div:first-child { position: sticky; top: calc(var(--notice-h) + var(--header-h) + 2rem); display: grid; gap: 1.25rem; justify-items: start; }
 .faq-layout .section-lead { margin-top: 0; }
 @media (max-width: 900px) { .faq-layout { grid-template-columns: 1fr; } .faq-layout > div:first-child { position: static; } }
 

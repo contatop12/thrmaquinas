@@ -11,7 +11,7 @@ export interface Site {
   url: string;
   /**
    * Faixa de aviso acima do menu, em todas as páginas. `lead` e `prefix` ficam fixos ("NÃO trabalhamos
-   * com" + "máquinas de", com o "NÃO" em negrito; no celular o `prefix` desce para a linha do nome);
+   * com" + "máquinas de", com o "NÃO" em negrito; tudo numa linha, também no celular);
    * `items` são os nomes em destaque (etiqueta amarela), um por vez, trocando a cada 2 s, na ordem da
    * lista. `text`: a mesma informação numa frase só, lida pelos leitores de tela. Sem itens: sem faixa.
    */
