@@ -192,7 +192,7 @@ export function findMachineCta(origin: string): Raw {
 
 // ---------- Formulários: qualificação antes do contato ----------
 export const qualifyNote = (): Raw =>
-  html`<p class="form__qualify">${icon('info', 'icon form__qualify-icon')}<span>Atendimento exclusivo para equipamentos de <strong>usinagem e metalurgia</strong>.</span></p>`;
+  html`<p class="form__qualify">${icon('info', 'icon form__qualify-icon')}<span>Atendimento exclusivo para equipamentos de <strong>usinagem</strong>.</span></p>`;
 
 // ---------- Página da máquina: outras opções ----------
 export const similarCta = (p: Product): Raw =>

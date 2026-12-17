@@ -4,8 +4,8 @@ import { WA_MSG, searchedMessage, similarMessage, cleanTerm, analyticsTerm, inte
 
 describe('mensagens', () => {
   it('são as do briefing', () => {
-    expect(WA_MSG.portfolio).toBe('Olá! Gostaria de receber o portfólio atualizado de máquinas para usinagem e metalurgia disponíveis na THR.');
-    expect(WA_MSG.specific).toBe('Olá! Estou procurando uma máquina para usinagem ou metalurgia e gostaria de consultar a disponibilidade com vocês.');
+    expect(WA_MSG.portfolio).toBe('Olá! Gostaria de receber o portfólio atualizado de máquinas para usinagem disponíveis na THR.');
+    expect(WA_MSG.specific).toBe('Olá! Estou procurando uma máquina para usinagem e gostaria de consultar a disponibilidade com vocês.');
     expect(WA_MSG.notFound).toBe('Olá! Não encontrei o equipamento que procuro no site e gostaria de consultar a disponibilidade com vocês.');
     expect(searchedMessage('Torno CNC Romi')).toBe('Olá! Pesquisei por Torno CNC Romi no site da THR e gostaria de saber se vocês possuem esse equipamento disponível.');
     expect(similarMessage('Torno CNC Okuma LB 15')).toBe('Olá! Estava visualizando o equipamento Torno CNC Okuma LB 15 no site da THR e gostaria de conhecer outras opções semelhantes.');

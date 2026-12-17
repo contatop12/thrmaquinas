@@ -250,7 +250,7 @@ ${o.preload ?? ''}
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${o.ogImageAlt ?? `${site.name}: máquinas para usinagem e metalurgia`}">
+<meta property="og:image:alt" content="${o.ogImageAlt ?? `${site.name}: máquinas para usinagem`}">
 ${o.modified ? html`<meta property="og:updated_time" content="${o.modified}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="BR-SP">

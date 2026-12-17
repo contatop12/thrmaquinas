@@ -40,14 +40,14 @@ export function organization() {
       },
     ],
     sameAs: Object.values(site.social),
-    knowsAbout: ['Máquinas para usinagem', 'Máquinas para metalurgia', 'Máquinas operatrizes usadas', 'Tornos mecânicos', 'Tornos CNC', 'Centros de usinagem', 'Fresadoras', 'Retíficas planas, cilíndricas e centerless', 'Prensas mecânicas', 'Laminadoras de rosca', 'Máquinas de medição tridimensional', 'Alimentadores de barras'],
+    knowsAbout: ['Máquinas para usinagem', 'Máquinas operatrizes usadas', 'Tornos mecânicos', 'Tornos CNC', 'Centros de usinagem', 'Fresadoras', 'Retíficas planas, cilíndricas e centerless', 'Prensas mecânicas', 'Laminadoras de rosca', 'Máquinas de medição tridimensional', 'Alimentadores de barras'],
     makesOffer: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Venda de máquinas operatrizes usadas para usinagem e metalurgia', url: absolute('/maquinas/') } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Venda de máquinas operatrizes usadas para usinagem', url: absolute('/maquinas/') } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Compra de máquinas operatrizes usadas com pagamento à vista', url: absolute('/compra-de-maquinas/') } },
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Máquinas para usinagem e metalurgia',
+      name: 'Máquinas para usinagem',
       itemListElement: categories
         .filter((c) => !c.parent && c.products.length)
         .map((c) => ({ '@type': 'OfferCatalog', name: c.name, url: absolute(c.path) })),

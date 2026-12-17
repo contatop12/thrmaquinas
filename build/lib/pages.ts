@@ -38,22 +38,22 @@ const pageHead = (o: { crumbs: Crumb[]; title: string; lead?: Raw | string; id?:
 // ===================================================================== HOME
 // Respostas com HTML: o JSON-LD (faqPage) usa o mesmo texto, sem as tags.
 const HOME_FAQ: Pair[] = [
-  ['Quais tipos de máquinas a THR compra e vende?', 'A THR Máquinas é especializada na compra e venda de máquinas para usinagem e metalurgia, incluindo tornos mecânicos e CNC, centros de usinagem, fresadoras, retíficas planas, cilíndricas e centerless, prensas mecânicas, laminadoras de rosca, máquinas de medição tridimensional e alimentadores de barras.'],
+  ['Quais tipos de máquinas a THR compra e vende?', 'A THR Máquinas é especializada na compra e venda de máquinas para usinagem, incluindo tornos mecânicos e CNC, centros de usinagem, fresadoras, retíficas planas, cilíndricas e centerless, prensas mecânicas, laminadoras de rosca, máquinas de medição tridimensional e alimentadores de barras.'],
   ['Todas as máquinas disponíveis estão anunciadas no site?', 'Não. Devido à alta rotatividade do nosso estoque, os equipamentos anunciados no site representam apenas parte do nosso portfólio. Entre em contato pelo WhatsApp para receber a relação atualizada de equipamentos disponíveis.'],
   ['Posso solicitar uma máquina que não está anunciada no site?', 'Sim. Informe à nossa equipe o tipo de equipamento, marca, modelo e especificações técnicas desejadas. Verificaremos a disponibilidade e as opções que atendem às suas necessidades.'],
-  ['Como receber o portfólio atualizado da THR Máquinas?', `Entre em contato pelo WhatsApp e solicite nosso portfólio atualizado de máquinas para usinagem e metalurgia. Nossa equipe poderá informar os equipamentos disponíveis, suas especificações técnicas e condições comerciais. <a href="${whatsappUrl(WA_MSG.portfolio)}" target="_blank" rel="noopener" data-track="whatsapp"${trackAttrs({ action: 'whatsapp_solicitar_portfolio', origin: 'perguntas_frequentes', position: 'resposta_portfolio' }).value}>Solicitar portfólio atualizado</a>`],
+  ['Como receber o portfólio atualizado da THR Máquinas?', `Entre em contato pelo WhatsApp e solicite nosso portfólio atualizado de máquinas para usinagem. Nossa equipe poderá informar os equipamentos disponíveis, suas especificações técnicas e condições comerciais. <a href="${whatsappUrl(WA_MSG.portfolio)}" target="_blank" rel="noopener" data-track="whatsapp"${trackAttrs({ action: 'whatsapp_solicitar_portfolio', origin: 'perguntas_frequentes', position: 'resposta_portfolio' }).value}>Solicitar portfólio atualizado</a>`],
   ['As máquinas anunciadas estão à pronta-entrega?', `Sim. As máquinas do site estão à pronta-entrega no nosso galpão em São Paulo. Como o estoque muda rápido, confirme a disponibilidade do modelo pelo WhatsApp antes de agendar a visita.`],
   ['Posso ver a máquina antes de comprar?', `Pode. Agende uma visita ao galpão na ${site.address.street}, em ${site.address.city}, para inspecionar o equipamento de perto. Se preferir, peça fotos e vídeos adicionais pelo WhatsApp.`],
   ['As máquinas usadas passam por revisão?', 'Sim. Todas as máquinas passam por controle de qualidade antes de serem colocadas à venda, e o time técnico da THR revisa os equipamentos para garantir o funcionamento conforme as especificações originais.'],
-  ['Como vender uma máquina de usinagem ou metalurgia para a THR?', 'Envie pelo WhatsApp as fotos do equipamento, marca, modelo, ano de fabricação, localização e informações sobre o estado de conservação. Nossa equipe avaliará o equipamento e entrará em contato para dar continuidade à negociação.'],
+  ['Como vender uma máquina de usinagem para a THR?', 'Envie pelo WhatsApp as fotos do equipamento, marca, modelo, ano de fabricação, localização e informações sobre o estado de conservação. Nossa equipe avaliará o equipamento e entrará em contato para dar continuidade à negociação.'],
   ['Quanto vale a minha máquina usada?', 'O valor depende do estado, da marca, do modelo e do histórico de manutenção. A avaliação da THR considera esses fatores e você acompanha cada etapa da negociação, sem surpresas.'],
-  ['A THR compra e vende máquinas em todo o Brasil?', 'Sim. A THR Máquinas realiza a compra e venda de equipamentos para usinagem e metalurgia em todo o Brasil. Entre em contato para consultar a disponibilidade e as condições de negociação para sua região.'],
+  ['A THR compra e vende máquinas em todo o Brasil?', 'Sim. A THR Máquinas realiza a compra e venda de equipamentos para usinagem em todo o Brasil. Entre em contato para consultar a disponibilidade e as condições de negociação para sua região.'],
 ];
 
 const REASONS: { title: string; text: string; ic: string }[] = [
   { title: 'Máquinas à pronta-entrega', text: 'Equipamentos disponíveis no galpão para você iniciar ou ampliar a produção rápido, com menos tempo de máquina parada.', ic: 'truck' },
   { title: 'Qualidade conferida', text: 'Trabalhamos com fabricantes reconhecidos e cada máquina passa por controle de qualidade antes de ir à venda.', ic: 'shield-check' },
-  { title: 'Variedade para cada setor', text: 'Da retífica de precisão para a indústria eletrônica ao torno robusto para a metalurgia: temos a máquina certa para o seu processo.', ic: 'layers' },
+  { title: 'Variedade para cada setor', text: 'Da retífica de precisão para a indústria eletrônica ao torno robusto para a produção seriada: temos a máquina certa para o seu processo.', ic: 'layers' },
   { title: 'Experiência no setor', text: `Desde ${site.foundingYear} comprando e vendendo máquinas industriais, com atendimento direto e negociação transparente.`, ic: 'badge-check' },
 ];
 
@@ -67,7 +67,7 @@ const SELL_STEPS: { title: string; text: string }[] = [
 export function home(): PageDef {
   const latest = products.slice(0, 8);
   const tiles = topCategories().sort((a, b) => b.products.length - a.products.length);
-  const title = 'Máquinas para usinagem e metalurgia usadas | THR Máquinas';
+  const title = 'Máquinas para usinagem usadas | THR Máquinas';
   const description = 'Compra e venda de máquinas operatrizes usadas em todo o Brasil: tornos mecânicos e CNC, centros de usinagem, fresadoras, retíficas planas e prensas mecânicas.';
 
   const main = html`
@@ -85,7 +85,7 @@ export function home(): PageDef {
       data-tall="/media/video/galpao-hero-720x1280.webm|/media/video/galpao-hero-720x1280.mp4"></video>
   </div>
   <div class="wrap hero__inner">
-    <h1 id="hero-title" class="hero__title">Máquinas para usinagem e metalurgia</h1>
+    <h1 id="hero-title" class="hero__title">Máquinas para usinagem</h1>
     <h2 class="hero__sub">Compra e venda em todo o Brasil</h2>
     <p class="hero__lead">Tornos mecânicos e CNC, centros de usinagem, fresadoras para metal e retíficas planas.</p>
     <p class="hero__proof">${icon('badge-check', 'icon hero__proof-icon')}Máquinas revisadas e prontas para uso</p>
@@ -99,7 +99,7 @@ export function home(): PageDef {
 
 <section class="section bays" aria-labelledby="bays-title">
   <div class="wrap">
-    ${sectionHead({ id: 'bays-title', title: 'Encontre pelo tipo de máquina', lead: 'Anúncios de máquinas para usinagem e metalurgia, separados por tipo de equipamento.', align: 'split', action: btn('/maquinas/', 'Ver equipamentos à venda', 'ghost', 'layout-grid') })}
+    ${sectionHead({ id: 'bays-title', title: 'Encontre pelo tipo de máquina', lead: 'Anúncios de máquinas para usinagem, separados por tipo de equipamento.', align: 'split', action: btn('/maquinas/', 'Ver equipamentos à venda', 'ghost', 'layout-grid') })}
     <ul class="bays__grid" data-reveal-group>
       ${tiles.map((c, i) => {
         // capa escolhida em catalog.json, se for de uma máquina ainda à venda; senão a 1ª foto da 1ª máquina
@@ -142,7 +142,7 @@ ${findMachineCta('home')}
   <div class="wrap sell__grid">
     <div class="sell__intro" data-reveal>
       <h2 id="sell-title" class="section-title">Máquina parada é dinheiro parado. A THR compra a sua, à vista.</h2>
-      <p class="section-lead">Compramos máquinas para usinagem e metalurgia de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial. Avaliação justa, processo transparente e pagamento à vista.</p>
+      <p class="section-lead">Compramos máquinas operatrizes de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial. Avaliação justa, processo transparente e pagamento à vista.</p>
       <div class="sell__actions">
         ${waButton(whatsappUrl(WA_MSG.sell), 'Quero vender meu equipamento', 'btn--lg', { action: 'whatsapp_vender_maquina', position: 'secao_venda' })}
         <a class="text-link" href="/compra-de-maquinas/">Como funciona a compra ${icon('arrow-right')}</a>
@@ -156,7 +156,7 @@ ${findMachineCta('home')}
 
 <section class="segments" aria-label="Setores atendidos">
   <div class="segments__track" data-marquee>
-    ${[0, 1].map((dup) => html`<ul class="segments__list"${raw(dup ? ' aria-hidden="true"' : '')}>${['Usinagem', 'Automotiva', 'Estamparia', 'Linha branca', 'Aeroespacial', 'Ferramentaria', 'Metalurgia', 'Metrologia'].map((s) => html`<li>${s}${icon('cog', 'icon segments__gear')}</li>`)}</ul>`)}
+    ${[0, 1].map((dup) => html`<ul class="segments__list"${raw(dup ? ' aria-hidden="true"' : '')}>${['Usinagem', 'Automotiva', 'Estamparia', 'Linha branca', 'Aeroespacial', 'Ferramentaria', 'Metrologia'].map((s) => html`<li>${s}${icon('cog', 'icon segments__gear')}</li>`)}</ul>`)}
   </div>
 </section>
 
@@ -217,7 +217,7 @@ const OTHER_BLOCK = () => html`<section class="section section--concrete" aria-l
   <div class="wrap other">
     <div>
       <h2 id="other-title" class="section-title">Outras máquinas que negociamos</h2>
-      <p class="section-lead">Além dos equipamentos anunciados, a THR também compra e vende estas máquinas para usinagem e metalurgia. Consulte a disponibilidade com a equipe.</p>
+      <p class="section-lead">Além dos equipamentos anunciados, a THR também compra e vende estas máquinas para usinagem. Consulte a disponibilidade com a equipe.</p>
       ${waButton(whatsappUrl(WA_MSG.specific), 'Consultar disponibilidade', '', { action: 'whatsapp_consultar_disponibilidade', position: 'outras_maquinas' })}
     </div>
     <ul class="tag-list">${site.otherMachines.map((m) => html`<li>${m}</li>`)}</ul>
@@ -237,10 +237,10 @@ const emptyResults = () => html`<div class="empty" data-empty hidden>
 
 export function catalog(): PageDef {
   const title = 'Máquinas operatrizes usadas à venda | THR Máquinas';
-  const description = 'Máquinas operatrizes usadas para usinagem e metalurgia: tornos CNC e mecânicos, centros de usinagem, fresadoras, retíficas e prensas, com fotos reais e ficha técnica.';
+  const description = 'Máquinas operatrizes usadas para usinagem: tornos CNC e mecânicos, centros de usinagem, fresadoras, retíficas e prensas, com fotos reais e ficha técnica.';
   const brands = [...new Set(products.map((p) => p.brand).filter(Boolean))] as string[];
   const main = html`
-${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas operatrizes usadas à venda', lead: 'Tornos, centros de usinagem, fresadoras, retíficas e prensas para usinagem e metalurgia, com fotos reais e ficha técnica. Valor sob consulta pelo WhatsApp.' })}
+${pageHead({ crumbs: [HOME, MAQ], title: 'Máquinas operatrizes usadas à venda', lead: 'Tornos, centros de usinagem, fresadoras, retíficas e prensas para usinagem, com fotos reais e ficha técnica. Valor sob consulta pelo WhatsApp.' })}
 <section class="section section--tight catalog" aria-labelledby="destaques-title" data-catalog>
   <div class="wrap">
     ${stockNote('destaques-title', 'catalogo')}
@@ -409,7 +409,7 @@ export function product(p: Product): PageDef {
     ${plateGrid(related, { cls: 'plate-grid--rail' })}
   </div>
 </section>
-${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra máquinas para usinagem e metalurgia, com avaliação justa e pagamento à vista.', wa: whatsappUrl(WA_MSG.sell), waLabel: 'Quero vender meu equipamento', track: { action: 'whatsapp_vender_maquina', position: 'faixa_final' }, secondary: html`<a class="btn btn--outline-light btn--lg" href="/compra-de-maquinas/">${icon('hand-coins')}<span>Como funciona</span></a>` })}
+${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra máquinas para usinagem, com avaliação justa e pagamento à vista.', wa: whatsappUrl(WA_MSG.sell), waLabel: 'Quero vender meu equipamento', track: { action: 'whatsapp_vender_maquina', position: 'faixa_final' }, secondary: html`<a class="btn btn--outline-light btn--lg" href="/compra-de-maquinas/">${icon('hand-coins')}<span>Como funciona</span></a>` })}
 
 <dialog class="lightbox" data-lightbox aria-label="Fotos ampliadas de ${p.name}">
   <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Fechar">${icon('x')}</button>
@@ -444,14 +444,14 @@ ${ctaBand({ title: 'Tem uma máquina parada para vender?', text: 'A THR compra m
 
 // ===================================================================== VENDER MÁQUINA
 const SELL_FAQ: Pair[] = [
-  ['Quais máquinas a THR compra?', `Máquinas para usinagem e metalurgia, de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial: tornos CNC e convencionais, centros de usinagem, retíficas, fresadoras, prensas, laminadoras de rosca, tridimensionais, alimentadores de barras, eletroerosão, injetoras e outras. Na dúvida, envie os dados pelo WhatsApp.`],
+  ['Quais máquinas a THR compra?', `Máquinas operatrizes de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial: tornos CNC e convencionais, centros de usinagem, retíficas, fresadoras, prensas, laminadoras de rosca, tridimensionais, alimentadores de barras, eletroerosão, injetoras e outras. Na dúvida, envie os dados pelo WhatsApp.`],
   ['Que informações devo enviar para a avaliação?', 'Marca, modelo, ano de fabricação, comando (se for CNC), estado de funcionamento, cidade onde a máquina está e fotos gerais, da plaqueta de identificação e do painel. Quanto mais completo, mais rápida a avaliação.'],
   ['Como é feito o pagamento?', 'A THR compra máquinas industriais com pagamento à vista, após a avaliação e o acordo sobre a proposta.'],
   ['Como a THR define o valor da minha máquina?', 'A avaliação considera o estado, a marca, o modelo e o histórico de manutenção do equipamento. Você é informado em cada etapa, com transações claras e sem surpresas.'],
 ];
 
 export function sell(): PageDef {
-  const title = 'Venda sua máquina de usinagem ou metalurgia | THR Máquinas';
+  const title = 'Venda sua máquina de usinagem | THR Máquinas';
   const description = 'Máquina operatriz parada? A THR compra tornos, centros de usinagem, fresadoras, retíficas e prensas usados em todo o Brasil. Avaliação justa e pagamento à vista.';
   const crumbs: Crumb[] = [HOME, { name: 'Vender minha máquina', path: '/compra-de-maquinas/' }];
   const main = html`
@@ -459,7 +459,7 @@ export function sell(): PageDef {
   <div class="wrap sell-hero__grid">
     <div>
       ${breadcrumb(crumbs)}
-      <h1 id="page-title" class="page-title">Compramos sua máquina de usinagem ou metalurgia, com pagamento à vista</h1>
+      <h1 id="page-title" class="page-title">Compramos sua máquina de usinagem, com pagamento à vista</h1>
       <p class="page-lead">Você tem máquinas operatrizes que não usa mais? A THR torna a venda fácil, segura e rentável: avaliação justa, processo transparente e o melhor retorno possível pelo seu equipamento.</p>
       <div class="hero__actions">
         ${waButton(whatsappUrl(WA_MSG.sell), 'Enviar fotos pelo WhatsApp', 'btn--lg', { action: 'whatsapp_vender_maquina', position: 'topo_venda' })}
@@ -527,7 +527,7 @@ export function sell(): PageDef {
   <div class="wrap other">
     <div>
       <h2 id="buy-what" class="section-title">O que compramos</h2>
-      <p class="section-lead">Máquinas para usinagem e metalurgia de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial.</p>
+      <p class="section-lead">Máquinas operatrizes de empresas de usinagem, automotivas, de estamparia, linha branca e área aeroespacial.</p>
     </div>
     <ul class="tag-list">${[...categories.filter((c) => !c.parent).map((c) => c.name), ...site.otherMachines].map((m) => html`<li>${m}</li>`)}</ul>
   </div>
@@ -548,7 +548,7 @@ ${ctaBand({ title: 'Prefere conversar?', text: 'Ligue ou chame no WhatsApp e exp
     jsonld: [webPage({ path: '/compra-de-maquinas/', title, description }), breadcrumbList(crumbs), faqPage(SELL_FAQ), {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Compra de máquinas operatrizes usadas para usinagem e metalurgia',
+      name: 'Compra de máquinas operatrizes usadas para usinagem',
       serviceType: 'Compra de máquinas operatrizes usadas com pagamento à vista',
       provider: { '@id': `${site.url}/#empresa` },
       areaServed: { '@type': 'Country', name: 'Brasil' },
@@ -560,7 +560,7 @@ ${ctaBand({ title: 'Prefere conversar?', text: 'Ligue ou chame no WhatsApp e exp
 // ===================================================================== SOBRE
 export function about(): PageDef {
   const title = 'Sobre a THR Máquinas | Compra e venda de máquinas desde ' + site.foundingYear;
-  const description = `Conheça a THR Máquinas: compra e venda de máquinas para usinagem e metalurgia desde ${site.foundingYear}, para os setores automotivo, de estamparia e aeroespacial.`;
+  const description = `Conheça a THR Máquinas: compra e venda de máquinas para usinagem desde ${site.foundingYear}, para os setores automotivo, de estamparia e aeroespacial.`;
   const crumbs: Crumb[] = [HOME, { name: 'Sobre a THR', path: '/sobre-nos/' }];
   const values = [
     ['Integridade', 'Transparência em todas as transações e relacionamentos de longo prazo com os clientes.'],
@@ -568,7 +568,7 @@ export function about(): PageDef {
     ['Compromisso', 'Atendimento dedicado e personalizado, do primeiro contato à entrega.'],
   ];
   const main = html`
-${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na compra e venda de máquinas para usinagem e metalurgia, com soluções eficientes e econômicas para a sua produção.' })}
+${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na compra e venda de máquinas para usinagem, com soluções eficientes e econômicas para a sua produção.' })}
 <section class="section section--tight" aria-label="Nossa história">
   <div class="wrap about">
     <figure class="about__photo" data-reveal>
@@ -576,9 +576,9 @@ ${pageHead({ crumbs, title: 'Sobre a THR Máquinas', lead: 'Sua parceira na comp
       <figcaption>${icon('map-pin')}${fullAddress()}</figcaption>
     </figure>
     <div class="prose">
-      <p>Bem-vindo à THR Máquinas. Desde ${site.foundingYear}, nossa missão é fornecer soluções eficientes e econômicas para empresas que precisam de máquinas para usinagem e metalurgia, com a melhor relação custo-benefício.</p>
+      <p>Bem-vindo à THR Máquinas. Desde ${site.foundingYear}, nossa missão é fornecer soluções eficientes e econômicas para empresas que precisam de máquinas para usinagem, com a melhor relação custo-benefício.</p>
       <p>Desde a fundação, nos dedicamos a um serviço que entende e supera as expectativas de cada cliente. Com uma equipe de especialistas, trabalhamos com máquinas operatrizes como tornos, centros de usinagem, fresadoras, retíficas e prensas, para quem quer comprar uma máquina e para quem precisa vender um equipamento parado, em todo o Brasil.</p>
-      <p>Nosso compromisso é com a excelência: buscamos sempre melhorias para oferecer as melhores soluções em máquinas para usinagem e metalurgia, com atendimento dedicado e personalizado.</p>
+      <p>Nosso compromisso é com a excelência: buscamos sempre melhorias para oferecer as melhores soluções em máquinas para usinagem, com atendimento dedicado e personalizado.</p>
       <p>À frente da THR está ${site.founder}. Valorizamos a transparência em todas as negociações e construímos relacionamentos duradouros com quem compra e com quem vende.</p>
     </div>
   </div>
@@ -609,10 +609,10 @@ ${ctaBand({ title: 'Vamos conversar sobre a sua próxima máquina?', text: 'Entr
 // ===================================================================== CONTATO
 export function contact(): PageDef {
   const title = 'Contato | THR Máquinas: WhatsApp, telefone e endereço';
-  const description = `Fale com a THR Máquinas pelo WhatsApp ${site.phoneDisplay}, e-mail ou visite nosso galpão em São Paulo. Compra e venda de máquinas para usinagem e metalurgia.`;
+  const description = `Fale com a THR Máquinas pelo WhatsApp ${site.phoneDisplay}, e-mail ou visite nosso galpão em São Paulo. Compra e venda de máquinas para usinagem.`;
   const crumbs: Crumb[] = [HOME, { name: 'Contato', path: '/contato/' }];
   const main = html`
-${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para ajudar na compra e na venda de máquinas para usinagem e metalurgia. O caminho mais rápido é o WhatsApp.' })}
+${pageHead({ crumbs, title: 'Fale com a THR Máquinas', lead: 'Estamos aqui para ajudar na compra e na venda de máquinas para usinagem. O caminho mais rápido é o WhatsApp.' })}
 <section class="section section--tight" aria-label="Canais de atendimento">
   <div class="wrap contact">
     <ul class="channels" data-reveal-group>
@@ -666,7 +666,7 @@ const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('pt-BR', { day
 
 export function blog(): PageDef {
   const title = 'Blog THR Máquinas | Dicas sobre máquinas operatrizes usadas';
-  const description = 'Dicas e guias sobre compra e venda de máquinas operatrizes usadas para usinagem e metalurgia: inspeção, avaliação, negociação e documentação.';
+  const description = 'Dicas e guias sobre compra e venda de máquinas operatrizes usadas para usinagem: inspeção, avaliação, negociação e documentação.';
   const crumbs: Crumb[] = [HOME, { name: 'Blog', path: '/blog/' }];
   const main = html`
 ${pageHead({ crumbs, title: 'Blog da THR Máquinas', lead: 'Guias práticos para comprar e vender máquinas industriais usadas com segurança.' })}

@@ -5,10 +5,10 @@
 
 /** Mensagens pré-preenchidas, iguais em todo o site. */
 export const WA_MSG = {
-  portfolio: 'Olá! Gostaria de receber o portfólio atualizado de máquinas para usinagem e metalurgia disponíveis na THR.',
-  specific: 'Olá! Estou procurando uma máquina para usinagem ou metalurgia e gostaria de consultar a disponibilidade com vocês.',
+  portfolio: 'Olá! Gostaria de receber o portfólio atualizado de máquinas para usinagem disponíveis na THR.',
+  specific: 'Olá! Estou procurando uma máquina para usinagem e gostaria de consultar a disponibilidade com vocês.',
   notFound: 'Olá! Não encontrei o equipamento que procuro no site e gostaria de consultar a disponibilidade com vocês.',
-  sell: 'Olá! Quero vender um equipamento para usinagem ou metalurgia. Posso enviar fotos e os dados para avaliação?',
+  sell: 'Olá! Quero vender um equipamento para usinagem. Posso enviar fotos e os dados para avaliação?',
 } as const;
 
 /** "Pesquisei por Torno CNC Romi…": o termo já deve vir limpo (cleanTerm). */
