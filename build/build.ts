@@ -179,7 +179,7 @@ write(
 - WhatsApp e telefone: ${site.phoneDisplay} (${whatsappUrl()})
 - E-mail: ${site.email}
 - No mercado desde ${site.foundingYear}. ${site.reviews.count} avaliações no Google.
-- Especialidade: compra e venda de máquinas para usinagem e metalurgia (máquinas operatrizes) em todo o Brasil.
+- Especialidade: compra e venda de máquinas para usinagem (máquinas operatrizes) em todo o Brasil.
 - Estoque com alta rotatividade: os equipamentos anunciados no site representam apenas parte do portfólio. O portfólio atualizado é enviado pelo WhatsApp, e a equipe consulta a disponibilidade de máquinas que não estão anunciadas.
 - Preços: sob consulta pelo WhatsApp. As máquinas anunciadas ficam à pronta-entrega no galpão em São Paulo e podem ser vistas antes da compra.
 - Compra de máquinas usadas: pagamento à vista, avaliação por estado, marca, modelo e histórico de manutenção.
@@ -187,7 +187,7 @@ write(
 ## Páginas principais
 
 - [Máquinas à venda](${absolute('/maquinas/')}): equipamentos anunciados, com fotos e ficha técnica.
-- [Vender minha máquina](${absolute('/compra-de-maquinas/')}): como a THR compra máquinas de usinagem e metalurgia usadas, à vista.
+- [Vender minha máquina](${absolute('/compra-de-maquinas/')}): como a THR compra máquinas de usinagem usadas, à vista.
 - [Sobre a THR Máquinas](${absolute('/sobre-nos/')})
 - [Contato](${absolute('/contato/')})
 - [Guia para comprar máquinas usadas](${absolute(posts[0].path)})
